@@ -6,7 +6,7 @@
 | `OLLAMA_HOST` | `http://localhost:11434` | Ollama server URL |
 | `OLLAMA_MODEL_ID` | `gpt-oss:20b` | Tool-capable Ollama model (qwen3, gpt-oss, mistral-small3.2, etc.) |
 | `OPENAI_API_KEY` | (required if openai) | OpenAI API key |
-| `OPENAI_MODEL` | `gpt-4o-mini` | OpenAI model ID |
+| `OPENAI_MODEL` | `gpt-4o-mini` | OpenAI model ID (ceiling when workload routing is on) |
 | `DJANGO_SECRET_KEY` | (dev default) | Django secret |
 | `DJANGO_DEBUG` | `true` | Set `false` in production |
 | `ALLOWED_HOSTS` | `localhost,127.0.0.1` | Comma-separated hosts |
@@ -32,6 +32,16 @@
 | `TICKER_TASK_EXECUTION` | `true` | Auto-run agent-assigned company tasks from the ticker |
 | `TICKER_TASK_MAX_PER_COMPANY` | `2` | Max tasks executed per company per ticker tick |
 | `TICKER_TASK_AUTONOMOUS_ONLY` | `false` | If `true`, only companies with Self-Run (`autonomous_mode`) |
+| `TICKER_TASK_CONSORTIUM` | `true` | Allow the assigned agent to convene a task consortium |
+| `GS_BUCKET_NAME` | (empty) | GCS bucket for company/task/report files (preferred) |
+| `GS_PROJECT_ID` | (empty) | GCP project for the storage client |
+| `GS_CREDENTIALS_FILE` | (empty) | Path to the GCS service-account JSON |
+| `GOOGLE_APPLICATION_CREDENTIALS` | (empty) | Alternate path to the same JSON |
+| `AWS_STORAGE_BUCKET_NAME` | (empty) | S3 bucket used when GCS is not configured |
+| `AWS_S3_REGION_NAME` | `us-east-1` | S3 region |
+| `AWS_ACCESS_KEY_ID` | (empty) | S3 access key (or instance role) |
+| `AWS_SECRET_ACCESS_KEY` | (empty) | S3 secret |
+| `AWS_S3_ENDPOINT_URL` | (empty) | Optional custom S3 endpoint (MinIO, etc.) |
 
 Copy `.env.example` to `.env` and load with `python-dotenv` or your preferred method.
 

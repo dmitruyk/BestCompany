@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Reports - {{ company.name }}{% endblock %}
+
+{% block content %}
+{% include "web/includes/company_header.html" %}
+{% include "web/includes/company_nav.html" %}
+{% include "web/includes/company_metrics.html" %}
+
+<div class="mb-6 flex flex-wrap gap-4 items-start justify-between">
+    <div>
+        <h2 class="text-lg font-semibold text-slate-900">Analytics reports</h2>
+        <p class="text-sm text-slate-600 mt-1">Request a report from uploaded data, internet search, or both. History is kept for this company.</p>
+    </div>
+    {% if can_manage_company %}
+    <a href="{% url 'company_report_new' company_pk=company.pk %}" class="btn-primary">New report</a>
+    {% endif %}
+</div>
+
+{% if can_manage_company and not web_search_available %}
+<p class="text-sm text-amber-800 bg-amber-50 border border-amber-100 rounded-lg px-3 py-2 mb-4" role="note">
+    Internet search needs the <code class="text-xs">ddgs</code> package. You can still upload data files.
+</p>
+{% endif %}
+
+{% if can_view_deleted %}
+<p class="mb-4">
+    <a href="{% url 'company_reports' company_pk=company.pk %}?deleted=1"
+        class="text-sm {% if show_deleted %}text-amber-800 font-medium{% else %}text-slate-600 hover:text-indigo-700{% endif %}">Deleted reports</a>
+</p>
+{% endif %}
+
+<div class="space-y-3" role="list" aria-label="Analytics reports">
+    {% for report in reports %}
+    <article class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm" role="listitem">
+        <div class="flex flex-col sm:flex-row sm:justify-between gap-3">
+            <div class="min-w-0">
+                <a href="{% url 'company_report_detail' company_pk=company.pk report_pk=report.pk %}"
+                    class="font-semibold text-slate-900 hover:text-indigo-700">{{ report.title }}</a>
+                <span class="ml-2 inline-flex px-1.5 py-0.5 rounded text-xs font-medium bg-slate-100 text-slate-700">{{ report.get_status_display }}</span>
+                <span class="ml-1 text-xs text-slate-500">v{{ report.version }} · {{ report.get_source_mode_display }}</span>
+                <p class="text-sm text-slate-600 mt-1 line-clamp-2">{{ report.direction|truncatewords:40 }}</p>
+                {% if report.executive_summary %}
+                <p class="text-sm text-slate-700 mt-2">{{ report.executive_summary|truncatewords:36 }}</p>
+                {% endif %}
+            </div>
+            <time class="text-xs text-slate-500 whitespace-nowrap" datetime="{{ report.created_at|date:'c' }}">{{ report.created_at|date:"M j, H:i" }}</time>
+        </div>
+    </article>
+    {% empty %}
+    <p class="text-sm text-slate-500">No reports yet. Request one with a direction and optional data files.</p>
+    {% endfor %}
+</div>
+{% endblock %}

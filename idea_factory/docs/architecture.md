@@ -85,9 +85,19 @@ Companies use structured planning separate from the calendar:
 
 **Manual task run:** Tasks board → **Run agent tasks now**, or `python manage.py run_company_tasks <company_uuid>` (up to 10 tasks per run).
 
+**Task consortium:** For standard agent tasks, the assigned lead may invite fleet agents or create up to two specialists with tailored prompts, discuss the problem, and synthesize a solution. Caps: 4 invited agents, 2 new specialists. The task view shows participants, prompts, models, tokens, `estimated_cost_usd`, discussion, and files.
+
+**Task files:** Users and agents can attach files. Objects are stored at `companies/<company_id>/<company-slug>/tasks/<task_id>/user|agent/<file_id>_<name>`. Preferred backend is Google Cloud Storage (`GS_BUCKET_NAME`, prefix `idea-factory/`). S3 is used when GCS is not configured; otherwise files go to local `media/`.
+
+**Analytics reports:** The Reports tab accepts a direction plus optional uploaded data and/or internet search. Agents can run `analytics_report` tasks. Each report stores status, sources, confidence, limitations, Markdown, and files. History is listed per company. Queued reports run in a subprocess and again from the ticker.
+
+**Soft delete:** Tasks and files set `deleted_at` instead of being removed. Boards hide them; staff can open **Deleted** on the task board and restore. Django admin lists deleted rows via `all_objects`.
+
+**OpenAI routing:** LLM settings lists current chat models with type and cost. When `openai_auto_route` is on and the ceiling is a GPT-6 model, cheap workloads use Luna, contributions use Terra, execution/synthesis use Sol, and complex consortium synthesis may use Astra — never above the configured ceiling.
+
 Host cron alternative: `scripts/run_company_ticker.sh` or `make ticker-once`.
 
-UI routes: `/companies/<id>/planning/`, `/tasks/`, `/direction/`, `/history/`, `/assistant/`.
+UI routes: `/companies/<id>/planning/`, `/tasks/`, `/direction/`, `/history/`, `/reports/`, `/assistant/`.
 
 ## Company Assistant
 

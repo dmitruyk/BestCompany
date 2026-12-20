@@ -89,25 +89,42 @@
                         {% endif %}
                         <p class="mt-1 text-xs text-slate-500">Proposed by {{ action.proposed_by.name }}</p>
                     </div>
-                    {% if action.status == 'PROPOSED' %}
-                    <div class="flex gap-2">
+                    {% if discussion.status == 'AWAITING_SELECTION' or discussion.status == 'COMPLETED' %}
+                    <div class="flex flex-wrap gap-2 items-center justify-end">
+                        {% if action.owner_can_select %}
                         <form method="post" action="{% url 'action_select' company_pk=company.pk action_pk=action.pk %}">
                             {% csrf_token %}
-                            <button type="submit" class="inline-flex px-3 py-1.5 rounded-lg bg-green-600 text-white text-sm font-medium hover:bg-green-700">
-                                Select
+                            <button type="submit" class="inline-flex px-3 py-1.5 rounded-lg bg-green-600 text-white text-sm font-medium hover:bg-green-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-500 focus-visible:ring-offset-2">
+                                {% if action.status == 'REJECTED' %}Select again{% else %}Select{% endif %}
                             </button>
                         </form>
-                        <form method="post" action="{% url 'action_reject' company_pk=company.pk action_pk=action.pk %}">
+                        {% endif %}
+                        {% if action.owner_can_reject %}
+                        <form method="post" action="{% url 'action_reject' company_pk=company.pk action_pk=action.pk %}"
+                            {% if action.status == 'SELECTED' %}data-confirm-reject="1"{% endif %}>
                             {% csrf_token %}
-                            <button type="submit" class="inline-flex px-3 py-1.5 rounded-lg border border-slate-300 text-slate-700 text-sm font-medium hover:bg-slate-50">
+                            <button type="submit" class="inline-flex px-3 py-1.5 rounded-lg border border-slate-300 text-slate-700 text-sm font-medium hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2"
+                                {% if action.status == 'SELECTED' %}aria-label="Reject selected action {{ action.action_type }}"{% endif %}>
                                 Reject
                             </button>
                         </form>
+                        {% endif %}
+                        {% if action.status == 'SELECTED' and not action.is_scheduled %}
+                        <a href="{% url 'action_schedule' company_pk=company.pk action_pk=action.pk %}"
+                            class="inline-flex px-3 py-1.5 rounded-lg border border-indigo-200 text-indigo-700 text-sm font-medium hover:bg-indigo-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2">
+                            Schedule
+                        </a>
+                        {% endif %}
+                        {% if not action.owner_can_select and not action.owner_can_reject %}
+                        <span class="inline-flex px-2 py-1 text-xs font-medium rounded-full
+                            {% if action.status == 'SELECTED' %}bg-green-100 text-green-800
+                            {% else %}bg-slate-100 text-slate-800{% endif %}">
+                            {{ action.get_status_display }}
+                        </span>
+                        {% endif %}
                     </div>
                     {% else %}
-                    <span class="inline-flex px-2 py-1 text-xs font-medium rounded-full
-                        {% if action.status == 'SELECTED' %}bg-green-100 text-green-800
-                        {% else %}bg-slate-100 text-slate-800{% endif %}">
+                    <span class="inline-flex px-2 py-1 text-xs font-medium rounded-full bg-slate-100 text-slate-800">
                         {{ action.get_status_display }}
                     </span>
                     {% endif %}
@@ -124,6 +141,18 @@
     </div>
 </div>
 
+<script>
+(function () {
+    document.querySelectorAll('form[data-confirm-reject]').forEach(function (form) {
+        form.addEventListener('submit', function (e) {
+            var msg = 'Reject this selected action? It will be removed from your approved list and any linked calendar entry that is not yet done.';
+            if (!window.confirm(msg)) {
+                e.preventDefault();
+            }
+        });
+    });
+})();
+</script>
 {% if discussion.status == 'ACTIVE' %}
 <script>
 (function pollDiscussion(lastMessages, lastActions) {

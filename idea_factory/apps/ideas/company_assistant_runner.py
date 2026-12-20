@@ -12,11 +12,13 @@ from apps.agents.providers import get_model_for_assistant
 from apps.agents.schemas import ChatResponse
 from apps.core.public_urls import public_site_base
 from apps.ideas.company_assistant_context import COMPANY_ASSISTANT_SYSTEM
+from apps.ideas.company_assistant_config import ASSISTANT_WEB_SEARCH_MAX_CHARS
 from apps.ideas.company_assistant_tools import (
     execute_assistant_tools,
     select_tools_for_question,
 )
 from apps.ideas.models import Company
+from apps.ideas.task_web_research import gather_web_search_for_assistant
 
 logger = logging.getLogger(__name__)
 
@@ -39,6 +41,8 @@ def _system_prompt(*, has_history: bool) -> str:
     prompt = (
         COMPANY_ASSISTANT_SYSTEM
         + "\n\nContext is loaded via read-only tools (already run server-side). "
+        "When search_web results are present, you may use them for external market or "
+        "competitor facts — cite source titles and URLs from those results. "
         "Answer using the tool results below — do not invent data."
     )
     if has_history:
@@ -105,11 +109,26 @@ def run_company_assistant_response(
 
     try:
         tool_names = select_tools_for_question(user_content)
-        gathered = execute_assistant_tools(company, user, tool_names)
+        use_web = "search_web" in tool_names
+        db_tool_names = [n for n in tool_names if n != "search_web"]
+        gathered = execute_assistant_tools(company, user, db_tool_names)
+        if use_web:
+            web_block = gather_web_search_for_assistant(
+                model,
+                company,
+                user_content,
+                max_chars=ASSISTANT_WEB_SEARCH_MAX_CHARS,
+            )
+            gathered = (
+                f"{gathered}\n\n### search_web\n{web_block}".strip()
+                if gathered
+                else f"### search_web\n{web_block}"
+            )
         logger.info(
-            "company_assistant prompt company=%s tools=%s context_chars=%s history_chars=%s",
+            "company_assistant prompt company=%s tools=%s web_search=%s context_chars=%s history_chars=%s",
             company.pk,
             tool_names,
+            use_web,
             len(gathered),
             len(conversation_history),
         )

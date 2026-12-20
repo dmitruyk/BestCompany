@@ -9,6 +9,11 @@
 <header class="mb-6">
     <h2 class="text-2xl font-bold text-slate-900">{{ task.title }}</h2>
     <p class="text-sm text-slate-600 mt-1 whitespace-pre-wrap">{{ task.description }}</p>
+    {% if task.is_deleted %}
+    <p class="mt-3 text-sm text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2" role="status">
+        This task is soft-deleted. Admins can restore it. Files and consortium records are kept.
+    </p>
+    {% endif %}
     {% if execution_hint %}
     <p class="mt-3 text-sm text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2" role="note">
         <span class="font-medium">Automatic execution:</span> {{ execution_hint }}
@@ -110,4 +115,172 @@
         <a href="{% url 'company_tasks' company_pk=company.pk %}" class="text-sm text-indigo-600 hover:underline font-medium">← Back to task board</a>
     </section>
 </div>
+
+<section class="mt-6 bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
+    <h3 class="text-lg font-semibold text-slate-900 mb-3">Task files</h3>
+    <p class="text-sm text-slate-600 mb-4">Uploads and agent-created files are stored under this company path{% if task_files %} — keys include the company id and slug{% endif %}.</p>
+    {% if can_update_task or can_manage_company %}
+    {% if not task.is_deleted %}
+    <form method="post" action="{% url 'company_task_file_upload' company_pk=company.pk task_pk=task.pk %}" enctype="multipart/form-data" class="mb-4 flex flex-col sm:flex-row gap-2 items-stretch sm:items-end">
+        {% csrf_token %}
+        <label class="flex-1">
+            <span class="block text-sm font-medium text-slate-700 mb-1">Add file</span>
+            <input type="file" name="file" required class="form-control" aria-label="Upload a file to this task">
+        </label>
+        <button type="submit" class="btn-primary">Upload</button>
+    </form>
+    {% endif %}
+    {% endif %}
+    {% if task_files %}
+    <ul class="text-sm space-y-2">
+        {% for stored in task_files %}
+        <li class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border border-slate-100 rounded-lg px-3 py-2 {% if stored.is_deleted %}bg-amber-50{% endif %}">
+            <div class="min-w-0">
+                <a href="{% url 'company_task_file_download' company_pk=company.pk task_pk=task.pk file_pk=stored.pk %}" class="font-medium text-indigo-700 hover:underline">{{ stored.original_filename }}</a>
+                <p class="text-xs text-slate-500 mt-1">
+                    {{ stored.get_source_display }} · {{ stored.file_size }} bytes · {{ stored.storage_backend }}
+                    {% if stored.created_by_agent %} · {{ stored.created_by_agent.name }}{% endif %}
+                    {% if stored.is_deleted %} · deleted{% endif %}
+                </p>
+                <p class="text-xs text-slate-400 break-all">{{ stored.storage_key }}</p>
+            </div>
+            <div class="flex gap-2">
+                {% if can_manage_company and not stored.is_deleted %}
+                <form method="post" action="{% url 'company_task_file_delete' company_pk=company.pk task_pk=task.pk file_pk=stored.pk %}">
+                    {% csrf_token %}
+                    <button type="submit" class="btn-secondary text-xs">Delete</button>
+                </form>
+                {% endif %}
+                {% if can_view_deleted and stored.is_deleted %}
+                <form method="post" action="{% url 'company_task_file_restore' company_pk=company.pk task_pk=task.pk file_pk=stored.pk %}">
+                    {% csrf_token %}
+                    <button type="submit" class="btn-secondary text-xs">Restore</button>
+                </form>
+                {% endif %}
+            </div>
+        </li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <p class="text-sm text-slate-500">No files on this task yet.</p>
+    {% endif %}
+</section>
+
+<section class="mt-6 bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
+    <h3 class="text-lg font-semibold text-slate-900 mb-3">Agent consortium and technical runs</h3>
+    {% if consortiums %}
+    <div class="space-y-4">
+        {% for consortium in consortiums %}
+        <article class="border border-slate-200 rounded-lg p-4">
+            <p class="text-sm font-medium text-slate-900">
+                {{ consortium.get_status_display }}
+                {% if consortium.complexity %} · {{ consortium.complexity }}{% endif %}
+                {% if consortium.lead_agent %} · lead {{ consortium.lead_agent.name }}{% endif %}
+            </p>
+            {% if consortium.rationale %}<p class="text-sm text-slate-600 mt-1">{{ consortium.rationale }}</p>{% endif %}
+            <p class="text-xs text-slate-500 mt-1">estimated_cost_usd: {{ consortium.estimated_cost_usd }}</p>
+            {% if consortium.participants.all %}
+            <h4 class="text-sm font-semibold text-slate-800 mt-3 mb-2">Agents involved</h4>
+            <ul class="text-sm space-y-2">
+                {% for p in consortium.participants.all %}
+                <li class="bg-slate-50 rounded-lg px-3 py-2">
+                    <p class="font-medium text-slate-900">
+                        {% if p.agent %}{{ p.agent.name }} ({{ p.agent.get_role_display }}){% else %}Removed agent{% endif %}
+                        · {{ p.get_origin_display }}
+                    </p>
+                    {% if p.agent %}
+                    <p class="text-xs text-slate-500">id={{ p.agent.pk }} · ephemeral={{ p.agent.is_ephemeral }}</p>
+                    {% endif %}
+                    {% if p.system_prompt_snapshot %}
+                    <details class="mt-1">
+                        <summary class="text-xs text-indigo-700 cursor-pointer">System prompt</summary>
+                        <pre class="mt-1 text-xs whitespace-pre-wrap text-slate-700">{{ p.system_prompt_snapshot }}</pre>
+                    </details>
+                    {% endif %}
+                </li>
+                {% endfor %}
+            </ul>
+            {% endif %}
+            {% if consortium.messages.all %}
+            <h4 class="text-sm font-semibold text-slate-800 mt-3 mb-2">Discussion</h4>
+            <ul class="text-sm space-y-2">
+                {% for msg in consortium.messages.all %}
+                <li>
+                    <span class="font-medium">{% if msg.agent %}{{ msg.agent.name }}{% else %}Agent{% endif %}:</span>
+                    <span class="text-slate-700 whitespace-pre-wrap">{{ msg.content }}</span>
+                </li>
+                {% endfor %}
+            </ul>
+            {% endif %}
+            {% if consortium.synthesis %}
+            <p class="text-sm text-slate-700 mt-3"><span class="font-medium">Synthesis:</span> {{ consortium.synthesis }}</p>
+            {% endif %}
+        </article>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p class="text-sm text-slate-500">No consortium has been convened for this task yet.</p>
+    {% endif %}
+
+    {% if agent_runs %}
+    <h4 class="text-sm font-semibold text-slate-800 mt-6 mb-2">LLM runs</h4>
+    <div class="overflow-x-auto">
+        <table class="min-w-full text-xs text-left">
+            <thead class="text-slate-500">
+                <tr>
+                    <th class="py-1 pr-3">Purpose</th>
+                    <th class="py-1 pr-3">Agent</th>
+                    <th class="py-1 pr-3">Model</th>
+                    <th class="py-1 pr-3">Tokens</th>
+                    <th class="py-1 pr-3">estimated_cost_usd</th>
+                    <th class="py-1 pr-3">Duration</th>
+                    <th class="py-1">Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for run in agent_runs %}
+                <tr class="border-t border-slate-100 align-top">
+                    <td class="py-2 pr-3">{{ run.get_purpose_display }}</td>
+                    <td class="py-2 pr-3">{% if run.agent %}{{ run.agent.name }}{% else %}—{% endif %}</td>
+                    <td class="py-2 pr-3">{{ run.provider }} / {{ run.model_id }}{% if run.model_tier %} ({{ run.model_tier }}){% endif %}</td>
+                    <td class="py-2 pr-3">{{ run.total_tokens|default:"—" }}</td>
+                    <td class="py-2 pr-3">{{ run.estimated_cost_usd }}</td>
+                    <td class="py-2 pr-3">{% if run.duration_ms %}{{ run.duration_ms }} ms{% else %}—{% endif %}</td>
+                    <td class="py-2">{{ run.get_status_display }}</td>
+                </tr>
+                <tr>
+                    <td colspan="7" class="pb-2">
+                        <details>
+                            <summary class="text-indigo-700 cursor-pointer">Prompts and output</summary>
+                            <p class="mt-1 font-medium">System prompt</p>
+                            <pre class="whitespace-pre-wrap text-slate-700">{{ run.system_prompt }}</pre>
+                            <p class="mt-1 font-medium">User prompt</p>
+                            <pre class="whitespace-pre-wrap text-slate-700">{{ run.user_prompt }}</pre>
+                            {% if run.output_json %}
+                            <p class="mt-1 font-medium">Output</p>
+                            <pre class="whitespace-pre-wrap text-slate-700">{{ run.output_json }}</pre>
+                            {% endif %}
+                            {% if run.error %}<p class="text-red-700 mt-1">{{ run.error }}</p>{% endif %}
+                        </details>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% endif %}
+</section>
+
+{% if can_manage_company and not task.is_deleted %}
+<form method="post" action="{% url 'company_task_delete' company_pk=company.pk task_pk=task.pk %}" class="mt-6">
+    {% csrf_token %}
+    <button type="submit" class="btn-secondary text-amber-800 border-amber-300">Delete task</button>
+</form>
+{% endif %}
+{% if can_view_deleted and task.is_deleted %}
+<form method="post" action="{% url 'company_task_restore' company_pk=company.pk task_pk=task.pk %}" class="mt-6">
+    {% csrf_token %}
+    <button type="submit" class="btn-primary">Restore task</button>
+</form>
+{% endif %}
 {% endblock %}

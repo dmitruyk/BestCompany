@@ -11,18 +11,45 @@
 {% include "web/includes/company_attention.html" %}
 {% include "web/includes/company_metrics.html" %}
 
-<div class="mb-6 flex flex-wrap gap-2 items-center justify-between">
-    <form method="post" action="{% url 'company_tasks_run_now' company_pk=company.pk %}">
+<div class="mb-6 flex flex-wrap gap-4 items-start justify-between">
+    <div class="flex flex-wrap gap-2 items-center">
+        <form method="post" action="{% url 'company_tasks_run_now' company_pk=company.pk %}">
+            {% csrf_token %}
+            <button type="submit" class="btn-primary"
+                {% if company.status != 'ACTIVE' or runnable_count == 0 %}disabled{% endif %}
+                aria-label="Run agent tasks now"
+                title="{% if runnable_count == 0 %}No eligible agent tasks — see hints on each row{% else %}Run up to {{ runnable_count }} eligible task(s){% endif %}">
+                Run agent tasks now{% if runnable_count %} ({{ runnable_count }}){% endif %}
+            </button>
+        </form>
+        <a href="{% url 'company_planning' company_pk=company.pk %}" class="btn-secondary">Start planning</a>
+    </div>
+    {% if can_manage_company %}
+    <form method="post" action="{% url 'company_market_investigation_start' company_pk=company.pk %}"
+        class="flex flex-col sm:flex-row gap-2 items-stretch sm:items-end max-w-xl w-full sm:w-auto"
+        aria-label="Start market investigation">
         {% csrf_token %}
-        <button type="submit" class="btn-primary"
-            {% if company.status != 'ACTIVE' or runnable_count == 0 %}disabled{% endif %}
-            aria-label="Run agent tasks now"
-            title="{% if runnable_count == 0 %}No eligible agent tasks — see hints on each row{% else %}Run up to {{ runnable_count }} eligible task(s){% endif %}">
-            Run agent tasks now{% if runnable_count %} ({{ runnable_count }}){% endif %}
+        <label class="flex-1 min-w-[12rem]">
+            <span class="block text-xs font-medium text-slate-600 mb-1">Market investigation</span>
+            <input type="text" name="topic" required maxlength="500"
+                placeholder="e.g. B2B project management SaaS competitors"
+                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                {% if company.status != 'ACTIVE' %}disabled{% endif %}
+                aria-label="Investigation topic" />
+        </label>
+        <button type="submit" class="btn-secondary whitespace-nowrap"
+            {% if company.status != 'ACTIVE' %}disabled{% endif %}
+            title="Creates 3 agent web-research tasks and 1 synthesis task">
+            Start investigation
         </button>
     </form>
-    <a href="{% url 'company_planning' company_pk=company.pk %}" class="btn-secondary">Start planning</a>
+    {% endif %}
 </div>
+{% if can_manage_company and not web_search_available %}
+<p class="text-sm text-amber-800 bg-amber-50 border border-amber-100 rounded-lg px-3 py-2 mb-4" role="note">
+    Web search requires <code class="text-xs">ddgs</code> or <code class="text-xs">duckduckgo-search</code> (pip install ddgs). Research tasks will note if search is unavailable.
+</p>
+{% endif %}
 
 <nav class="mb-4 flex flex-wrap gap-2" aria-label="Filter by status">
     <a href="{% url 'company_tasks' company_pk=company.pk %}"
@@ -31,6 +58,10 @@
     <a href="{% url 'company_tasks' company_pk=company.pk %}?status={{ value }}"
         class="px-3 py-1 rounded-full text-sm {% if status_filter == value %}bg-indigo-100 text-indigo-800 font-medium{% else %}bg-slate-100 text-slate-600 hover:bg-slate-200{% endif %}">{{ label }}</a>
     {% endfor %}
+    {% if can_view_deleted %}
+    <a href="{% url 'company_tasks' company_pk=company.pk %}?deleted=1"
+        class="px-3 py-1 rounded-full text-sm {% if show_deleted %}bg-amber-100 text-amber-800 font-medium{% else %}bg-slate-100 text-slate-600 hover:bg-slate-200{% endif %}">Deleted</a>
+    {% endif %}
 </nav>
 
 <div class="space-y-3" role="list" aria-label="Company tasks">
@@ -39,6 +70,11 @@
         <div class="flex flex-col sm:flex-row sm:justify-between gap-3">
             <div class="min-w-0 flex-1">
                 <a href="{% url 'company_task_detail' company_pk=company.pk task_pk=task.pk %}" class="font-semibold text-slate-900 hover:text-indigo-700">{{ task.title }}</a>
+                {% if task.execution_mode == 'web_research' %}
+                <span class="ml-2 inline-flex px-1.5 py-0.5 rounded text-xs font-medium bg-sky-100 text-sky-800">Web research</span>
+                {% elif task.execution_mode == 'research_synthesis' %}
+                <span class="ml-2 inline-flex px-1.5 py-0.5 rounded text-xs font-medium bg-violet-100 text-violet-800">Synthesis</span>
+                {% endif %}
                 <p class="text-sm text-slate-600 mt-1 line-clamp-2">{{ task.description|truncatewords:40 }}</p>
                 {% if task.execution_hint %}
                 <p class="text-xs text-amber-800 bg-amber-50 border border-amber-100 rounded-lg px-2 py-1 mt-2" role="note">

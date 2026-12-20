@@ -62,8 +62,23 @@ def build_strategic_planning_context(company: Company, max_task_lines: int = 25)
     if done_tasks.exists():
         lines.append("Completed task outcomes (for next plan):")
         for t in done_tasks:
+            mode_tag = ""
+            if t.execution_mode == CompanyTask.ExecutionMode.RESEARCH_SYNTHESIS:
+                mode_tag = " [market synthesis]"
+            elif t.execution_mode == CompanyTask.ExecutionMode.WEB_RESEARCH:
+                mode_tag = " [web research]"
+            summary = t.result_summary[:350]
+            if (
+                t.execution_mode
+                in (
+                    CompanyTask.ExecutionMode.WEB_RESEARCH,
+                    CompanyTask.ExecutionMode.RESEARCH_SYNTHESIS,
+                )
+                and t.result_notes
+            ):
+                summary = f"{summary} | Notes: {t.result_notes[:200]}"
             lines.append(
-                f"- {t.title}: {t.result_summary[:200]}"
+                f"- {t.title}{mode_tag}: {summary}"
                 + (f" [{t.progress_percent}%]" if t.progress_percent else "")
             )
 

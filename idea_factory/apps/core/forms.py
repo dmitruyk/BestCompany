@@ -401,16 +401,22 @@ class ServiceLLMConfigForm(forms.ModelForm):
             "assistant_provider",
             "assistant_ollama_model_id",
             "assistant_openai_model_id",
+            "openai_auto_route",
         )
         widgets = {
             "default_provider": forms.Select(attrs={"class": _INPUT_CLASS}),
             "ollama_host": forms.URLInput(
                 attrs={"class": _INPUT_CLASS, "placeholder": "http://localhost:11434"}
             ),
+            "openai_auto_route": forms.CheckboxInput(attrs={"class": _CHECKBOX_CLASS}),
         }
         help_texts = {
             "default_provider": "Default for new idea requests, agent pipelines, and background jobs.",
             "ollama_host": "Base URL of your Ollama server (include http:// or https://).",
+            "openai_auto_route": (
+                "Route each OpenAI call to a cheaper or stronger model for that workload, "
+                "never above the model selected above."
+            ),
         }
 
 

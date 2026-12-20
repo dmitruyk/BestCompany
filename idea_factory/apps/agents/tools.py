@@ -2,7 +2,6 @@
 import json
 from typing import Optional
 
-import requests
 from strands import tool
 
 
@@ -19,16 +18,12 @@ def fetch_url_summary(url: str, max_chars: int = 2000) -> str:
     Returns:
         Text summary of the page content, or an error message if fetch failed.
     """
-    try:
-        resp = requests.get(url, timeout=15)
-        resp.raise_for_status()
-        text = resp.text
-        # Simple truncation - in production consider proper HTML parsing
-        if len(text) > max_chars:
-            text = text[:max_chars] + "... [truncated]"
-        return f"Content from {url}:\n{text}"
-    except requests.RequestException as e:
-        return f"Error fetching {url}: {str(e)}"
+    from apps.agents.safe_fetch import fetch_public_https_text
+
+    text = fetch_public_https_text(url, max_chars=max_chars)
+    if text.startswith("Error fetching"):
+        return text
+    return f"Content from {url}:\n{text}"
 
 
 def get_web_search_tool():  # type: ignore[no-untyped-def]

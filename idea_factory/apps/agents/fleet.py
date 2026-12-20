@@ -205,7 +205,7 @@ def regenerate_fleet(company: Company) -> bool:
         logger.error("Regenerate returned no agents")
         return False
 
-    company.agents.all().delete()
+    company.agents.exclude(role=CompanyAgent.Role.SPECIALIST).delete()
     agents_to_create = fleet_out.agents[:MAX_AGENTS]
     for agent_def in agents_to_create:
         role_key = (agent_def.role or "operations").lower()

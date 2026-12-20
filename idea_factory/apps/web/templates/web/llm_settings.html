@@ -100,6 +100,13 @@
                     <p class="text-xs text-slate-500 mt-1">{{ form.openai_model_id.help_text }}</p>
                     {% if form.openai_model_id.errors %}<p class="text-xs text-red-600 mt-1">{{ form.openai_model_id.errors.0 }}</p>{% endif %}
                 </div>
+                <div class="flex items-start gap-2">
+                    {{ form.openai_auto_route }}
+                    <label for="id_openai_auto_route" class="text-sm text-slate-700">
+                        Optimize OpenAI model and cost by workload
+                        <span class="block text-xs text-slate-500 mt-1">{{ form.openai_auto_route.help_text }}</span>
+                    </label>
+                </div>
             </div>
         </fieldset>
 

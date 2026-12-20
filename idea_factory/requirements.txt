@@ -16,6 +16,12 @@ google-auth-oauthlib>=1.2
 # Optional: for web search in InternetExplorerAgent (ddgs is the maintained fork)
 ddgs>=9.0
 
+# Optional: S3 storage for company/task files (falls back to local media)
+boto3>=1.34
+
+# Google Cloud Storage for company/report files
+google-cloud-storage>=2.14
+
 # Production WSGI server (Docker)
 gunicorn>=22.0
 whitenoise>=6.6

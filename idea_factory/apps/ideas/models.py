@@ -6,6 +6,8 @@ from django.conf import settings
 from django.core.validators import FileExtensionValidator
 from django.db import models
 
+from apps.ideas.soft_delete import AllObjectsManager, SoftDeleteManager, SoftDeleteModel
+
 
 def idea_attachment_upload_to(instance: "IdeaAttachment", filename: str) -> str:
     ext = os.path.splitext(filename)[1].lower() or ".pdf"
@@ -71,7 +73,7 @@ class IdeaRequest(models.Model):
         return f"{self.title} ({self.status})"
 
 
-class IdeaAttachment(models.Model):
+class IdeaAttachment(SoftDeleteModel):
     """PDF document attached to an idea for additional LLM context."""
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
@@ -90,6 +92,9 @@ class IdeaAttachment(models.Model):
     )
     file_size = models.PositiveIntegerField(default=0)
     created_at = models.DateTimeField(auto_now_add=True)
+
+    objects = SoftDeleteManager()
+    all_objects = AllObjectsManager()
 
     class Meta:
         ordering = ["created_at"]
@@ -237,6 +242,7 @@ class CompanyAgent(models.Model):
         DEVELOPER = "developer", "Developer"
         PRODUCT = "product", "Product Manager"
         OPERATIONS = "operations", "Operations"
+        SPECIALIST = "specialist", "Specialist"
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     company = models.ForeignKey(
@@ -247,6 +253,24 @@ class CompanyAgent(models.Model):
     system_prompt = models.TextField()
     config_json = models.TextField(blank=True, default="{}")
     priority = models.IntegerField(default=0, help_text="Higher = more priority (for directors)")
+    is_ephemeral = models.BooleanField(
+        default=False,
+        help_text="True for specialists spawned for a single task consortium.",
+    )
+    created_for_task = models.ForeignKey(
+        "CompanyTask",
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="spawned_agents",
+    )
+    created_by_agent = models.ForeignKey(
+        "self",
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="spawned_specialists",
+    )
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
@@ -350,6 +374,38 @@ class ActionProposal(models.Model):
 
     def __str__(self) -> str:
         return f"{self.action_type} ({self.status})"
+
+    def owner_can_select(self) -> bool:
+        """Owner may approve a proposed action or undo a rejection."""
+        return self.status in (
+            self.ActionStatus.PROPOSED,
+            self.ActionStatus.REJECTED,
+        )
+
+    def owner_can_reject(self) -> bool:
+        """Owner may reject proposed or selected actions (not after calendar done)."""
+        if self.status == self.ActionStatus.PROPOSED:
+            return True
+        if self.status == self.ActionStatus.SELECTED:
+            return not self.calendar_entries.filter(
+                status=CompanyCalendarAction.ActionStatus.DONE,
+            ).exists()
+        return False
+
+    def is_scheduled(self) -> bool:
+        return self.calendar_entries.exists()
+
+    def reject_by_owner(self) -> None:
+        """Reject and remove any linked calendar entries (unless already done)."""
+        if not self.owner_can_reject():
+            raise ValueError("This action cannot be rejected.")
+        from apps.core.google_calendar import delete_google_calendar_event
+
+        for entry in list(self.calendar_entries.all()):
+            delete_google_calendar_event(entry)
+            entry.delete()
+        self.status = self.ActionStatus.REJECTED
+        self.save(update_fields=["status"])
 
 
 class UserAgentMessage(models.Model):
@@ -529,6 +585,10 @@ class CompanyAssistantProposedAction(models.Model):
         DRAFT_STRATEGIC_DIRECTION = (
             "draft_strategic_direction",
             "Draft strategic direction from idea summary",
+        )
+        START_ANALYTICS_REPORT = (
+            "start_analytics_report",
+            "Start analytics report",
         )
 
     class Status(models.TextChoices):
@@ -766,7 +826,7 @@ class PlanningSession(models.Model):
         return f"Planning {self.week_start or self.created_at.date()} ({self.get_status_display()})"
 
 
-class CompanyTask(models.Model):
+class CompanyTask(SoftDeleteModel):
     """Assignable work item from planning — agent or human."""
 
     class Status(models.TextChoices):
@@ -781,6 +841,12 @@ class CompanyTask(models.Model):
         AGENT = "agent", "AI Agent"
         HUMAN = "human", "Human"
 
+    class ExecutionMode(models.TextChoices):
+        STANDARD = "standard", "Standard"
+        WEB_RESEARCH = "web_research", "Web research"
+        RESEARCH_SYNTHESIS = "research_synthesis", "Research synthesis"
+        ANALYTICS_REPORT = "analytics_report", "Analytics report"
+
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     company = models.ForeignKey(
         Company, on_delete=models.CASCADE, related_name="tasks"
@@ -794,6 +860,18 @@ class CompanyTask(models.Model):
     )
     title = models.CharField(max_length=255)
     description = models.TextField(blank=True, default="")
+    execution_mode = models.CharField(
+        max_length=30,
+        choices=ExecutionMode.choices,
+        default=ExecutionMode.STANDARD,
+        help_text="web_research runs internet search; research_synthesis merges a group.",
+    )
+    investigation_group_id = models.UUIDField(
+        null=True,
+        blank=True,
+        db_index=True,
+        help_text="Links parallel research tasks and their synthesis task.",
+    )
     status = models.CharField(
         max_length=20, choices=Status.choices, default=Status.TODO
     )
@@ -858,6 +936,9 @@ class CompanyTask(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
+    objects = SoftDeleteManager()
+    all_objects = AllObjectsManager()
+
     class Meta:
         ordering = ["sort_order", "created_at"]
 
@@ -913,7 +994,17 @@ class CompanyHistoryEntry(models.Model):
         TASK_UPDATED = "task_updated", "Task Updated"
         TASK_COMPLETED = "task_completed", "Task Completed"
         TASK_ESCALATED = "task_escalated", "Task Escalated to Human"
+        TASK_DELETED = "task_deleted", "Task Deleted"
+        TASK_RESTORED = "task_restored", "Task Restored"
+        FILE_UPLOADED = "file_uploaded", "File Uploaded"
+        FILE_DELETED = "file_deleted", "File Deleted"
+        CONSORTIUM_COMPLETED = "consortium_completed", "Consortium Completed"
         CALENDAR_LINKED = "calendar_linked", "Calendar Linked"
+        REPORT_REQUESTED = "report_requested", "Report Requested"
+        REPORT_COMPLETED = "report_completed", "Report Completed"
+        REPORT_FAILED = "report_failed", "Report Failed"
+        REPORT_DELETED = "report_deleted", "Report Deleted"
+        REPORT_RESTORED = "report_restored", "Report Restored"
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     company = models.ForeignKey(
@@ -945,3 +1036,315 @@ class CompanyHistoryEntry(models.Model):
 
     def __str__(self) -> str:
         return f"{self.get_entry_type_display()}: {self.title}"
+
+
+class CompanyStoredFile(SoftDeleteModel):
+    """User- or agent-created file stored in S3 (or local media fallback)."""
+
+    class Source(models.TextChoices):
+        USER = "user", "User upload"
+        AGENT = "agent", "Agent created"
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    company = models.ForeignKey(
+        Company, on_delete=models.CASCADE, related_name="stored_files"
+    )
+    task = models.ForeignKey(
+        CompanyTask,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="stored_files",
+    )
+    report = models.ForeignKey(
+        "CompanyAnalyticsReport",
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="stored_files",
+    )
+    source = models.CharField(max_length=10, choices=Source.choices)
+    uploaded_by_user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="uploaded_company_files",
+    )
+    created_by_agent = models.ForeignKey(
+        CompanyAgent,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="created_files",
+    )
+    original_filename = models.CharField(max_length=255)
+    content_type = models.CharField(max_length=120, blank=True, default="")
+    storage_key = models.CharField(
+        max_length=512,
+        help_text="Object key including company id and slug.",
+    )
+    storage_backend = models.CharField(
+        max_length=20,
+        default="local",
+        help_text="gcs, s3, or local",
+    )
+    file_size = models.PositiveIntegerField(default=0)
+    extracted_text = models.TextField(blank=True, default="")
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    objects = SoftDeleteManager()
+    all_objects = AllObjectsManager()
+
+    class Meta:
+        ordering = ["created_at"]
+        indexes = [
+            models.Index(fields=["company", "task", "created_at"]),
+        ]
+
+    def __str__(self) -> str:
+        return self.original_filename
+
+
+class TaskConsortium(models.Model):
+    """Discussion convened by the assigned agent to solve a company task."""
+
+    class Status(models.TextChoices):
+        PLANNING = "PLANNING", "Planning"
+        ACTIVE = "ACTIVE", "Active"
+        COMPLETED = "COMPLETED", "Completed"
+        FAILED = "FAILED", "Failed"
+        SKIPPED = "SKIPPED", "Skipped"
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    task = models.ForeignKey(
+        CompanyTask, on_delete=models.CASCADE, related_name="consortiums"
+    )
+    company = models.ForeignKey(
+        Company, on_delete=models.CASCADE, related_name="task_consortiums"
+    )
+    lead_agent = models.ForeignKey(
+        CompanyAgent,
+        on_delete=models.SET_NULL,
+        null=True,
+        related_name="led_consortiums",
+    )
+    status = models.CharField(
+        max_length=20, choices=Status.choices, default=Status.PLANNING
+    )
+    rationale = models.TextField(blank=True, default="")
+    complexity = models.CharField(max_length=20, blank=True, default="")
+    synthesis = models.TextField(blank=True, default="")
+    estimated_cost_usd = models.DecimalField(
+        max_digits=10, decimal_places=6, default=0
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+
+    def __str__(self) -> str:
+        return f"Consortium for {self.task_id} ({self.status})"
+
+
+class TaskConsortiumParticipant(models.Model):
+    """Agent invited or spawned for a task consortium."""
+
+    class Origin(models.TextChoices):
+        LEAD = "lead", "Lead"
+        INVITED = "invited", "Invited fleet agent"
+        CREATED = "created", "Created specialist"
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    consortium = models.ForeignKey(
+        TaskConsortium, on_delete=models.CASCADE, related_name="participants"
+    )
+    agent = models.ForeignKey(
+        CompanyAgent,
+        on_delete=models.SET_NULL,
+        null=True,
+        related_name="consortium_participations",
+    )
+    origin = models.CharField(max_length=20, choices=Origin.choices)
+    sort_order = models.PositiveSmallIntegerField(default=0)
+    system_prompt_snapshot = models.TextField(blank=True, default="")
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["sort_order", "created_at"]
+
+    def __str__(self) -> str:
+        name = self.agent.name if self.agent_id else "removed agent"
+        return f"{name} ({self.origin})"
+
+
+class TaskConsortiumMessage(models.Model):
+    """One contribution in a task consortium discussion."""
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    consortium = models.ForeignKey(
+        TaskConsortium, on_delete=models.CASCADE, related_name="messages"
+    )
+    agent = models.ForeignKey(
+        CompanyAgent,
+        on_delete=models.SET_NULL,
+        null=True,
+        related_name="consortium_messages",
+    )
+    content = models.TextField()
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["created_at"]
+
+    def __str__(self) -> str:
+        return f"Consortium message @ {self.created_at}"
+
+
+class TaskAgentRun(models.Model):
+    """Technical record of one LLM call made while working a company task."""
+
+    class Purpose(models.TextChoices):
+        PLAN = "plan", "Consortium plan"
+        CONTRIBUTION = "contribution", "Consortium contribution"
+        SYNTHESIS = "synthesis", "Consortium synthesis"
+        EXECUTION = "execution", "Task execution"
+        FILE = "file", "File creation"
+
+    class RunStatus(models.TextChoices):
+        SUCCEEDED = "SUCCEEDED", "Succeeded"
+        FAILED = "FAILED", "Failed"
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    task = models.ForeignKey(
+        CompanyTask, on_delete=models.CASCADE, related_name="agent_runs"
+    )
+    consortium = models.ForeignKey(
+        TaskConsortium,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="agent_runs",
+    )
+    agent = models.ForeignKey(
+        CompanyAgent,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="task_runs",
+    )
+    purpose = models.CharField(max_length=20, choices=Purpose.choices)
+    provider = models.CharField(max_length=20, blank=True, default="")
+    model_id = models.CharField(max_length=100, blank=True, default="")
+    model_tier = models.CharField(max_length=30, blank=True, default="")
+    system_prompt = models.TextField(blank=True, default="")
+    user_prompt = models.TextField(blank=True, default="")
+    input_tokens = models.IntegerField(null=True, blank=True)
+    output_tokens = models.IntegerField(null=True, blank=True)
+    total_tokens = models.IntegerField(null=True, blank=True)
+    estimated_cost_usd = models.DecimalField(
+        max_digits=10, decimal_places=6, default=0
+    )
+    duration_ms = models.IntegerField(null=True, blank=True)
+    status = models.CharField(
+        max_length=20, choices=RunStatus.choices, default=RunStatus.SUCCEEDED
+    )
+    error = models.TextField(blank=True, default="")
+    output_json = models.TextField(blank=True, default="")
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["created_at"]
+
+    def __str__(self) -> str:
+        return f"{self.purpose} {self.model_id} for {self.task_id}"
+
+
+class CompanyAnalyticsReport(SoftDeleteModel):
+    """Analytics report requested by a user or agent, with saved history."""
+
+    class Status(models.TextChoices):
+        QUEUED = "QUEUED", "Queued"
+        RESEARCHING = "RESEARCHING", "Researching"
+        WRITING = "WRITING", "Writing"
+        READY = "READY", "Ready"
+        FAILED = "FAILED", "Failed"
+
+    class SourceMode(models.TextChoices):
+        UPLOADED = "uploaded", "Uploaded data"
+        WEB = "web", "Internet search"
+        MIXED = "mixed", "Uploaded data and internet search"
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    company = models.ForeignKey(
+        Company, on_delete=models.CASCADE, related_name="analytics_reports"
+    )
+    requested_by_user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="analytics_reports",
+    )
+    requested_by_agent = models.ForeignKey(
+        CompanyAgent,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="analytics_reports",
+    )
+    related_task = models.ForeignKey(
+        CompanyTask,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="analytics_reports",
+    )
+    previous_report = models.ForeignKey(
+        "self",
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="reruns",
+    )
+    title = models.CharField(max_length=255)
+    direction = models.TextField(
+        help_text="Requested analysis direction or question.",
+    )
+    source_mode = models.CharField(
+        max_length=20, choices=SourceMode.choices, default=SourceMode.MIXED
+    )
+    search_web = models.BooleanField(default=True)
+    status = models.CharField(
+        max_length=20, choices=Status.choices, default=Status.QUEUED
+    )
+    version = models.PositiveIntegerField(default=1)
+    executive_summary = models.TextField(blank=True, default="")
+    report_markdown = models.TextField(blank=True, default="")
+    findings_json = models.TextField(blank=True, default="[]")
+    sources_json = models.TextField(blank=True, default="[]")
+    limitations = models.TextField(blank=True, default="")
+    confidence = models.FloatField(null=True, blank=True)
+    input_notes = models.TextField(blank=True, default="")
+    error_message = models.TextField(blank=True, default="")
+    model_id = models.CharField(max_length=100, blank=True, default="")
+    estimated_cost_usd = models.DecimalField(
+        max_digits=10, decimal_places=6, default=0
+    )
+    started_at = models.DateTimeField(null=True, blank=True)
+    completed_at = models.DateTimeField(null=True, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    objects = SoftDeleteManager()
+    all_objects = AllObjectsManager()
+
+    class Meta:
+        ordering = ["-created_at"]
+        indexes = [
+            models.Index(fields=["company", "status", "created_at"]),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.title} ({self.status})"

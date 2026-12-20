@@ -103,6 +103,10 @@ class ServiceLLMConfig(models.Model):
         default="",
         help_text="OpenAI model for Assistant when assistant provider is OpenAI (or inherited default is OpenAI). Empty = use OpenAI model above.",
     )
+    openai_auto_route = models.BooleanField(
+        default=True,
+        help_text="When True, OpenAI calls use a cheaper or stronger model by workload, never above the configured ceiling.",
+    )
     updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:

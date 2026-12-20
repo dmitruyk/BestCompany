@@ -17,6 +17,19 @@ from apps.ideas.models import (
 User = get_user_model()
 
 
+@pytest.fixture(autouse=True)
+def _local_file_storage(monkeypatch):
+    """Keep tests on local media even when developer .env points at GCS/S3."""
+    for key in (
+        "GS_BUCKET_NAME",
+        "GOOGLE_STORAGE_BUCKET_NAME",
+        "GS_CREDENTIALS_FILE",
+        "GOOGLE_APPLICATION_CREDENTIALS",
+        "AWS_STORAGE_BUCKET_NAME",
+    ):
+        monkeypatch.delenv(key, raising=False)
+
+
 @pytest.fixture
 def user(db):
     return User.objects.create_user(username="owner", password="test-pass-123")

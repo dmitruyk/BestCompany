@@ -83,6 +83,9 @@ def propose_actions_for_message(message: CompanyAssistantMessage) -> list[Compan
 
     company = message.company
     specs = _build_proposal_specs(company)
+    report_spec = _report_proposal_spec(message.user_content)
+    if report_spec:
+        specs.append(report_spec)
     if not specs:
         return []
 
@@ -103,6 +106,24 @@ def propose_actions_for_message(message: CompanyAssistantMessage) -> list[Compan
         if was_created:
             created.append(action)
     return created
+
+
+def _report_proposal_spec(user_content: str) -> _ProposalSpec | None:
+    lower = (user_content or "").lower()
+    if not any(word in lower for word in ("report", "analytics", "analysis")):
+        return None
+    if not any(word in lower for word in ("create", "generate", "run", "make", "produce", "start")):
+        return None
+    direction = user_content.strip()[:4000]
+    return _ProposalSpec(
+        action_type=CompanyAssistantProposedAction.ActionType.START_ANALYTICS_REPORT,
+        title="Generate analytics report",
+        description=(
+            "Queue an analytics report for this company. "
+            "The owner or an admin must approve before research starts."
+        ),
+        payload={"direction": direction, "search_web": True},
+    )
 
 
 def _build_proposal_specs(company: Company) -> list[_ProposalSpec]:
@@ -227,6 +248,8 @@ def approve_proposed_action(
             _execute_seed_tasks(action)
         elif action.action_type == CompanyAssistantProposedAction.ActionType.DRAFT_STRATEGIC_DIRECTION:
             _execute_draft_direction(action)
+        elif action.action_type == CompanyAssistantProposedAction.ActionType.START_ANALYTICS_REPORT:
+            _execute_start_analytics_report(action, approved_by)
         else:
             raise ValueError(f"Unknown action type: {action.action_type}")
 
@@ -258,6 +281,29 @@ def reject_proposed_action(
     action.status = CompanyAssistantProposedAction.Status.REJECTED
     action.result_message = "Rejected by user."
     action.save(update_fields=["status", "result_message", "updated_at"])
+
+
+def _execute_start_analytics_report(
+    action: CompanyAssistantProposedAction,
+    user: AbstractBaseUser,
+) -> None:
+    from apps.ideas.analytics_reports import (
+        create_analytics_report,
+        spawn_analytics_report_process,
+    )
+
+    direction = str((action.payload or {}).get("direction") or action.message.user_content)
+    report, err = create_analytics_report(
+        company=action.company,
+        direction=direction,
+        title="Assistant report",
+        user=user,
+        search_web=bool((action.payload or {}).get("search_web", True)),
+    )
+    if err:
+        raise ValueError(err)
+    spawn_analytics_report_process(str(report.pk))
+    action.result_message = f"Analytics report queued: {report.title}"
 
 
 def _execute_start_planning(

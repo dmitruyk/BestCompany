@@ -6,6 +6,7 @@ from . import (
     agent_panel_views,
     company_assistant_views,
     company_planning_views,
+    company_report_views,
     google_calendar_views,
     llm_settings_views,
     task_views,
@@ -106,6 +107,11 @@ urlpatterns = [
         name="company_tasks_run_now",
     ),
     path(
+        "companies/<uuid:company_pk>/tasks/market-investigation/",
+        company_planning_views.company_market_investigation_start,
+        name="company_market_investigation_start",
+    ),
+    path(
         "companies/<uuid:company_pk>/tasks/<uuid:task_pk>/",
         company_planning_views.company_task_detail,
         name="company_task_detail",
@@ -114,6 +120,36 @@ urlpatterns = [
         "companies/<uuid:company_pk>/tasks/<uuid:task_pk>/escalate/",
         company_planning_views.company_task_escalate,
         name="company_task_escalate",
+    ),
+    path(
+        "companies/<uuid:company_pk>/tasks/<uuid:task_pk>/delete/",
+        company_planning_views.company_task_delete,
+        name="company_task_delete",
+    ),
+    path(
+        "companies/<uuid:company_pk>/tasks/<uuid:task_pk>/restore/",
+        company_planning_views.company_task_restore,
+        name="company_task_restore",
+    ),
+    path(
+        "companies/<uuid:company_pk>/tasks/<uuid:task_pk>/files/",
+        company_planning_views.company_task_file_upload,
+        name="company_task_file_upload",
+    ),
+    path(
+        "companies/<uuid:company_pk>/tasks/<uuid:task_pk>/files/<uuid:file_pk>/download/",
+        company_planning_views.company_task_file_download,
+        name="company_task_file_download",
+    ),
+    path(
+        "companies/<uuid:company_pk>/tasks/<uuid:task_pk>/files/<uuid:file_pk>/delete/",
+        company_planning_views.company_task_file_delete,
+        name="company_task_file_delete",
+    ),
+    path(
+        "companies/<uuid:company_pk>/tasks/<uuid:task_pk>/files/<uuid:file_pk>/restore/",
+        company_planning_views.company_task_file_restore,
+        name="company_task_file_restore",
     ),
     path("companies/<uuid:company_pk>/planning/", company_planning_views.company_planning, name="company_planning"),
     path(
@@ -133,6 +169,38 @@ urlpatterns = [
     ),
     path("companies/<uuid:company_pk>/direction/", company_planning_views.company_direction, name="company_direction"),
     path("companies/<uuid:company_pk>/history/", company_planning_views.company_history, name="company_history"),
+    path("companies/<uuid:company_pk>/reports/", company_report_views.company_reports, name="company_reports"),
+    path("companies/<uuid:company_pk>/reports/new/", company_report_views.company_report_new, name="company_report_new"),
+    path(
+        "companies/<uuid:company_pk>/reports/<uuid:report_pk>/",
+        company_report_views.company_report_detail,
+        name="company_report_detail",
+    ),
+    path(
+        "companies/<uuid:company_pk>/reports/<uuid:report_pk>/status/",
+        company_report_views.company_report_status,
+        name="company_report_status",
+    ),
+    path(
+        "companies/<uuid:company_pk>/reports/<uuid:report_pk>/download/",
+        company_report_views.company_report_download,
+        name="company_report_download",
+    ),
+    path(
+        "companies/<uuid:company_pk>/reports/<uuid:report_pk>/files/<uuid:file_pk>/download/",
+        company_report_views.company_report_file_download,
+        name="company_report_file_download",
+    ),
+    path(
+        "companies/<uuid:company_pk>/reports/<uuid:report_pk>/delete/",
+        company_report_views.company_report_delete,
+        name="company_report_delete",
+    ),
+    path(
+        "companies/<uuid:company_pk>/reports/<uuid:report_pk>/restore/",
+        company_report_views.company_report_restore,
+        name="company_report_restore",
+    ),
     path(
         "companies/<uuid:company_pk>/assistant/",
         company_assistant_views.company_assistant,

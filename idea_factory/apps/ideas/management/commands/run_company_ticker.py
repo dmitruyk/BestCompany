@@ -68,6 +68,11 @@ def run_ticker_tick(*, dry_run: bool = False) -> None:
     for msg in task_result.messages:
         logger.info("Task execution: %s", msg)
 
+    from apps.ideas.analytics_reports import run_queued_analytics_reports
+
+    for msg in run_queued_analytics_reports():
+        logger.info("Analytics report: %s", msg)
+
     if should_run_weekly_planning_now():
         logger.info("Running weekly planning (Monday).")
         call_command("run_weekly_planning")

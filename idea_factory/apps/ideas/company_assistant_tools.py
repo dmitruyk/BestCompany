@@ -90,6 +90,10 @@ def execute_assistant_tool(
         )
     if tool_name == "get_navigation_links":
         return fetch_navigation_links(company)
+    if tool_name == "get_analytics_reports":
+        from apps.ideas.analytics_reports import fetch_analytics_reports_for_assistant
+
+        return fetch_analytics_reports_for_assistant(company)
     return f"Unknown tool: {tool_name}"
 
 
@@ -140,6 +144,45 @@ def _dedupe_preserve_order(names: list[str]) -> list[str]:
     return ordered
 
 
+def question_needs_web_search(question: str) -> bool:
+    """True when the user question likely needs external / market data from the web."""
+    q = question.lower()
+    web_words = (
+        "competitor",
+        "competitors",
+        "competition",
+        "market",
+        "industry",
+        "trend",
+        "trends",
+        "pricing",
+        "benchmark",
+        "research",
+        "investigate",
+        "investigation",
+        "compare",
+        "comparison",
+        "who else",
+        "alternative",
+        "alternatives",
+        "market size",
+        "market share",
+        "google",
+        "internet",
+        "web",
+        "online",
+        "current news",
+        "latest",
+        "externally",
+        "outside our",
+    )
+    if any(w in q for w in web_words):
+        return True
+    if "search for" in q or "look up" in q or "find out" in q:
+        return True
+    return False
+
+
 def _refine_tool_selection(question: str, selected: list[str]) -> list[str]:
     """Drop redundant heavy tools when a lighter tool already covers the topic."""
     q = question.lower()
@@ -186,7 +229,19 @@ def select_tools_for_question(question: str) -> list[str]:
     if any(w in q for w in team_words):
         selected.append("get_team_roster")
 
-    if any(w in q for w in ("calendar", "schedule", "overdue", "due", "this week")):
+    if any(
+        w in q
+        for w in (
+            "calendar",
+            "schedule",
+            "overdue",
+            "due",
+            "this week",
+            "event",
+            "events",
+            "planned",
+        )
+    ):
         selected.append("get_calendar")
 
     if any(
@@ -212,6 +267,9 @@ def select_tools_for_question(question: str) -> list[str]:
     if any(w in q for w in ("history", "audit", "what happened", "recent")):
         selected.append("get_recent_history")
 
+    if any(w in q for w in ("report", "reports", "analytics", "analysis")):
+        selected.append("get_analytics_reports")
+
     if any(
         w in q
         for w in (
@@ -230,6 +288,9 @@ def select_tools_for_question(question: str) -> list[str]:
 
     if any(w in q for w in ("idea", "pipeline", "go/no-go", "go no go", "kpi", "mvp")):
         selected.append("get_idea_pipeline_summary")
+
+    if question_needs_web_search(question):
+        selected.append("search_web")
 
     if any(
         w in q
@@ -371,7 +432,7 @@ def create_company_assistant_tools(
 
     @tool
     def get_calendar() -> str:
-        """Calendar actions from company start through the next ~30 days."""
+        """Full calendar: overdue/due-today summary, links, status, descriptions, linked proposals."""
         return fetch_calendar(company)
 
     @tool
@@ -399,6 +460,13 @@ def create_company_assistant_tools(
         """Workspace URLs for markdown links in your answer."""
         return fetch_navigation_links(company)
 
+    @tool
+    def get_analytics_reports() -> str:
+        """Recent analytics reports, status, and executive summaries."""
+        from apps.ideas.analytics_reports import fetch_analytics_reports_for_assistant
+
+        return fetch_analytics_reports_for_assistant(company)
+
     return [
         get_company_overview,
         get_asking_user,
@@ -414,6 +482,7 @@ def create_company_assistant_tools(
         get_strategic_planning_snapshot,
         get_idea_pipeline_summary,
         get_navigation_links,
+        get_analytics_reports,
     ]
 
 
@@ -432,4 +501,5 @@ ALL_ASSISTANT_TOOL_NAMES = [
     "get_strategic_planning_snapshot",
     "get_idea_pipeline_summary",
     "get_navigation_links",
+    "get_analytics_reports",
 ]

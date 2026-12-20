@@ -17,6 +17,7 @@ from .llm_settings import (
     normalize_provider,
     validate_llm_settings,
 )
+from .openai_catalog import get_model_spec
 
 
 def get_provider() -> str:
@@ -35,16 +36,47 @@ def get_model(settings: LLMSettings | None = None) -> Model:
     return _get_ollama_model(cfg.ollama_host, cfg.ollama_model_id)
 
 
-def get_model_for_idea(idea_request) -> Model:
-    """Return model configured for a specific idea request."""
+def get_model_for_idea(idea_request, workload: str | None = None) -> Model:
+    """Return model configured for a specific idea request, optionally routed by workload."""
     cfg = get_llm_settings_for_idea(idea_request)
+    if workload and cfg.provider == PROVIDER_OPENAI:
+        from apps.agents.model_router import route_openai_model
+
+        routed = route_openai_model(cfg.openai_model_id, workload)
+        cfg = LLMSettings(
+            provider=cfg.provider,
+            ollama_host=cfg.ollama_host,
+            ollama_model_id=cfg.ollama_model_id,
+            openai_model_id=routed,
+        )
     with llm_env(cfg):
         return get_model(cfg)
+
+
+def get_model_id_for_idea(idea_request, workload: str | None = None) -> str:
+    """Resolved model id after optional OpenAI workload routing."""
+    cfg = get_llm_settings_for_idea(idea_request)
+    model_id = cfg.model_id_for_provider()
+    if workload and cfg.provider == PROVIDER_OPENAI:
+        from apps.agents.model_router import route_openai_model
+
+        return route_openai_model(cfg.openai_model_id, workload)
+    return model_id
 
 
 def get_model_for_assistant(idea_request=None) -> Model:
     """Return model for company Assistant (service assistant_* config in admin)."""
     cfg = get_llm_settings_for_assistant(idea_request)
+    if cfg.provider == PROVIDER_OPENAI:
+        from apps.agents.model_router import route_openai_model
+
+        routed = route_openai_model(cfg.openai_model_id, "assistant")
+        cfg = LLMSettings(
+            provider=cfg.provider,
+            ollama_host=cfg.ollama_host,
+            ollama_model_id=cfg.ollama_model_id,
+            openai_model_id=routed,
+        )
     with llm_env(cfg):
         return get_model(cfg)
 
@@ -109,6 +141,10 @@ def _get_openai_model(model_id: str) -> Model:
             "Set it in .env or export OPENAI_API_KEY=sk-..."
         )
 
+    spec = get_model_spec(model_id)
+    params: dict = {"max_tokens": 4096}
+    if spec is None or spec.supports_temperature:
+        params["temperature"] = 0.7
     return OpenAIModel(
         client_args={
             "api_key": api_key,
@@ -116,5 +152,5 @@ def _get_openai_model(model_id: str) -> Model:
             "max_retries": 0,
         },
         model_id=model_id,
-        params={"max_tokens": 4096, "temperature": 0.7},
+        params=params,
     )

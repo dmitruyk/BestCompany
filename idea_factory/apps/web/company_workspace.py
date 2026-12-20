@@ -26,6 +26,7 @@ CompanyTab = Literal[
     "direction",
     "calendar",
     "history",
+    "reports",
     "assistant",
     "discussions",
 ]

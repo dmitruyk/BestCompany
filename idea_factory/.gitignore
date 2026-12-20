@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+secrets/
+*.pyc
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+media/
+logs/
+staticfiles/
+db.sqlite3
+.idea/
+.DS_Store

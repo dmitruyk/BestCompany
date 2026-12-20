@@ -10,7 +10,7 @@ from apps.core.access import is_company_owner
 from apps.core.public_urls import public_absolute_url
 from apps.ideas.autonomous_loop import count_unscheduled_selected
 from apps.ideas.best_practices import assess_company_readiness
-from apps.ideas.calendar_context import build_calendar_context
+from apps.ideas.calendar_context import build_assistant_calendar_context
 from apps.ideas.context import build_idea_request_prompt
 from apps.ideas.development_plan import get_development_plan_summary
 from apps.ideas.models import (
@@ -252,10 +252,14 @@ def fetch_director_discussions(company: Company, *, limit: int = 8) -> str:
 
 
 def fetch_calendar(company: Company) -> str:
-    body = build_calendar_context(company)
+    body = build_assistant_calendar_context(company)
     synced = company.calendar_actions.exclude(google_event_id="").count()
     total = company.calendar_actions.count()
-    lines = [body, f"Google Calendar sync: {synced}/{total} entries have a linked Google event."]
+    lines = [
+        body,
+        "",
+        f"Google Calendar sync: {synced}/{total} entries have a linked Google event.",
+    ]
     return "\n".join(lines)
 
 
@@ -303,6 +307,7 @@ def fetch_navigation_links(company: Company) -> str:
         "direction": f"/companies/{pk}/direction/",
         "calendar": f"/companies/{pk}/calendar/",
         "history": f"/companies/{pk}/history/",
+        "reports": f"/companies/{pk}/reports/",
         "assistant": f"/companies/{pk}/assistant/",
     }
     absolute = {key: public_absolute_url(path) for key, path in links.items()}

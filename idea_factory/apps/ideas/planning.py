@@ -5,6 +5,7 @@ import logging
 import os
 import subprocess
 import sys
+import uuid
 from datetime import date, timedelta
 
 from django.contrib.auth.models import AbstractBaseUser
@@ -118,6 +119,11 @@ Use ONLY high-level context below. Prioritize founder-verified direction when pr
 Assign each task to the best agent role or 'human' if founders/operators must act.
 Use depends_on_indices for tasks that must wait on others (0-based within your task list).
 
+For market or competitor research, you may create parallel tasks with execution_mode
+"web_research" (different agents/angles) sharing the same investigation_group label,
+plus one "research_synthesis" task that depends on those research tasks (same
+investigation_group). Synthesis result_summary feeds the next planning cycle.
+
 Context:
 {context}
 """
@@ -166,15 +172,27 @@ def _materialize_tasks(
 
     company = session.company
     created: list[CompanyTask] = []
+    group_labels: dict[str, uuid.UUID] = {}
 
     for idx, item in enumerate(output.tasks):
         assignee_type, agent, human = resolve_assignee(company, item.suggested_role)
         target = week_start + timedelta(days=min(90, max(0, item.target_days_offset)))
+        mode = (item.execution_mode or "standard").strip().lower()
+        if mode not in dict(CompanyTask.ExecutionMode.choices):
+            mode = CompanyTask.ExecutionMode.STANDARD
+        inv_group_id = None
+        label = (item.investigation_group or "").strip()
+        if label:
+            if label not in group_labels:
+                group_labels[label] = uuid.uuid4()
+            inv_group_id = group_labels[label]
         task = CompanyTask.objects.create(
             company=company,
             planning_session=session,
             title=item.title[:255],
             description=(item.description or "")[:8000],
+            execution_mode=mode,
+            investigation_group_id=inv_group_id,
             assignee_type=assignee_type,
             assigned_agent=agent,
             assigned_human=human,

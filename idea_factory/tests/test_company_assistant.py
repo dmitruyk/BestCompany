@@ -16,6 +16,7 @@ from apps.ideas.company_assistant_data import (
 from apps.ideas.company_assistant_tools import (
     execute_assistant_tool,
     execute_assistant_tools,
+    question_needs_web_search,
     select_tools_for_question,
 )
 from apps.ideas.company_assistant_conversations import (
@@ -59,6 +60,24 @@ def test_select_tools_planning_drops_redundant_direction():
 def test_select_tools_includes_calendar_for_schedule_question():
     names = select_tools_for_question("What is on the calendar this week?")
     assert "get_calendar" in names
+
+
+def test_select_tools_includes_calendar_for_overdue_events():
+    names = select_tools_for_question("What should I do with overdue events?")
+    assert "get_calendar" in names
+
+
+def test_question_needs_web_search_for_competitors():
+    assert question_needs_web_search("Who are our main competitors in CRM?") is True
+
+
+def test_question_needs_web_search_for_internal_tasks():
+    assert question_needs_web_search("Do I have any tasks assigned to me?") is False
+
+
+def test_select_tools_includes_search_web_for_market_question():
+    names = select_tools_for_question("Research the market for AI note-taking apps")
+    assert "search_web" in names
 
 
 @pytest.mark.django_db
@@ -189,6 +208,33 @@ def test_company_assistant_forbidden_for_other_user(client, user, company):
 
 
 @pytest.mark.django_db
+def test_run_company_assistant_includes_web_search_when_needed(company, user):
+    mock_out = ChatResponse(response="Competitors include A and B.")
+    with patch(
+        "apps.ideas.company_assistant_runner.validate_llm_settings", return_value=None
+    ), patch(
+        "apps.ideas.company_assistant_runner.get_model_for_assistant", return_value="mock"
+    ), patch(
+        "apps.ideas.company_assistant_runner.execute_assistant_tools", return_value="workspace data"
+    ) as mock_tools, patch(
+        "apps.ideas.company_assistant_runner.gather_web_search_for_assistant",
+        return_value="1. Example Co\n   URL: https://example.com",
+    ) as mock_web, patch(
+        "apps.ideas.company_assistant_runner._run_structured_output_direct",
+        return_value=(mock_out, {}),
+    ) as mock_llm:
+        text = run_company_assistant_response(
+            company, user, "Who are the main competitors in our space?"
+        )
+    assert text == "Competitors include A and B."
+    mock_web.assert_called_once()
+    prompt = mock_llm.call_args[0][3]
+    assert "search_web" in prompt
+    assert "Example Co" in prompt
+    db_tools = mock_tools.call_args[0][2]
+    assert "search_web" not in db_tools
+
+
 def test_run_company_assistant_uses_server_side_tools(company, user):
     mock_out = ChatResponse(response="You have no tasks assigned.")
     with patch(

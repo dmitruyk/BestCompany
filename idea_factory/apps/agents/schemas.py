@@ -257,6 +257,69 @@ class CompanyTaskExecutionOutput(BaseModel):
     )
 
 
+class ConsortiumSpecialistSpec(BaseModel):
+    """A new specialist the lead agent wants to create for this task."""
+
+    name: str = Field(default="", description="Short specialist name")
+    expertise: str = Field(default="", description="What this specialist covers")
+    system_prompt: str = Field(
+        default="",
+        description="System prompt for the new specialist, 2-5 sentences",
+    )
+
+
+class TaskConsortiumPlanOutput(BaseModel):
+    """Lead agent decides whether to convene a consortium for a task."""
+
+    needs_consortium: bool = Field(
+        default=False,
+        description="True when other agents or new specialists should discuss the task",
+    )
+    complexity: str = Field(
+        default="simple",
+        description="simple, moderate, or complex",
+    )
+    invite_agent_ids: list[str] = Field(
+        default_factory=list,
+        description="UUIDs of existing company agents to invite",
+    )
+    invite_roles: list[str] = Field(
+        default_factory=list,
+        description="Fleet roles to invite when IDs are unknown, e.g. cpa, marketer",
+    )
+    new_specialists: list[ConsortiumSpecialistSpec] = Field(
+        default_factory=list,
+        description="New specialists to create with tailored prompts",
+    )
+    rationale: str = Field(default="", description="Why this consortium is or is not needed")
+    create_files: bool = Field(
+        default=False,
+        description="True if the solution should include saved files",
+    )
+
+
+class ConsortiumContributionOutput(BaseModel):
+    """One consortium member's contribution."""
+
+    message: str = Field(default="", description="Discussion contribution")
+    recommended_actions: list[str] = Field(default_factory=list)
+
+
+class ConsortiumFileSpec(BaseModel):
+    """A text file the consortium wants to save for the task."""
+
+    filename: str = Field(default="notes.md")
+    content: str = Field(default="")
+    content_type: str = Field(default="text/markdown")
+
+
+class ConsortiumSynthesisOutput(CompanyTaskExecutionOutput):
+    """Lead agent synthesis after the consortium discussion."""
+
+    decision_summary: str = Field(default="", description="Agreed solution")
+    files: list[ConsortiumFileSpec] = Field(default_factory=list)
+
+
 class ExecutionOutput(BaseModel):
     """Output from executor agent - completion of a calendar action."""
 
@@ -338,6 +401,53 @@ class PlannedTaskItem(BaseModel):
         ge=0,
         le=90,
         description="Days from week start to target completion",
+    )
+    execution_mode: str = Field(
+        default="standard",
+        description=(
+            "standard, web_research (agent uses internet search), or "
+            "research_synthesis (merge prior web_research in same investigation_group)"
+        ),
+    )
+    investigation_group: str = Field(
+        default="",
+        description=(
+            "Optional label linking web_research and research_synthesis tasks "
+            "(same string within one plan)"
+        ),
+    )
+
+
+class AnalyticsReportSource(BaseModel):
+    """One cited source used in an analytics report."""
+
+    title: str = Field(default="", description="Source title")
+    url: str = Field(default="", description="Public https URL when available")
+    note: str = Field(default="", description="How this source was used")
+
+
+class AnalyticsReportOutput(BaseModel):
+    """Structured analytics report produced from uploaded data and/or web search."""
+
+    title: str = Field(description="Report title")
+    executive_summary: str = Field(description="3-6 sentence summary for a decision maker")
+    findings: list[str] = Field(
+        default_factory=list,
+        description="Key findings grounded in uploaded data or cited sources",
+    )
+    analysis: str = Field(default="", description="Detailed analysis")
+    recommendations: list[str] = Field(
+        default_factory=list, description="Actionable recommendations"
+    )
+    limitations: str = Field(
+        default="",
+        description="What could not be verified, missing data, and confidence caveats",
+    )
+    confidence: float = Field(default=0.5, ge=0, le=1)
+    sources: list[AnalyticsReportSource] = Field(default_factory=list)
+    report_markdown: str = Field(
+        default="",
+        description="Full report in Markdown with headings, findings, sources, and limitations",
     )
 
 

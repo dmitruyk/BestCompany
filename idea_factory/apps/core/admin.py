@@ -38,6 +38,7 @@ class ServiceLLMConfigAdmin(admin.ModelAdmin):
                     "ollama_host",
                     "ollama_model_id",
                     "openai_model_id",
+                    "openai_auto_route",
                 ),
             },
         ),

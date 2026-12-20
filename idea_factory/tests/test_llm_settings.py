@@ -26,7 +26,10 @@ def test_service_llm_config_form_renders_model_options() -> None:
     openai_html = str(form["openai_model_id"])
     assert 'value="gpt-4o-mini"' in openai_html
     assert 'value="gpt-4o"' in openai_html
-    assert openai_html.count("<option") == 2
+    assert 'value="gpt-6-luna"' in openai_html
+    assert 'value="gpt-6.2-sol"' in openai_html
+    assert 'value="gpt-6.3-astra"' in openai_html
+    assert openai_html.count("<option") >= 10
 
 
 @pytest.mark.django_db

@@ -182,7 +182,7 @@ def execute_company_task(task: CompanyTask, *, manual_trigger: bool = False) -> 
         return "failed"
 
     try:
-        model = get_model_for_idea(idea)
+        model = get_model_for_idea(idea, "task_execution")
     except (ValueError, ImportError) as e:
         logger.exception("Task execution model setup failed: %s", e)
         locked.status = CompanyTask.Status.TODO
@@ -190,7 +190,60 @@ def execute_company_task(task: CompanyTask, *, manual_trigger: bool = False) -> 
         return "failed"
 
     context = build_strategic_planning_context(company, max_task_lines=15)
-    user_prompt = f"""Complete this company task.
+    from apps.ideas.task_files import task_file_context
+
+    files_ctx = task_file_context(locked)
+    if files_ctx:
+        context = f"{context}\n\n{files_ctx}"
+
+    if locked.execution_mode == CompanyTask.ExecutionMode.WEB_RESEARCH:
+        from apps.ideas.task_web_research import execute_web_research_task
+
+        output, err = execute_web_research_task(locked, agent, model, context)
+        if err == "llm_failed" or output is None:
+            locked.status = CompanyTask.Status.TODO
+            locked.save(update_fields=["status", "updated_at"])
+            return "failed"
+    elif locked.execution_mode == CompanyTask.ExecutionMode.RESEARCH_SYNTHESIS:
+        from apps.ideas.task_web_research import execute_research_synthesis_task
+
+        output, err = execute_research_synthesis_task(locked, agent, model, context)
+        if err == "llm_failed" or output is None:
+            locked.status = CompanyTask.Status.TODO
+            locked.save(update_fields=["status", "updated_at"])
+            return "failed"
+    elif locked.execution_mode == CompanyTask.ExecutionMode.ANALYTICS_REPORT:
+        from apps.ideas.analytics_reports import (
+            create_report_for_task,
+            run_analytics_report,
+        )
+        from apps.agents.schemas import CompanyTaskExecutionOutput
+
+        report = create_report_for_task(locked, agent)
+        if report is None:
+            locked.status = CompanyTask.Status.TODO
+            locked.save(update_fields=["status", "updated_at"])
+            return "failed"
+        outcome = run_analytics_report(report)
+        if outcome != "ready":
+            locked.status = CompanyTask.Status.TODO
+            locked.save(update_fields=["status", "updated_at"])
+            return "failed"
+        report.refresh_from_db()
+        output = CompanyTaskExecutionOutput(
+            result_summary=(report.executive_summary or report.title)[:500],
+            result_notes=f"Analytics report {report.pk}",
+            progress_percent=100,
+        )
+    else:
+        from apps.ideas.task_consortium import (
+            maybe_run_task_consortium,
+            record_task_execution_run,
+        )
+
+        output = maybe_run_task_consortium(locked, agent, idea, context)
+        if output is None:
+            user_prompt = f"""Complete this company task.
 
 Task: {locked.title}
 Description:
@@ -203,26 +256,32 @@ Produce a concrete result_summary for the next planning cycle. If you cannot com
 this without a human (legal, payment, external account, physical world), set needs_human=true.
 """
 
-    system = agent.system_prompt or f"You are {agent.name}, role {agent.get_role_display()}."
-    system += (
-        "\n\nYou are executing an assigned company task. Be specific and actionable "
-        "in result_summary. Do not invent URLs or credentials."
-    )
+            system = agent.system_prompt or f"You are {agent.name}, role {agent.get_role_display()}."
+            system += (
+                "\n\nYou are executing an assigned company task. Be specific and actionable "
+                "in result_summary. Do not invent URLs or credentials."
+            )
 
-    try:
-        output, _ = _run_agent(
-            model,
-            agent.role,
-            system,
-            user_prompt,
-            CompanyTaskExecutionOutput,
-            tools=None,
-        )
-    except Exception:
-        logger.exception("Task LLM failed for task %s", locked.pk)
-        locked.status = CompanyTask.Status.TODO
-        locked.save(update_fields=["status", "updated_at"])
-        return "failed"
+            try:
+                from apps.agents.providers import get_model_for_idea as _get_exec_model
+
+                exec_model = _get_exec_model(idea, "task_execution")
+                output, metrics = _run_agent(
+                    exec_model,
+                    agent.role,
+                    system,
+                    user_prompt,
+                    CompanyTaskExecutionOutput,
+                    tools=None,
+                )
+                record_task_execution_run(
+                    locked, agent, idea, system, user_prompt, metrics, output=output
+                )
+            except Exception:
+                logger.exception("Task LLM failed for task %s", locked.pk)
+                locked.status = CompanyTask.Status.TODO
+                locked.save(update_fields=["status", "updated_at"])
+                return "failed"
 
     if not output:
         locked.status = CompanyTask.Status.TODO
@@ -236,12 +295,25 @@ this without a human (legal, payment, external account, physical world), set nee
         )
         return "escalated"
 
-    locked.result_summary = (output.result_summary or "")[:4000]
-    locked.result_notes = (output.result_notes or "")[:8000]
+    locked.result_summary = str(output.result_summary or "")[:4000]
+    locked.result_notes = str(output.result_notes or "")[:8000]
     locked.progress_percent = min(100, max(0, output.progress_percent))
     assessment = (output.outcome_assessment or "").lower()
     if assessment == "partial" and locked.progress_percent >= 100:
         locked.progress_percent = 75
+
+    if (
+        locked.execution_mode == CompanyTask.ExecutionMode.RESEARCH_SYNTHESIS
+        and assessment == "partial"
+        and (output.result_summary or "").startswith("Waiting for research")
+    ):
+        locked.status = CompanyTask.Status.TODO
+        locked.progress_percent = 0
+        locked.result_summary = ""
+        locked.save(
+            update_fields=["status", "progress_percent", "result_summary", "updated_at"]
+        )
+        return "skipped"
 
     if locked.progress_percent >= 100 or assessment == "success":
         locked.status = CompanyTask.Status.DONE

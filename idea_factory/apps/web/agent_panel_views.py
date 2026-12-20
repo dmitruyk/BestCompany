@@ -31,7 +31,9 @@ def _spawn_agent_panel_process(discussion_pk: str) -> None:
 def start_agent_panel(request: HttpRequest, company_pk: str) -> HttpResponse:
     """Start a panel discussion with selected agents."""
     company = get_company_for_user(request.user, company_pk)
-    agents = list(company.agents.order_by("-priority", "name"))
+    agents = list(
+        company.agents.filter(is_ephemeral=False).order_by("-priority", "name")
+    )
 
     if request.method == "POST":
         question = request.POST.get("question", "").strip()

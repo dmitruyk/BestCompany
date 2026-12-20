@@ -4,13 +4,15 @@ import logging
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.db.models import Prefetch
-from django.http import HttpRequest, HttpResponse, JsonResponse
+from django.http import FileResponse, HttpRequest, HttpResponse, JsonResponse
+from io import BytesIO
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from django.views.decorators.http import require_http_methods, require_POST
 
 from apps.core.access import (
     get_company_for_user,
+    is_app_admin,
     team_members_queryset_for_user,
     user_can_manage_company,
     user_can_reassign_task,
@@ -23,14 +25,20 @@ from apps.ideas.models import (
     CompanyAgent,
     CompanyHistoryEntry,
     CompanyStrategicDirection,
+    CompanyStoredFile,
     CompanyTask,
     CompanyTaskDependency,
     CompanyTeamMember,
     PlanningSession,
 )
+from apps.ideas.market_investigation import (
+    create_market_investigation,
+    investigation_status_message,
+)
 from apps.ideas.planning import monday_of_week, spawn_planning_process, start_planning_session
 from apps.ideas.planning_context import build_strategic_planning_context, get_active_direction
 from apps.ideas.task_execution import get_runnable_tasks, run_task_execution_for_company
+from apps.ideas.task_web_research import web_search_available
 from apps.web.company_workspace import (
     annotate_task_execution_hints,
     build_company_workspace_context,
@@ -45,8 +53,12 @@ def company_tasks(request: HttpRequest, company_pk: str) -> HttpResponse:
     """Task board: assignees, status, progress, dependencies."""
     company = get_company_for_user(request.user, company_pk)
     status_filter = request.GET.get("status", "").strip()
+    show_deleted = is_app_admin(request.user) and request.GET.get("deleted") == "1"
+    task_qs = company.tasks
+    if show_deleted:
+        task_qs = CompanyTask.all_objects.filter(company=company, deleted_at__isnull=False)
     qs = (
-        company.tasks.select_related("assigned_agent", "assigned_human", "planning_session")
+        task_qs.select_related("assigned_agent", "assigned_human", "planning_session")
         .prefetch_related(
             Prefetch(
                 "dependencies",
@@ -73,9 +85,46 @@ def company_tasks(request: HttpRequest, company_pk: str) -> HttpResponse:
             "status_filter": status_filter,
             "status_choices": CompanyTask.Status.choices,
             "runnable_count": ctx["counts"]["runnable_tasks"],
+            "show_deleted": show_deleted,
+            "can_view_deleted": is_app_admin(request.user),
+            "can_manage_company": user_can_manage_company(request.user, company),
+            "web_search_available": web_search_available(),
         }
     )
     return render(request, "web/company_tasks.html", ctx)
+
+
+@login_required
+@require_POST
+def company_market_investigation_start(
+    request: HttpRequest, company_pk: str
+) -> HttpResponse:
+    """Spawn parallel web-research tasks and a synthesis task for market investigation."""
+    company = get_company_for_user(request.user, company_pk)
+    if not user_can_manage_company(request.user, company):
+        messages.error(request, "You do not have permission to start market investigations.")
+        return redirect("company_tasks", company_pk=company_pk)
+    if company.status != Company.Status.ACTIVE:
+        messages.error(request, "Company must be active to start investigations.")
+        return redirect("company_tasks", company_pk=company_pk)
+
+    topic = request.POST.get("topic", "").strip()
+    if not topic:
+        messages.error(request, "Enter a market or competitor topic to investigate.")
+        return redirect("company_tasks", company_pk=company_pk)
+
+    try:
+        group_id, _created = create_market_investigation(company, topic)
+    except ValueError as e:
+        messages.error(request, str(e))
+        return redirect("company_tasks", company_pk=company_pk)
+    except Exception:
+        logger.exception("Market investigation failed for company %s", company.pk)
+        messages.error(request, "Could not create market investigation tasks.")
+        return redirect("company_tasks", company_pk=company_pk)
+
+    messages.success(request, investigation_status_message(company, group_id))
+    return redirect("company_tasks", company_pk=company_pk)
 
 
 @login_required
@@ -131,8 +180,11 @@ def company_task_detail(
     request: HttpRequest, company_pk: str, task_pk: str
 ) -> HttpResponse:
     company = get_company_for_user(request.user, company_pk)
+    task_manager = (
+        CompanyTask.all_objects if is_app_admin(request.user) else CompanyTask.objects
+    )
     task = get_object_or_404(
-        CompanyTask.objects.select_related(
+        task_manager.select_related(
             "assigned_agent", "assigned_human", "planning_session", "calendar_action"
         ),
         pk=task_pk,
@@ -162,8 +214,18 @@ def company_task_detail(
             "dependencies": dependencies,
             "dependents": dependents,
             "status_choices": CompanyTask.Status.choices,
-            "agents": company.agents.all(),
+            "agents": company.agents.filter(is_ephemeral=False),
             "humans": company.team_members.filter(is_active=True),
+            "task_files": (
+                CompanyStoredFile.all_objects.filter(task=task)
+                if is_app_admin(request.user)
+                else task.stored_files.all()
+            ),
+            "consortiums": task.consortiums.prefetch_related(
+                "participants__agent", "messages__agent", "agent_runs"
+            ),
+            "agent_runs": task.agent_runs.select_related("agent"),
+            "can_view_deleted": is_app_admin(request.user),
             "execution_hint": (
                 explain_task_skip(task)
                 if task.status == CompanyTask.Status.TODO
@@ -404,4 +466,146 @@ def company_history(request: HttpRequest, company_pk: str) -> HttpResponse:
             "context_preview": build_strategic_planning_context(company)[:1200],
         }
     )
+    return render(request, "web/company_history.html", ctx)
+
+
+def _task_for_user(request, company, task_pk):
+    manager = CompanyTask.all_objects if is_app_admin(request.user) else CompanyTask.objects
+    return get_object_or_404(manager, pk=task_pk, company=company)
+
+
+@login_required
+@require_POST
+def company_task_delete(
+    request: HttpRequest, company_pk: str, task_pk: str
+) -> HttpResponse:
+    company = get_company_for_user(request.user, company_pk)
+    if not user_can_manage_company(request.user, company):
+        messages.error(request, "You cannot delete this task.")
+        return redirect("company_task_detail", company_pk=company_pk, task_pk=task_pk)
+    task = get_object_or_404(CompanyTask, pk=task_pk, company=company)
+    task.soft_delete(request.user)
+    record_history(
+        company,
+        CompanyHistoryEntry.EntryType.TASK_DELETED,
+        task.title,
+        summary="Task soft-deleted; still visible to admins.",
+        related_task=task,
+    )
+    messages.success(request, f"Task «{task.title}» deleted.")
+    return redirect("company_tasks", company_pk=company_pk)
+
+
+@login_required
+@require_POST
+def company_task_restore(
+    request: HttpRequest, company_pk: str, task_pk: str
+) -> HttpResponse:
+    company = get_company_for_user(request.user, company_pk)
+    if not is_app_admin(request.user):
+        messages.error(request, "Only admins can restore deleted tasks.")
+        return redirect("company_tasks", company_pk=company_pk)
+    task = get_object_or_404(CompanyTask.all_objects, pk=task_pk, company=company)
+    task.restore()
+    record_history(
+        company,
+        CompanyHistoryEntry.EntryType.TASK_RESTORED,
+        task.title,
+        summary="Task restored by admin.",
+        related_task=task,
+    )
+    messages.success(request, f"Task «{task.title}» restored.")
+    return redirect("company_task_detail", company_pk=company_pk, task_pk=task_pk)
+
+
+@login_required
+@require_POST
+def company_task_file_upload(
+    request: HttpRequest, company_pk: str, task_pk: str
+) -> HttpResponse:
+    from apps.ideas.task_files import save_user_task_file
+
+    company = get_company_for_user(request.user, company_pk)
+    task = _task_for_user(request, company, task_pk)
+    if task.is_deleted:
+        messages.error(request, "Restore the task before adding files.")
+        return redirect("company_task_detail", company_pk=company_pk, task_pk=task_pk)
+    if not user_can_update_task(request.user, task) and not user_can_manage_company(
+        request.user, company
+    ):
+        messages.error(request, "You cannot add files to this task.")
+        return redirect("company_task_detail", company_pk=company_pk, task_pk=task_pk)
+    uploaded = request.FILES.get("file")
+    if not uploaded:
+        messages.error(request, "Choose a file to upload.")
+        return redirect("company_task_detail", company_pk=company_pk, task_pk=task_pk)
+    stored, err = save_user_task_file(
+        company=company, task=task, uploaded=uploaded, user=request.user
+    )
+    if err:
+        messages.error(request, err)
+    else:
+        messages.success(request, f"Saved {stored.original_filename}.")
+    return redirect("company_task_detail", company_pk=company_pk, task_pk=task_pk)
+
+
+@login_required
+@require_http_methods(["GET"])
+def company_task_file_download(
+    request: HttpRequest, company_pk: str, task_pk: str, file_pk: str
+) -> HttpResponse:
+    from apps.ideas.task_files import download_stored_file
+
+    company = get_company_for_user(request.user, company_pk)
+    task = _task_for_user(request, company, task_pk)
+    file_manager = (
+        CompanyStoredFile.all_objects
+        if is_app_admin(request.user)
+        else CompanyStoredFile.objects
+    )
+    stored = get_object_or_404(file_manager, pk=file_pk, company=company, task=task)
+    data = download_stored_file(stored)
+    response = FileResponse(
+        BytesIO(data),
+        as_attachment=True,
+        filename=stored.original_filename,
+        content_type=stored.content_type or "application/octet-stream",
+    )
+    return response
+
+
+@login_required
+@require_POST
+def company_task_file_delete(
+    request: HttpRequest, company_pk: str, task_pk: str, file_pk: str
+) -> HttpResponse:
+    from apps.ideas.task_files import soft_delete_stored_file
+
+    company = get_company_for_user(request.user, company_pk)
+    task = _task_for_user(request, company, task_pk)
+    if not user_can_manage_company(request.user, company):
+        messages.error(request, "You cannot delete this file.")
+        return redirect("company_task_detail", company_pk=company_pk, task_pk=task_pk)
+    stored = get_object_or_404(CompanyStoredFile, pk=file_pk, company=company, task=task)
+    soft_delete_stored_file(stored, request.user)
+    messages.success(request, f"Deleted {stored.original_filename}.")
+    return redirect("company_task_detail", company_pk=company_pk, task_pk=task_pk)
+
+
+@login_required
+@require_POST
+def company_task_file_restore(
+    request: HttpRequest, company_pk: str, task_pk: str, file_pk: str
+) -> HttpResponse:
+    company = get_company_for_user(request.user, company_pk)
+    if not is_app_admin(request.user):
+        messages.error(request, "Only admins can restore deleted files.")
+        return redirect("company_task_detail", company_pk=company_pk, task_pk=task_pk)
+    task = _task_for_user(request, company, task_pk)
+    stored = get_object_or_404(
+        CompanyStoredFile.all_objects, pk=file_pk, company=company, task=task
+    )
+    stored.restore()
+    messages.success(request, f"Restored {stored.original_filename}.")
+    return redirect("company_task_detail", company_pk=company_pk, task_pk=task_pk)
     return render(request, "web/company_history.html", ctx)

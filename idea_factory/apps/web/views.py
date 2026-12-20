@@ -419,7 +419,7 @@ def company_detail(request: HttpRequest, pk: str) -> HttpResponse:
     ctx = build_company_workspace_context(company, active_tab="overview")
     ctx.update(
         {
-            "agents": company.agents.all(),
+            "agents": company.agents.filter(is_ephemeral=False),
             "discussions": company.discussions.all()[:15],
             "agent_panels": company.agent_panel_discussions.filter(
                 user=request.user
@@ -801,11 +801,28 @@ def action_schedule(request: HttpRequest, company_pk: str, action_pk: str) -> Ht
 @login_required
 @require_POST
 def action_reject(request: HttpRequest, company_pk: str, action_pk: str) -> HttpResponse:
-    """Reject an action proposal."""
+    """Reject an action proposal (proposed or selected; clears calendar if scheduled)."""
     company = get_company_for_user(request.user, company_pk)
     action = get_object_or_404(ActionProposal, pk=action_pk, discussion__company=company)
-    action.status = ActionProposal.ActionStatus.REJECTED
-    action.save(update_fields=["status"])
+    if not action.owner_can_reject():
+        messages.error(
+            request,
+            "This action cannot be rejected — it may already be completed on the calendar.",
+        )
+        return redirect(
+            "director_discussion_detail",
+            company_pk=company_pk,
+            discussion_pk=str(action.discussion_id),
+        )
+    try:
+        action.reject_by_owner()
+    except ValueError as exc:
+        messages.error(request, str(exc))
+        return redirect(
+            "director_discussion_detail",
+            company_pk=company_pk,
+            discussion_pk=str(action.discussion_id),
+        )
     action.discussion.try_complete_selection()
     return redirect(
         "director_discussion_detail",
