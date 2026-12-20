@@ -1,32 +1,35 @@
 {% extends "base.html" %}
+{% load i18n %}
 {% load web_extras %}
 
-{% block title %}Service LLM - Idea Factory{% endblock %}
+{% block title %}{% trans "Service LLM" %} - {% trans "Idea Factory" %}{% endblock %}
 
 {% block content %}
 <div class="max-w-2xl">
     <div class="mb-6">
-        <a href="{% url 'home' %}" class="link-back">← Idea requests</a>
-        <h1 class="text-2xl font-bold text-slate-900 mt-1">Service LLM</h1>
+        <a href="{% url 'home' %}" class="link-back">← {% trans "Idea requests" %}</a>
+        <h1 class="text-2xl font-bold text-slate-900 mt-1">{% trans "Service LLM" %}</h1>
         <p class="text-sm text-slate-500 mt-1">
-            Service-wide defaults for idea pipelines, agents, and the company Assistant.
+            {% blocktrans %}Service-wide defaults for idea pipelines, agents, and the company Assistant.
             API keys stay in <code class="bg-slate-100 px-1 rounded text-xs">.env</code>
-            (<code class="bg-slate-100 px-1 rounded text-xs">OPENAI_API_KEY</code> for OpenAI).
+            (<code class="bg-slate-100 px-1 rounded text-xs">OPENAI_API_KEY</code> for OpenAI).{% endblocktrans %}
         </p>
     </div>
 
-    {% guide_hint title="Two configuration layers" body="Service default powers new idea requests and most agent work. Company Assistant can use the same settings or its own provider and model — useful when you want a faster local model for chat and a stronger model for pipelines." %}
+    {% trans "Two configuration layers" as guide_llm_title %}
+    {% trans "Service default powers new idea requests and most agent work. Company Assistant can use the same settings or its own provider and model — useful when you want a faster local model for chat and a stronger model for pipelines." as guide_llm_body %}
+    {% guide_hint title=guide_llm_title body=guide_llm_body %}
 
-    <section class="mb-6 space-y-3" aria-label="Active configuration">
+    <section class="mb-6 space-y-3" aria-label="{% trans 'Active configuration' %}">
         <div class="p-4 rounded-lg border text-sm {% if provider_error %}bg-amber-50 border-amber-200{% else %}bg-emerald-50 border-emerald-200{% endif %}" role="status">
             <p class="font-semibold {% if provider_error %}text-amber-900{% else %}text-emerald-900{% endif %}">
-                Service default (ideas &amp; pipeline)
+                {% trans "Service default (ideas & pipeline)" %}
             </p>
             <p class="mt-1 {% if provider_error %}text-amber-800{% else %}text-emerald-800{% endif %}">
                 <span class="font-medium">{{ active_settings.provider }}</span>
                 · <span class="font-medium">{{ active_settings.model_id_for_provider }}</span>
                 {% if active_settings.provider == 'ollama' %}
-                · host <code class="text-xs bg-white/60 px-1 rounded">{{ active_settings.ollama_host }}</code>
+                · {% trans "host" %} <code class="text-xs bg-white/60 px-1 rounded">{{ active_settings.ollama_host }}</code>
                 {% endif %}
             </p>
             {% if provider_error %}
@@ -35,12 +38,12 @@
         </div>
 
         <div class="p-4 rounded-lg border text-sm {% if assistant_error %}bg-amber-50 border-amber-200{% else %}bg-slate-100 border-slate-200{% endif %}" role="status">
-            <p class="font-semibold text-slate-900">Company Assistant (active)</p>
+            <p class="font-semibold text-slate-900">{% trans "Company Assistant (active)" %}</p>
             <p class="mt-1 text-slate-700">
                 <span class="font-medium">{{ assistant_settings.provider }}</span>
                 · <span class="font-medium">{{ assistant_settings.model_id_for_provider }}</span>
             </p>
-            <p class="text-xs text-slate-500 mt-1">Used on every company Assistant tab. Configure in the Assistant section below.</p>
+            <p class="text-xs text-slate-500 mt-1">{% trans "Used on every company Assistant tab. Configure in the Assistant section below." %}</p>
             {% if assistant_error %}
             <p class="mt-2 text-amber-800" role="alert">{{ assistant_error }}</p>
             {% endif %}
@@ -48,11 +51,11 @@
 
         {% if active_settings.provider == 'openai' or assistant_settings.provider == 'openai' %}
         <p class="text-sm text-slate-600" role="status">
-            OpenAI API key:
+            {% trans "OpenAI API key:" %}
             {% if openai_key_set %}
-            <span class="text-emerald-700 font-medium">set in .env</span>
+            <span class="text-emerald-700 font-medium">{% trans "set in .env" %}</span>
             {% else %}
-            <span class="text-red-700 font-medium">missing — add OPENAI_API_KEY to .env and restart the server</span>
+            <span class="text-red-700 font-medium">{% trans "missing — add OPENAI_API_KEY to .env and restart the server" %}</span>
             {% endif %}
         </p>
         {% endif %}
@@ -68,24 +71,24 @@
         {% endif %}
 
         <fieldset class="space-y-4">
-            <legend class="text-sm font-semibold text-slate-900">Service default (ideas &amp; pipeline)</legend>
+            <legend class="text-sm font-semibold text-slate-900">{% trans "Service default (ideas & pipeline)" %}</legend>
             <p class="text-xs text-slate-500 -mt-2">{{ form.default_provider.help_text }}</p>
             <div>
-                <label for="id_default_provider" class="block text-sm font-medium text-slate-700 mb-1">Provider</label>
+                <label for="id_default_provider" class="block text-sm font-medium text-slate-700 mb-1">{% trans "Provider" %}</label>
                 {{ form.default_provider }}
                 {% if form.default_provider.errors %}<p class="text-xs text-red-600 mt-1">{{ form.default_provider.errors.0 }}</p>{% endif %}
             </div>
 
             <div id="ollama-fields" class="space-y-4 border-t border-slate-100 pt-4">
-                <p class="text-sm font-medium text-slate-800">Ollama</p>
+                <p class="text-sm font-medium text-slate-800">{% trans "Ollama" %}</p>
                 <div>
-                    <label for="id_ollama_host" class="block text-sm font-medium text-slate-700 mb-1">Host URL</label>
+                    <label for="id_ollama_host" class="block text-sm font-medium text-slate-700 mb-1">{% trans "Host URL" %}</label>
                     {{ form.ollama_host }}
                     <p class="text-xs text-slate-500 mt-1">{{ form.ollama_host.help_text }}</p>
                     {% if form.ollama_host.errors %}<p class="text-xs text-red-600 mt-1">{{ form.ollama_host.errors.0 }}</p>{% endif %}
                 </div>
                 <div>
-                    <label for="id_ollama_model_id" class="block text-sm font-medium text-slate-700 mb-1">Model</label>
+                    <label for="id_ollama_model_id" class="block text-sm font-medium text-slate-700 mb-1">{% trans "Model" %}</label>
                     {{ form.ollama_model_id }}
                     <p class="text-xs text-slate-500 mt-1">{{ form.ollama_model_id.help_text }}</p>
                     {% if form.ollama_model_id.errors %}<p class="text-xs text-red-600 mt-1">{{ form.ollama_model_id.errors.0 }}</p>{% endif %}
@@ -93,9 +96,9 @@
             </div>
 
             <div id="openai-fields" class="space-y-4 border-t border-slate-100 pt-4">
-                <p class="text-sm font-medium text-slate-800">OpenAI</p>
+                <p class="text-sm font-medium text-slate-800">{% trans "OpenAI" %}</p>
                 <div>
-                    <label for="id_openai_model_id" class="block text-sm font-medium text-slate-700 mb-1">Model</label>
+                    <label for="id_openai_model_id" class="block text-sm font-medium text-slate-700 mb-1">{% trans "Model" %}</label>
                     {{ form.openai_model_id }}
                     <p class="text-xs text-slate-500 mt-1">{{ form.openai_model_id.help_text }}</p>
                     {% if form.openai_model_id.errors %}<p class="text-xs text-red-600 mt-1">{{ form.openai_model_id.errors.0 }}</p>{% endif %}
@@ -103,7 +106,7 @@
                 <div class="flex items-start gap-2">
                     {{ form.openai_auto_route }}
                     <label for="id_openai_auto_route" class="text-sm text-slate-700">
-                        Optimize OpenAI model and cost by workload
+                        {% trans "Optimize OpenAI model and cost by workload" %}
                         <span class="block text-xs text-slate-500 mt-1">{{ form.openai_auto_route.help_text }}</span>
                     </label>
                 </div>
@@ -111,22 +114,22 @@
         </fieldset>
 
         <fieldset class="space-y-4 border-t border-slate-200 pt-6">
-            <legend class="text-sm font-semibold text-slate-900">Company Assistant</legend>
-            <p class="text-xs text-slate-500 -mt-2">Optional overrides for the read-only Assistant on each company. Per-idea provider overrides still apply to individual requests.</p>
+            <legend class="text-sm font-semibold text-slate-900">{% trans "Company Assistant" %}</legend>
+            <p class="text-xs text-slate-500 -mt-2">{% trans "Optional overrides for the read-only Assistant on each company. Per-idea provider overrides still apply to individual requests." %}</p>
             <div>
-                <label for="id_assistant_provider" class="block text-sm font-medium text-slate-700 mb-1">Assistant provider</label>
+                <label for="id_assistant_provider" class="block text-sm font-medium text-slate-700 mb-1">{% trans "Assistant provider" %}</label>
                 {{ form.assistant_provider }}
                 <p class="text-xs text-slate-500 mt-1">{{ form.assistant_provider.help_text }}</p>
                 {% if form.assistant_provider.errors %}<p class="text-xs text-red-600 mt-1">{{ form.assistant_provider.errors.0 }}</p>{% endif %}
             </div>
             <div id="assistant-ollama-fields">
-                <label for="id_assistant_ollama_model_id" class="block text-sm font-medium text-slate-700 mb-1">Assistant Ollama model</label>
+                <label for="id_assistant_ollama_model_id" class="block text-sm font-medium text-slate-700 mb-1">{% trans "Assistant Ollama model" %}</label>
                 {{ form.assistant_ollama_model_id }}
                 <p class="text-xs text-slate-500 mt-1">{{ form.assistant_ollama_model_id.help_text }}</p>
                 {% if form.assistant_ollama_model_id.errors %}<p class="text-xs text-red-600 mt-1">{{ form.assistant_ollama_model_id.errors.0 }}</p>{% endif %}
             </div>
             <div id="assistant-openai-fields">
-                <label for="id_assistant_openai_model_id" class="block text-sm font-medium text-slate-700 mb-1">Assistant OpenAI model</label>
+                <label for="id_assistant_openai_model_id" class="block text-sm font-medium text-slate-700 mb-1">{% trans "Assistant OpenAI model" %}</label>
                 {{ form.assistant_openai_model_id }}
                 <p class="text-xs text-slate-500 mt-1">{{ form.assistant_openai_model_id.help_text }}</p>
                 {% if form.assistant_openai_model_id.errors %}<p class="text-xs text-red-600 mt-1">{{ form.assistant_openai_model_id.errors.0 }}</p>{% endif %}
@@ -135,15 +138,15 @@
 
         <div class="border-t border-slate-200 pt-4 space-y-4">
             <p class="text-xs text-slate-500">
-                Connection tests use the <strong>saved</strong> configuration (save first if you changed values above).
+                {% blocktrans %}Connection tests use the <strong>saved</strong> configuration (save first if you changed values above).{% endblocktrans %}
             </p>
             <div class="flex flex-wrap gap-3">
-                <button type="submit" class="btn-primary">Save settings</button>
+                <button type="submit" class="btn-primary">{% trans "Save settings" %}</button>
                 <button type="button" id="test-llm-btn" class="btn-secondary" aria-describedby="test-llm-result">
-                    Test service connection
+                    {% trans "Test service connection" %}
                 </button>
                 <button type="button" id="test-assistant-llm-btn" class="btn-secondary" aria-describedby="test-assistant-llm-result">
-                    Test Assistant LLM
+                    {% trans "Test Assistant LLM" %}
                 </button>
             </div>
             <p id="test-llm-result" class="text-sm hidden" aria-live="polite"></p>
@@ -152,25 +155,25 @@
     </form>
 
     <section class="mt-8 bg-white rounded-xl shadow-sm border border-slate-200 p-6 text-sm text-slate-700" aria-labelledby="llm-setup-heading">
-        <h2 id="llm-setup-heading" class="text-lg font-semibold text-slate-900 mb-4">Setup guide</h2>
+        <h2 id="llm-setup-heading" class="text-lg font-semibold text-slate-900 mb-4">{% trans "Setup guide" %}</h2>
 
-        <h3 class="font-semibold text-slate-800 mb-2">Ollama (local)</h3>
+        <h3 class="font-semibold text-slate-800 mb-2">{% trans "Ollama (local)" %}</h3>
         <ol class="list-decimal list-inside space-y-2">
-            <li>Install and run <a href="https://ollama.com/" class="text-indigo-600 hover:text-indigo-800" target="_blank" rel="noopener noreferrer">Ollama</a> on the host the app can reach.</li>
-            <li>Pull a model (e.g. <code class="bg-slate-100 px-1 rounded text-xs">ollama pull llama3.2</code>) and select it above.</li>
-            <li>Set host URL to your Ollama API (default <code class="bg-slate-100 px-1 rounded text-xs">http://localhost:11434</code>).</li>
-            <li>Click <strong>Test service connection</strong> after saving.</li>
+            <li>{% blocktrans %}Install and run <a href="https://ollama.com/" class="text-indigo-600 hover:text-indigo-800" target="_blank" rel="noopener noreferrer">Ollama</a> on the host the app can reach.{% endblocktrans %}</li>
+            <li>{% blocktrans %}Pull a model (e.g. <code class="bg-slate-100 px-1 rounded text-xs">ollama pull llama3.2</code>) and select it above.{% endblocktrans %}</li>
+            <li>{% blocktrans %}Set host URL to your Ollama API (default <code class="bg-slate-100 px-1 rounded text-xs">http://localhost:11434</code>).{% endblocktrans %}</li>
+            <li>{% blocktrans %}Click <strong>Test service connection</strong> after saving.{% endblocktrans %}</li>
         </ol>
 
-        <h3 class="font-semibold text-slate-800 mt-6 mb-2">OpenAI (cloud)</h3>
+        <h3 class="font-semibold text-slate-800 mt-6 mb-2">{% trans "OpenAI (cloud)" %}</h3>
         <ol class="list-decimal list-inside space-y-2">
-            <li>Add <code class="bg-slate-100 px-1 rounded text-xs">OPENAI_API_KEY</code> to <code class="bg-slate-100 px-1 rounded text-xs">.env</code> and restart the Django process.</li>
-            <li>Choose a model, save, then run <strong>Test service connection</strong>.</li>
-            <li>Individual idea requests can still override provider in the request form.</li>
+            <li>{% blocktrans %}Add <code class="bg-slate-100 px-1 rounded text-xs">OPENAI_API_KEY</code> to <code class="bg-slate-100 px-1 rounded text-xs">.env</code> and restart the Django process.{% endblocktrans %}</li>
+            <li>{% blocktrans %}Choose a model, save, then run <strong>Test service connection</strong>.{% endblocktrans %}</li>
+            <li>{% trans "Individual idea requests can still override provider in the request form." %}</li>
         </ol>
 
         <p class="mt-4 text-xs text-slate-500">
-            CLI check: <code class="bg-slate-100 px-1 rounded text-xs">python manage.py check_assistant_llm</code>
+            {% blocktrans %}CLI check: <code class="bg-slate-100 px-1 rounded text-xs">python manage.py check_assistant_llm</code>{% endblocktrans %}
         </p>
     </section>
 </div>
@@ -183,6 +186,8 @@
     const openaiBlock = document.getElementById('openai-fields');
     const assistantOllama = document.getElementById('assistant-ollama-fields');
     const assistantOpenai = document.getElementById('assistant-openai-fields');
+    const i18nTesting = '{% trans "Testing…"|escapejs %}';
+    const i18nRequestFailed = '{% trans "Request failed:"|escapejs %}';
 
     function effectiveProvider(selectEl, fallbackSelect) {
         const v = selectEl && selectEl.value;
@@ -207,7 +212,7 @@
         const label = button.textContent;
         testResult.classList.remove('hidden', 'text-emerald-700', 'text-red-700');
         testResult.classList.add('text-slate-600');
-        testResult.textContent = 'Testing…';
+        testResult.textContent = i18nTesting;
         button.disabled = true;
         button.setAttribute('aria-busy', 'true');
         try {
@@ -220,7 +225,7 @@
             testResult.classList.remove('text-slate-600', 'text-emerald-700', 'text-red-700');
             testResult.classList.add(data.ok ? 'text-emerald-700' : 'text-red-700');
         } catch (e) {
-            testResult.textContent = 'Request failed: ' + e;
+            testResult.textContent = i18nRequestFailed + ' ' + e;
             testResult.classList.add('text-red-700');
         } finally {
             button.disabled = false;

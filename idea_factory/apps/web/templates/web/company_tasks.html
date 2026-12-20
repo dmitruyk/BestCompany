@@ -1,10 +1,13 @@
 {% extends "base.html" %}
+{% load i18n %}
 {% load web_extras %}
 
-{% block title %}Tasks - {{ company.name }}{% endblock %}
+{% block title %}{% blocktrans with name=company.name %}Tasks - {{ name }}{% endblocktrans %}{% endblock %}
 
 {% block content %}
-{% guide_hint title="Task board — run and control work" body="Agent tasks run on the hourly ticker or via Run agent tasks now when To Do, assigned to AI, and unblocked. Starting a task sets its due date to today so you are never blocked by an old plan date. Human-assigned tasks must be updated on the task page. Metrics above use the same names as planning and the ticker logs." %}
+{% trans "Task board — run and control work" as hint_title %}
+{% trans "Agent tasks run on the hourly ticker or via Run agent tasks now when To Do, assigned to AI, and unblocked. Starting a task sets its due date to today so you are never blocked by an old plan date. Human-assigned tasks must be updated on the task page. Metrics above use the same names as planning and the ticker logs." as hint_body %}
+{% guide_hint title=hint_title body=hint_body %}
 
 {% include "web/includes/company_header.html" %}
 {% include "web/includes/company_nav.html" %}
@@ -17,81 +20,81 @@
             {% csrf_token %}
             <button type="submit" class="btn-primary"
                 {% if company.status != 'ACTIVE' or runnable_count == 0 %}disabled{% endif %}
-                aria-label="Run agent tasks now"
-                title="{% if runnable_count == 0 %}No eligible agent tasks — see hints on each row{% else %}Run up to {{ runnable_count }} eligible task(s){% endif %}">
-                Run agent tasks now{% if runnable_count %} ({{ runnable_count }}){% endif %}
+                aria-label="{% trans 'Run agent tasks now' %}"
+                title="{% if runnable_count == 0 %}{% trans 'No eligible agent tasks — see hints on each row' %}{% else %}{% blocktrans with n=runnable_count %}Run up to {{ n }} eligible task(s){% endblocktrans %}{% endif %}">
+                {% trans "Run agent tasks now" %}{% if runnable_count %} ({{ runnable_count }}){% endif %}
             </button>
         </form>
-        <a href="{% url 'company_planning' company_pk=company.pk %}" class="btn-secondary">Start planning</a>
+        <a href="{% url 'company_planning' company_pk=company.pk %}" class="btn-secondary">{% trans "Start planning" %}</a>
     </div>
     {% if can_manage_company %}
     <form method="post" action="{% url 'company_market_investigation_start' company_pk=company.pk %}"
         class="flex flex-col sm:flex-row gap-2 items-stretch sm:items-end max-w-xl w-full sm:w-auto"
-        aria-label="Start market investigation">
+        aria-label="{% trans 'Start market investigation' %}">
         {% csrf_token %}
         <label class="flex-1 min-w-[12rem]">
-            <span class="block text-xs font-medium text-slate-600 mb-1">Market investigation</span>
+            <span class="block text-xs font-medium text-slate-600 mb-1">{% trans "Market investigation" %}</span>
             <input type="text" name="topic" required maxlength="500"
-                placeholder="e.g. B2B project management SaaS competitors"
+                placeholder="{% trans 'e.g. B2B project management SaaS competitors' %}"
                 class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
                 {% if company.status != 'ACTIVE' %}disabled{% endif %}
-                aria-label="Investigation topic" />
+                aria-label="{% trans 'Investigation topic' %}" />
         </label>
         <button type="submit" class="btn-secondary whitespace-nowrap"
             {% if company.status != 'ACTIVE' %}disabled{% endif %}
-            title="Creates 3 agent web-research tasks and 1 synthesis task">
-            Start investigation
+            title="{% trans 'Creates 3 agent web-research tasks and 1 synthesis task' %}">
+            {% trans "Start investigation" %}
         </button>
     </form>
     {% endif %}
 </div>
 {% if can_manage_company and not web_search_available %}
 <p class="text-sm text-amber-800 bg-amber-50 border border-amber-100 rounded-lg px-3 py-2 mb-4" role="note">
-    Web search requires <code class="text-xs">ddgs</code> or <code class="text-xs">duckduckgo-search</code> (pip install ddgs). Research tasks will note if search is unavailable.
+    {% trans "Web search requires" %} <code class="text-xs">ddgs</code> {% trans "or" %} <code class="text-xs">duckduckgo-search</code> {% trans "(pip install ddgs). Research tasks will note if search is unavailable." %}
 </p>
 {% endif %}
 
-<nav class="mb-4 flex flex-wrap gap-2" aria-label="Filter by status">
+<nav class="mb-4 flex flex-wrap gap-2" aria-label="{% trans 'Filter by status' %}">
     <a href="{% url 'company_tasks' company_pk=company.pk %}"
-        class="px-3 py-1 rounded-full text-sm {% if not status_filter %}bg-indigo-100 text-indigo-800 font-medium{% else %}bg-slate-100 text-slate-600 hover:bg-slate-200{% endif %}">All</a>
+        class="px-3 py-1 rounded-full text-sm {% if not status_filter %}bg-indigo-100 text-indigo-800 font-medium{% else %}bg-slate-100 text-slate-600 hover:bg-slate-200{% endif %}">{% trans "All" %}</a>
     {% for value, label in status_choices %}
     <a href="{% url 'company_tasks' company_pk=company.pk %}?status={{ value }}"
         class="px-3 py-1 rounded-full text-sm {% if status_filter == value %}bg-indigo-100 text-indigo-800 font-medium{% else %}bg-slate-100 text-slate-600 hover:bg-slate-200{% endif %}">{{ label }}</a>
     {% endfor %}
     {% if can_view_deleted %}
     <a href="{% url 'company_tasks' company_pk=company.pk %}?deleted=1"
-        class="px-3 py-1 rounded-full text-sm {% if show_deleted %}bg-amber-100 text-amber-800 font-medium{% else %}bg-slate-100 text-slate-600 hover:bg-slate-200{% endif %}">Deleted</a>
+        class="px-3 py-1 rounded-full text-sm {% if show_deleted %}bg-amber-100 text-amber-800 font-medium{% else %}bg-slate-100 text-slate-600 hover:bg-slate-200{% endif %}">{% trans "Deleted" %}</a>
     {% endif %}
 </nav>
 
-<div class="space-y-3" role="list" aria-label="Company tasks">
+<div class="space-y-3" role="list" aria-label="{% trans 'Company tasks' %}">
     {% for task in tasks %}
     <article class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm hover:border-indigo-200" role="listitem">
         <div class="flex flex-col sm:flex-row sm:justify-between gap-3">
             <div class="min-w-0 flex-1">
                 <a href="{% url 'company_task_detail' company_pk=company.pk task_pk=task.pk %}" class="font-semibold text-slate-900 hover:text-indigo-700">{{ task.title }}</a>
                 {% if task.execution_mode == 'web_research' %}
-                <span class="ml-2 inline-flex px-1.5 py-0.5 rounded text-xs font-medium bg-sky-100 text-sky-800">Web research</span>
+                <span class="ml-2 inline-flex px-1.5 py-0.5 rounded text-xs font-medium bg-sky-100 text-sky-800">{% trans "Web research" %}</span>
                 {% elif task.execution_mode == 'research_synthesis' %}
-                <span class="ml-2 inline-flex px-1.5 py-0.5 rounded text-xs font-medium bg-violet-100 text-violet-800">Synthesis</span>
+                <span class="ml-2 inline-flex px-1.5 py-0.5 rounded text-xs font-medium bg-violet-100 text-violet-800">{% trans "Synthesis" %}</span>
                 {% endif %}
                 <p class="text-sm text-slate-600 mt-1 line-clamp-2">{{ task.description|truncatewords:40 }}</p>
                 {% if task.execution_hint %}
                 <p class="text-xs text-amber-800 bg-amber-50 border border-amber-100 rounded-lg px-2 py-1 mt-2" role="note">
-                    <span class="font-medium">Not auto-runnable:</span> {{ task.execution_hint }}
+                    <span class="font-medium">{% trans "Not auto-runnable:" %}</span> {{ task.execution_hint }}
                 </p>
                 {% endif %}
                 {% if task.dependencies.all %}
                 <p class="text-xs text-slate-500 mt-2">
-                    Depends on:
+                    {% trans "Depends on:" %}
                     {% for dep in task.dependencies.all %}
                     <span class="inline-flex px-1.5 py-0.5 rounded bg-slate-100">{{ dep.depends_on.title }}</span>
                     {% endfor %}
-                    {% if task.is_blocked_by_dependencies %}<span class="text-amber-700 font-medium">· blocked</span>{% endif %}
+                    {% if task.is_blocked_by_dependencies %}<span class="text-amber-700 font-medium">· {% trans "blocked" %}</span>{% endif %}
                 </p>
                 {% endif %}
                 {% if task.result_summary and task.status == 'DONE' %}
-                <p class="text-xs text-slate-600 mt-2 border-l-2 border-emerald-300 pl-2">Result: {{ task.result_summary|truncatewords:25 }}</p>
+                <p class="text-xs text-slate-600 mt-2 border-l-2 border-emerald-300 pl-2">{% trans "Result:" %} {{ task.result_summary|truncatewords:25 }}</p>
                 {% endif %}
             </div>
             <div class="flex flex-col items-end gap-2 shrink-0 text-sm">
@@ -102,23 +105,23 @@
                     {% else %}bg-slate-100 text-slate-700{% endif %}">
                     {{ task.get_status_display }}
                 </span>
-                <div class="w-32 h-2 bg-slate-100 rounded-full overflow-hidden" role="progressbar" aria-valuenow="{{ task.progress_percent }}" aria-valuemin="0" aria-valuemax="100" aria-label="Task progress">
+                <div class="w-32 h-2 bg-slate-100 rounded-full overflow-hidden" role="progressbar" aria-valuenow="{{ task.progress_percent }}" aria-valuemin="0" aria-valuemax="100" aria-label="{% trans 'Task progress' %}">
                     <div class="h-full bg-indigo-500 rounded-full" style="width: {{ task.progress_percent }}%"></div>
                 </div>
                 <span class="text-slate-500 text-xs text-right">
-                    {% if task.assigned_agent %}{{ task.assigned_agent.name }} (AI)
-                    {% elif task.assigned_human %}{{ task.assigned_human.name }} (human)
-                    {% else %}Unassigned{% endif %}
-                    {% if task.escalated_to_human %} · escalated{% endif %}
+                    {% if task.assigned_agent %}{{ task.assigned_agent.name }} ({% trans "AI" %})
+                    {% elif task.assigned_human %}{{ task.assigned_human.name }} ({% trans "human" %})
+                    {% else %}{% trans "Unassigned" %}{% endif %}
+                    {% if task.escalated_to_human %} · {% trans "escalated" %}{% endif %}
                 </span>
-                {% if task.target_date %}<time class="text-xs text-slate-400" datetime="{{ task.target_date|date:'Y-m-d' }}">Due {{ task.target_date|date:"M j" }}</time>{% endif %}
-                <a href="{% url 'company_task_detail' company_pk=company.pk task_pk=task.pk %}" class="text-xs text-indigo-600 hover:underline font-medium">Edit / control →</a>
+                {% if task.target_date %}<time class="text-xs text-slate-400" datetime="{{ task.target_date|date:'Y-m-d' }}">{% blocktrans with due=task.target_date|date:"M j" %}Due {{ due }}{% endblocktrans %}</time>{% endif %}
+                <a href="{% url 'company_task_detail' company_pk=company.pk task_pk=task.pk %}" class="text-xs text-indigo-600 hover:underline font-medium">{% trans "Edit / control →" %}</a>
             </div>
         </div>
     </article>
     {% empty %}
     <p class="text-slate-500 p-6 bg-white rounded-xl border border-slate-200">
-        No tasks yet. <a href="{% url 'company_planning' company_pk=company.pk %}" class="text-indigo-600 hover:underline">Run a planning session</a> to generate weekly scope aligned with your KPIs.
+        {% trans "No tasks yet." %} <a href="{% url 'company_planning' company_pk=company.pk %}" class="text-indigo-600 hover:underline">{% trans "Run a planning session" %}</a> {% trans "to generate weekly scope aligned with your KPIs." %}
     </p>
     {% endfor %}
 </div>

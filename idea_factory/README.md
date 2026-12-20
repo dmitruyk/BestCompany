@@ -4,6 +4,7 @@ A **Business Idea Factory** web app that takes a user's initial request, runs a 
 
 ## Features
 
+- English and Ukrainian UI, with a header switcher (`EN` / `UK`)
 - Multi-agent pipeline: Internet Explorer → Idea Generator → Estimator → Critic → Executor → Overviewer
 - Structured outputs via Pydantic (confidence, cycles, token usage)
 - LLM providers: Ollama (local) or OpenAI, switchable via env vars

@@ -12,7 +12,9 @@ from django.utils import timezone
 from django.views.decorators.http import require_http_methods, require_POST
 
 from django.utils.dateparse import parse_date
+from django.utils.translation import gettext as _
 
+from apps.core.i18n import activate_user_language, response_language_instruction
 from apps.core.access import (
     companies_queryset_for_user,
     get_company_for_user,
@@ -99,7 +101,7 @@ def home(request: HttpRequest) -> HttpResponse:
 def new_idea(request: HttpRequest) -> HttpResponse:
     """Create new idea request form and handle run now."""
     if not user_can_create_ideas(request.user):
-        messages.error(request, "You do not have permission to create idea requests.")
+        messages.error(request, _("You do not have permission to create idea requests."))
         return redirect("home")
     if request.method == "POST":
         title = request.POST.get("title", "").strip() or "Untitled"
@@ -112,7 +114,7 @@ def new_idea(request: HttpRequest) -> HttpResponse:
             return render(
                 request,
                 "web/new_idea.html",
-                _new_idea_form_context(request, error="Prompt is required."),
+                _new_idea_form_context(request, error=_("Prompt is required.")),
             )
         provider_error = _provider_error()
         if provider_error:
@@ -120,7 +122,8 @@ def new_idea(request: HttpRequest) -> HttpResponse:
                 request,
                 "web/new_idea.html",
                 _new_idea_form_context(
-                    request, error=f"Provider error: {provider_error}"
+                    request,
+                    error=_("Provider error: %(error)s") % {"error": provider_error},
                 ),
             )
         idea = IdeaRequest.objects.create(
@@ -300,7 +303,7 @@ def accept_idea(request: HttpRequest, pk: str) -> HttpResponse:
     """Accept idea and start development - spawns fleet generation."""
     idea = get_idea_for_user(request.user, pk)
     if not user_can_create_companies(request.user):
-        messages.error(request, "You do not have permission to create companies.")
+        messages.error(request, _("You do not have permission to create companies."))
         return redirect("idea_detail", pk=pk)
     if idea.status != IdeaRequest.Status.SUCCEEDED:
         return redirect("idea_detail", pk=pk)
@@ -343,7 +346,7 @@ def save_conclusion(request: HttpRequest, pk: str) -> HttpResponse:
     result_json = request.POST.get("result_json", "{}")
     if not summary:
         conclusion = getattr(idea, "conclusion", None)
-        summary = conclusion.final_summary if conclusion else "No summary."
+        summary = conclusion.final_summary if conclusion else _("No summary.")
     try:
         json.loads(result_json)
     except json.JSONDecodeError:
@@ -455,11 +458,11 @@ def run_autonomous_loop_now(request: HttpRequest, pk: str) -> HttpResponse:
     """Manually run schedule/execute loop when selected actions are not on the calendar yet."""
     company = get_company_for_user(request.user, pk)
     if company.status != Company.Status.ACTIVE:
-        messages.error(request, "Company must be active to run the autonomous loop.")
+        messages.error(request, _("Company must be active to run the autonomous loop."))
         return redirect("company_detail", pk=pk)
     pending = count_unscheduled_selected(company)
     if pending == 0:
-        messages.warning(request, "No selected actions waiting to be scheduled.")
+        messages.warning(request, _("No selected actions waiting to be scheduled."))
         return redirect("company_detail", pk=pk)
     schedule_only = not company.autonomous_mode
     try:
@@ -468,22 +471,30 @@ def run_autonomous_loop_now(request: HttpRequest, pk: str) -> HttpResponse:
         logger.exception("Manual autonomous loop failed for company %s", company.pk)
         messages.error(
             request,
-            "Autonomous loop failed. Check LLM settings and server logs.",
+            _("Autonomous loop failed. Check LLM settings and server logs."),
         )
         return redirect("company_detail", pk=pk)
     parts: list[str] = []
     if result.actions_scheduled:
-        parts.append(f"Scheduled {result.actions_scheduled} action(s) on the calendar.")
+        parts.append(
+            _("Scheduled %(count)s action(s) on the calendar.")
+            % {"count": result.actions_scheduled}
+        )
     if result.actions_executed:
-        parts.append(f"Executed {result.actions_executed} action(s) due today.")
+        parts.append(
+            _("Executed %(count)s action(s) due today.")
+            % {"count": result.actions_executed}
+        )
     if result.improvement_discussion_started:
-        parts.append("Started a follow-up director discussion.")
+        parts.append(_("Started a follow-up director discussion."))
     if result.next_steps_discussion_started:
-        parts.append('Started a new "Next steps" discussion.')
+        parts.append(_('Started a new "Next steps" discussion.'))
     if not parts:
         parts.append(
-            "Loop finished but no calendar entries were added. "
-            "Verify OpenAI/Ollama settings under LLM Settings."
+            _(
+                "Loop finished but no calendar entries were added. "
+                "Verify OpenAI/Ollama settings under LLM Settings."
+            )
         )
     messages.success(request, " ".join(parts))
     return redirect("company_detail", pk=pk)
@@ -578,15 +589,15 @@ def agent_chat_send(request: HttpRequest, company_pk: str, agent_pk: str) -> Htt
     user_content = request.POST.get("content", "").strip()
     if not user_content:
         if request.headers.get("X-Requested-With") == "XMLHttpRequest":
-            return JsonResponse({"ok": False, "error": "Message cannot be empty."}, status=400)
+            return JsonResponse({"ok": False, "error": _("Message cannot be empty.")}, status=400)
         return redirect("company_agent_chat", company_pk=company_pk, agent_pk=agent_pk)
     if _agent_has_pending_message(agent, request.user):
         if request.headers.get("X-Requested-With") == "XMLHttpRequest":
             return JsonResponse(
-                {"ok": False, "error": "Please wait for the agent to finish responding."},
+                {"ok": False, "error": _("Please wait for the agent to finish responding.")},
                 status=409,
             )
-        messages.error(request, "Please wait for the agent to finish responding.")
+        messages.error(request, _("Please wait for the agent to finish responding."))
         return redirect("company_agent_chat", company_pk=company_pk, agent_pk=agent_pk)
     msg = UserAgentMessage.objects.create(
         user=request.user,
@@ -632,10 +643,11 @@ def _get_agent_response(
         from apps.agents.agents import _run_agent
         from apps.agents.schemas import ChatResponse
 
+        language_code = activate_user_language(user)
         idea = company.idea_request
         model = _get_provider_model_for_idea(idea)
         if model is None:
-            return "Unable to connect to AI. Check provider configuration."
+            return _("Unable to connect to AI. Check provider configuration.")
         calendar_ctx = build_calendar_context(company)
         context = f"""Company: {company.name}
 Idea:
@@ -645,9 +657,10 @@ Idea:
 
 You are {agent.name}, {agent.get_role_display()}. {agent.system_prompt}
 
-The user is the owner and main investor. You have access to the company calendar (agreed actions by date and status). Use it to verify what's done, what's planned, and to suggest roadmap updates. Answer their question about company state, plans, or tasks. Be concise and actionable."""
+The user is the owner and main investor. You have access to the company calendar (agreed actions by date and status). Use it to verify what's done, what's planned, and to suggest roadmap updates. Answer their question about company state, plans, or tasks. Be concise and actionable.
+{response_language_instruction(language_code)}"""
         user_msg = f"Owner's question: {user_content}"
-        out, _ = _run_agent(
+        out, _usage = _run_agent(
             model,
             agent.name,
             context,
@@ -657,11 +670,11 @@ The user is the owner and main investor. You have access to the company calendar
         )
         if out and hasattr(out, "response"):
             return out.response
-        return str(out) if out else "No response generated."
+        return str(out) if out else _("No response generated.")
     except Exception as e:
         import logging
         logging.getLogger(__name__).exception("Agent chat failed: %s", e)
-        return f"Error: {e}"
+        return _("Error: %(error)s") % {"error": e}
 
 
 def _get_provider_model_for_idea(idea: IdeaRequest):
@@ -807,7 +820,7 @@ def action_reject(request: HttpRequest, company_pk: str, action_pk: str) -> Http
     if not action.owner_can_reject():
         messages.error(
             request,
-            "This action cannot be rejected — it may already be completed on the calendar.",
+            _("This action cannot be rejected — it may already be completed on the calendar."),
         )
         return redirect(
             "director_discussion_detail",
@@ -904,18 +917,19 @@ def company_calendar_optimize(request: HttpRequest, company_pk: str) -> HttpResp
     """Analyze task due dates with LLM and redistribute to close large gaps."""
     company = get_company_for_user(request.user, company_pk)
     if not user_can_manage_company(request.user, company):
-        messages.error(request, "Only the company owner can optimize the schedule.")
+        messages.error(request, _("Only the company owner can optimize the schedule."))
         return redirect("company_calendar", company_pk=company_pk)
 
     result = optimize_company_schedule(company)
     if not result.ok:
-        messages.error(request, result.error or "Schedule optimization failed.")
+        messages.error(request, result.error or _("Schedule optimization failed."))
     elif result.tasks_moved == 0:
-        messages.info(request, result.summary or "No task dates were changed.")
+        messages.info(request, result.summary or _("No task dates were changed."))
     else:
         messages.success(
             request,
-            f"{result.summary} ({result.tasks_moved} task{'s' if result.tasks_moved != 1 else ''} updated.)",
+            _("%(summary)s (%(count)s task(s) updated.)")
+            % {"summary": result.summary, "count": result.tasks_moved},
         )
     year = request.POST.get("year") or request.GET.get("year")
     month = request.POST.get("month") or request.GET.get("month")
@@ -1076,6 +1090,7 @@ def _run_director_discussion(discussion) -> None:
         from apps.agents.schemas import DirectorDiscussionOutput
 
         idea = discussion.company.idea_request
+        language_code = activate_user_language(discussion.company.owner)
         model = _get_provider_model_for_idea(idea)
         if model is None:
             discussion.status = DirectorDiscussion.Status.FAILED
@@ -1101,9 +1116,10 @@ def _run_director_discussion(discussion) -> None:
                 f"You are {director.name}. {director.system_prompt}\n"
                 f"Discuss the topic. If others have spoken, respond to their points. "
                 f"Propose 1-2 concrete actions. Output valid JSON with message (your discussion text) "
-                f"and proposed_actions array (each: action_type, description, rationale)."
+                f"and proposed_actions array (each: action_type, description, rationale).\n"
+                f"{response_language_instruction(language_code)}"
             )
-            out, _ = _run_agent(
+            out, _usage = _run_agent(
                 model, director.name, system, context, DirectorDiscussionOutput, tools=None
             )
             msg_text = out.message if out else ""

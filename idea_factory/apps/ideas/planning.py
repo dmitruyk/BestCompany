@@ -12,6 +12,7 @@ from django.contrib.auth.models import AbstractBaseUser
 from django.db import transaction
 from django.utils import timezone
 
+from apps.core.i18n import activate_user_language, language_for_user, response_language_instruction
 from apps.ideas.company_history import record_history
 from apps.ideas.models import (
     Company,
@@ -71,6 +72,7 @@ def run_planning_session(session: PlanningSession) -> bool:
     from apps.ideas.models import CompanyHistoryEntry
 
     company = session.company
+    activate_user_language(company.owner)
     session.status = PlanningSession.Status.IN_PROGRESS
     session.save(update_fields=["status", "updated_at"])
 
@@ -112,6 +114,7 @@ def run_planning_session(session: PlanningSession) -> bool:
         if planner
         else "You are the company planner. Produce a focused weekly task scope."
     )
+    system = f"{system}\n\n{response_language_instruction(language_for_user(company.owner))}"
     week = session.week_start or monday_of_week()
     user_prompt = f"""Plan the company's work for the week starting {week}.
 

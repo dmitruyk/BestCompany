@@ -39,6 +39,11 @@ ensure-admin:
 collectstatic:
 	DJANGO_SETTINGS_MODULE=idea_factory.settings python manage.py collectstatic --noinput
 
+.PHONY: messages
+messages:
+	python manage.py makemessages -l uk --ignore=.venv --ignore=staticfiles
+	python manage.py compilemessages -l uk
+
 .PHONY: env-file
 env-file:
 	@test -f $(env_file) || (cp .env.example $(env_file) && echo "Created $(env_file) from .env.example")

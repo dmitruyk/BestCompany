@@ -1,41 +1,48 @@
 {% extends "base.html" %}
+{% load i18n %}
 {% load web_extras %}
 
-{% block title %}Idea Factory - Home{% endblock %}
+{% block title %}{% trans "Idea Factory - Home" %}{% endblock %}
 
 {% block content %}
-{% guide_hint title="How Idea Factory works" body="Submit a business idea as a request. AI agents analyze it and produce a summary. When status is Succeeded, accept the idea to create a company with CPA, Directors, Marketer, and other agents." %}
+{% trans "How Idea Factory works" as guide_title %}
+{% trans "Submit a business idea as a request. AI agents analyze it and produce a summary. When status is Succeeded, accept the idea to create a company with CPA, Directors, Marketer, and other agents." as guide_body %}
+{% guide_hint title=guide_title body=guide_body %}
 
 {% if can_create_ideas %}
-{% guide_hint title="Your next action" body="Create a new request with a clear problem, target customer, and constraints. After the pipeline succeeds, open the idea and click Start Developing to spawn your company." %}
+{% trans "Your next action" as guide_title %}
+{% trans "Create a new request with a clear problem, target customer, and constraints. After the pipeline succeeds, open the idea and click Start Developing to spawn your company." as guide_body %}
+{% guide_hint title=guide_title body=guide_body %}
 {% else %}
-{% guide_hint title="Your next action" body="Open an idea from the list below to review agent output. When development is ready, open the linked company to chat with agents and run director discussions." %}
+{% trans "Your next action" as guide_title %}
+{% trans "Open an idea from the list below to review agent output. When development is ready, open the linked company to chat with agents and run director discussions." as guide_body %}
+{% guide_hint title=guide_title body=guide_body %}
 {% endif %}
 
 <div class="flex justify-between items-center mb-8">
-    <h1 class="text-2xl font-bold text-slate-900">Idea Requests</h1>
+    <h1 class="text-2xl font-bold text-slate-900">{% trans "Idea Requests" %}</h1>
     {% if can_create_ideas %}
     <a href="{% url 'new_idea' %}" class="btn-primary">
-        + New Request
+        {% trans "+ New Request" %}
     </a>
     {% endif %}
 </div>
 
 <div class="mb-6 p-4 rounded-lg bg-slate-50 border border-slate-200 text-sm flex flex-wrap justify-between gap-2 items-center" role="status">
     <p class="text-slate-600">
-        Service LLM: <span class="font-medium text-slate-800">{{ service_llm.provider }}</span>
+        {% trans "Service LLM:" %} <span class="font-medium text-slate-800">{{ service_llm.provider }}</span>
         · <span class="font-medium text-slate-800">{{ service_llm.model_id_for_provider }}</span>
     </p>
     {% if is_app_admin %}
-    <a href="{% url 'llm_settings' %}" class="link-back">Configure service LLM</a>
+    <a href="{% url 'llm_settings' %}" class="link-back">{% trans "Configure service LLM" %}</a>
     {% endif %}
 </div>
 
 {% if provider_error %}
 <div class="mb-6 p-4 rounded-lg bg-amber-50 border border-amber-200 text-amber-800">
-    <p class="font-medium">Provider configuration error</p>
+    <p class="font-medium">{% trans "Provider configuration error" %}</p>
     <p class="text-sm mt-1">{{ provider_error }}</p>
-    {% if is_app_admin %}<p class="text-sm mt-2"><a href="{% url 'llm_settings' %}" class="underline">Open LLM settings</a></p>{% endif %}
+    {% if is_app_admin %}<p class="text-sm mt-2"><a href="{% url 'llm_settings' %}" class="underline">{% trans "Open LLM settings" %}</a></p>{% endif %}
 </div>
 {% endif %}
 
@@ -44,14 +51,14 @@
     <table class="min-w-full divide-y divide-slate-200">
         <thead class="bg-slate-50">
             <tr>
-                <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Title</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">{% trans "Title" %}</th>
                 {% if is_app_admin %}
-                <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Owner</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">{% trans "Owner" %}</th>
                 {% endif %}
-                <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Status</th>
-                <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Provider</th>
-                <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Created</th>
-                <th class="px-6 py-3 text-right text-xs font-medium text-slate-500 uppercase tracking-wider">Actions</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">{% trans "Status" %}</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">{% trans "Provider" %}</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">{% trans "Created" %}</th>
+                <th class="px-6 py-3 text-right text-xs font-medium text-slate-500 uppercase tracking-wider">{% trans "Actions" %}</th>
             </tr>
         </thead>
         <tbody class="divide-y divide-slate-200">
@@ -78,13 +85,13 @@
                 <td class="px-6 py-4 text-sm text-slate-600">{{ req.get_provider_display }}</td>
                 <td class="px-6 py-4 text-sm text-slate-500">{{ req.created_at|date:"M d, Y H:i" }}</td>
                 <td class="px-6 py-4 text-right">
-                    <a href="{% url 'idea_detail' pk=req.pk %}" class="text-indigo-600 hover:text-indigo-800 text-sm font-medium mr-3">View</a>
-                    <a href="{% url 'delete_idea_confirm' pk=req.pk %}" class="text-red-600 hover:text-red-800 text-sm font-medium">Delete</a>
+                    <a href="{% url 'idea_detail' pk=req.pk %}" class="text-indigo-600 hover:text-indigo-800 text-sm font-medium mr-3">{% trans "View" %}</a>
+                    <a href="{% url 'delete_idea_confirm' pk=req.pk %}" class="text-red-600 hover:text-red-800 text-sm font-medium">{% trans "Delete" %}</a>
                 </td>
             </tr>
             {% empty %}
             <tr>
-                <td colspan="{% if is_app_admin %}6{% else %}5{% endif %}" class="px-6 py-12 text-center text-slate-500">No idea requests yet.{% if can_create_ideas %} <a href="{% url 'new_idea' %}" class="text-indigo-600 hover:underline">Create one</a>.{% endif %}</td>
+                <td colspan="{% if is_app_admin %}6{% else %}5{% endif %}" class="px-6 py-12 text-center text-slate-500">{% trans "No idea requests yet." %}{% if can_create_ideas %} <a href="{% url 'new_idea' %}" class="text-indigo-600 hover:underline">{% trans "Create one" %}</a>.{% endif %}</td>
             </tr>
             {% endfor %}
         </tbody>

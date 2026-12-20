@@ -10,9 +10,11 @@ from django.http import HttpRequest, HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.views.decorators.http import require_http_methods, require_POST
+from django.utils.translation import gettext as _
 
 from apps.agents.llm_settings import get_llm_settings_for_assistant, validate_llm_settings
 from apps.core.access import get_company_for_user, is_app_admin, user_can_manage_company
+from apps.core.i18n import activate_user_language
 from apps.ideas.company_assistant_actions import (
     approve_proposed_action,
     propose_actions_for_message,
@@ -67,6 +69,7 @@ def _run_company_assistant_message(message: CompanyAssistantMessage) -> None:
     message.refresh_from_db()
     if message.assistant_response:
         return
+    activate_user_language(message.user)
     conversation = message.conversation
     history = build_conversation_transcript(
         conversation, exclude_message_id=message.pk
@@ -82,7 +85,7 @@ def _run_company_assistant_message(message: CompanyAssistantMessage) -> None:
     message.save(update_fields=["assistant_response"])
     proposals = propose_actions_for_message(message)
     if proposals:
-        suffix = (
+        suffix = _(
             "\n\n---\n\n**Suggested actions** — approve or reject below. "
             "Nothing runs until you confirm."
         )
@@ -138,7 +141,7 @@ def company_assistant_delete(
     company = get_company_for_user(request.user, company_pk)
     conversation = get_conversation(company, request.user, conversation_pk)
     delete_conversation(conversation)
-    messages.success(request, "Conversation deleted.")
+    messages.success(request, _("Conversation deleted."))
     remaining = (
         CompanyAssistantConversation.objects.filter(
             company=company, user=request.user
@@ -160,7 +163,7 @@ def company_assistant_send(request: HttpRequest, company_pk: str) -> HttpRespons
 
     if not user_content:
         if request.headers.get("X-Requested-With") == "XMLHttpRequest":
-            return JsonResponse({"ok": False, "error": "Message cannot be empty."}, status=400)
+            return JsonResponse({"ok": False, "error": _("Message cannot be empty.")}, status=400)
         return redirect("company_assistant", company_pk=company_pk)
 
     if len(user_content) > MAX_USER_QUESTION_CHARS:
@@ -178,10 +181,10 @@ def company_assistant_send(request: HttpRequest, company_pk: str) -> HttpRespons
     if conversation_has_pending_message(conversation):
         if request.headers.get("X-Requested-With") == "XMLHttpRequest":
             return JsonResponse(
-                {"ok": False, "error": "Please wait for the assistant to finish responding."},
+                {"ok": False, "error": _("Please wait for the assistant to finish responding.")},
                 status=409,
             )
-        messages.error(request, "Please wait for the assistant to finish responding.")
+        messages.error(request, _("Please wait for the assistant to finish responding."))
         return redirect(_assistant_url(company.pk, conversation.pk))
 
     msg = CompanyAssistantMessage.objects.create(

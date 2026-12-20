@@ -1,17 +1,26 @@
 {% extends "base.html" %}
+{% load i18n %}
 {% load web_extras %}
 
 {% block title %}{{ discussion.topic }} - {{ company.name }}{% endblock %}
 
 {% block content %}
 {% if discussion.status == 'ACTIVE' %}
-{% guide_hint title="Discussion in progress" body="Directors are debating this topic. This page refreshes automatically when messages or action proposals appear. Use Interrupt & Re-run only if the discussion is stuck or you want a fresh debate." %}
+{% trans "Discussion in progress" as guide_active_title %}
+{% trans "Directors are debating this topic. This page refreshes automatically when messages or action proposals appear. Use Interrupt & Re-run only if the discussion is stuck or you want a fresh debate." as guide_active_body %}
+{% guide_hint title=guide_active_title body=guide_active_body %}
 {% elif discussion.status == 'AWAITING_SELECTION' %}
-{% guide_hint title="Your turn — review proposals" body="There is no separate confirm/reject for the discussion itself. For each action below, click Select or Reject. When every proposal is decided, the discussion moves to Completed. Use Schedule selected to put approved actions on the calendar." %}
+{% trans "Your turn — review proposals" as guide_await_title %}
+{% trans "There is no separate confirm/reject for the discussion itself. For each action below, click Select or Reject. When every proposal is decided, the discussion moves to Completed. Use Schedule selected to put approved actions on the calendar." as guide_await_body %}
+{% guide_hint title=guide_await_title body=guide_await_body %}
 {% elif discussion.status == 'COMPLETED' %}
-{% guide_hint title="Discussion completed" body="Selected actions should appear on the calendar. Open Calendar from the company page to track progress, or start a new discussion for the next topic." %}
+{% trans "Discussion completed" as guide_done_title %}
+{% trans "Selected actions should appear on the calendar. Open Calendar from the company page to track progress, or start a new discussion for the next topic." as guide_done_body %}
+{% guide_hint title=guide_done_title body=guide_done_body %}
 {% elif discussion.status == 'FAILED' %}
-{% guide_hint title="What to do next" body="Fix the issue described below (directors, LLM config, or server logs), then click Re-run to start the discussion again." %}
+{% trans "What to do next" as guide_fail_title %}
+{% trans "Fix the issue described below (directors, LLM config, or server logs), then click Re-run to start the discussion again." as guide_fail_body %}
+{% guide_hint title=guide_fail_title body=guide_fail_body %}
 {% endif %}
 
 {% include "web/includes/company_header.html" %}
@@ -30,33 +39,33 @@
     </div>
     <form method="post" action="{% url 'rerun_discussion' company_pk=company.pk discussion_pk=discussion.pk %}">
         {% csrf_token %}
-        <button type="submit" class="inline-flex items-center px-4 py-2 rounded-lg border border-slate-300 text-slate-700 text-sm font-medium hover:bg-slate-50" aria-label="{% if discussion.status == 'ACTIVE' %}Interrupt and re-run{% else %}Re-run{% endif %} discussion">
-            {% if discussion.status == 'ACTIVE' %}Interrupt & Re-run{% else %}Re-run{% endif %}
+        <button type="submit" class="inline-flex items-center px-4 py-2 rounded-lg border border-slate-300 text-slate-700 text-sm font-medium hover:bg-slate-50" aria-label="{% if discussion.status == 'ACTIVE' %}{% trans 'Interrupt and re-run discussion' %}{% else %}{% trans 'Re-run discussion' %}{% endif %}">
+            {% if discussion.status == 'ACTIVE' %}{% trans "Interrupt & Re-run" %}{% else %}{% trans "Re-run" %}{% endif %}
         </button>
     </form>
 </div>
 
 {% if discussion.status == 'FAILED' %}
 <div class="mb-6 p-4 rounded-lg bg-red-50 border border-red-200 text-red-800">
-    <p class="font-medium">Discussion failed</p>
-    <p class="text-sm mt-1">The director discussion could not complete. This may be due to no directors in the company, provider configuration, or LLM errors. Check server logs.</p>
+    <p class="font-medium">{% trans "Discussion failed" %}</p>
+    <p class="text-sm mt-1">{% trans "The director discussion could not complete. This may be due to no directors in the company, provider configuration, or LLM errors. Check server logs." %}</p>
 </div>
 {% endif %}
 
 <div class="space-y-6">
     <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
-        <h2 class="text-lg font-semibold text-slate-900 mb-4">Director Messages</h2>
+        <h2 class="text-lg font-semibold text-slate-900 mb-4">{% trans "Director Messages" %}</h2>
         <div class="space-y-4">
             {% for msg in discussion.messages.all %}
             <div class="p-4 rounded-lg bg-slate-50 border border-slate-100">
                 <p class="text-sm font-semibold text-slate-800">
-                    {% if msg.sender_agent %}{{ msg.sender_agent.name }}{% else %}User{% endif %}
+                    {% if msg.sender_agent %}{{ msg.sender_agent.name }}{% else %}{% trans "User" %}{% endif %}
                 </p>
                 <p class="mt-2 text-slate-700 whitespace-pre-wrap leading-relaxed">{{ msg.content }}</p>
                 <p class="mt-2 text-xs text-slate-500">{{ msg.created_at|date:"M d, H:i" }}</p>
             </div>
             {% empty %}
-            <p class="text-slate-500" id="no-messages-msg">No messages yet. Directors are thinking…</p>
+            <p class="text-slate-500" id="no-messages-msg">{% trans "No messages yet. Directors are thinking…" %}</p>
             {% endfor %}
         </div>
         {% if discussion.status == 'ACTIVE' %}
@@ -65,15 +74,15 @@
     </div>
 
     <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
-        <h2 class="text-lg font-semibold text-slate-900 mb-4">Action Proposals</h2>
-        <p class="text-sm text-slate-600 mb-4">You are the owner — <strong>Select</strong> actions to approve, <strong>Reject</strong> ones you will not pursue, then <strong>Schedule selected</strong> to plan them on the calendar.</p>
+        <h2 class="text-lg font-semibold text-slate-900 mb-4">{% trans "Action Proposals" %}</h2>
+        <p class="text-sm text-slate-600 mb-4">{% blocktrans %}You are the owner — <strong>Select</strong> actions to approve, <strong>Reject</strong> ones you will not pursue, then <strong>Schedule selected</strong> to plan them on the calendar.{% endblocktrans %}</p>
         {% if unscheduled_selected_count > 0 %}
         <form method="post" action="{% url 'run_autonomous_loop_now' pk=company.pk %}" class="mb-4">
             {% csrf_token %}
             <button type="submit"
                 class="inline-flex items-center px-4 py-2 rounded-lg bg-emerald-600 text-white text-sm font-medium hover:bg-emerald-700"
-                aria-label="Schedule {{ unscheduled_selected_count }} selected action{{ unscheduled_selected_count|pluralize }} on the calendar">
-                Schedule selected ({{ unscheduled_selected_count }})
+                aria-label="{% blocktrans count n=unscheduled_selected_count %}Schedule {{ n }} selected action on the calendar{% plural %}Schedule {{ n }} selected actions on the calendar{% endblocktrans %}">
+                {% blocktrans with count=unscheduled_selected_count %}Schedule selected ({{ count }}){% endblocktrans %}
             </button>
         </form>
         {% endif %}
@@ -85,9 +94,9 @@
                         <h3 class="font-medium text-slate-900">{{ action.action_type }}</h3>
                         <p class="mt-1 text-sm text-slate-600">{{ action.description }}</p>
                         {% if action.rationale %}
-                        <p class="mt-1 text-xs text-slate-500">Rationale: {{ action.rationale }}</p>
+                        <p class="mt-1 text-xs text-slate-500">{% trans "Rationale:" %} {{ action.rationale }}</p>
                         {% endif %}
-                        <p class="mt-1 text-xs text-slate-500">Proposed by {{ action.proposed_by.name }}</p>
+                        <p class="mt-1 text-xs text-slate-500">{% blocktrans with name=action.proposed_by.name %}Proposed by {{ name }}{% endblocktrans %}</p>
                     </div>
                     {% if discussion.status == 'AWAITING_SELECTION' or discussion.status == 'COMPLETED' %}
                     <div class="flex flex-wrap gap-2 items-center justify-end">
@@ -95,7 +104,7 @@
                         <form method="post" action="{% url 'action_select' company_pk=company.pk action_pk=action.pk %}">
                             {% csrf_token %}
                             <button type="submit" class="inline-flex px-3 py-1.5 rounded-lg bg-green-600 text-white text-sm font-medium hover:bg-green-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-500 focus-visible:ring-offset-2">
-                                {% if action.status == 'REJECTED' %}Select again{% else %}Select{% endif %}
+                                {% if action.status == 'REJECTED' %}{% trans "Select again" %}{% else %}{% trans "Select" %}{% endif %}
                             </button>
                         </form>
                         {% endif %}
@@ -104,15 +113,15 @@
                             {% if action.status == 'SELECTED' %}data-confirm-reject="1"{% endif %}>
                             {% csrf_token %}
                             <button type="submit" class="inline-flex px-3 py-1.5 rounded-lg border border-slate-300 text-slate-700 text-sm font-medium hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2"
-                                {% if action.status == 'SELECTED' %}aria-label="Reject selected action {{ action.action_type }}"{% endif %}>
-                                Reject
+                                {% if action.status == 'SELECTED' %}aria-label="{% blocktrans with action_type=action.action_type %}Reject selected action {{ action_type }}{% endblocktrans %}"{% endif %}>
+                                {% trans "Reject" %}
                             </button>
                         </form>
                         {% endif %}
                         {% if action.status == 'SELECTED' and not action.is_scheduled %}
                         <a href="{% url 'action_schedule' company_pk=company.pk action_pk=action.pk %}"
                             class="inline-flex px-3 py-1.5 rounded-lg border border-indigo-200 text-indigo-700 text-sm font-medium hover:bg-indigo-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2">
-                            Schedule
+                            {% trans "Schedule" %}
                         </a>
                         {% endif %}
                         {% if not action.owner_can_select and not action.owner_can_reject %}
@@ -132,9 +141,9 @@
             </div>
             {% empty %}
             <p class="text-slate-500" id="no-actions-msg">
-                {% if discussion.status == 'ACTIVE' %}Waiting for action proposals…{% endif %}
-                {% if discussion.status == 'AWAITING_SELECTION' %}No actions were proposed by directors.{% endif %}
-                {% if discussion.status == 'COMPLETED' %}No actions in this discussion.{% endif %}
+                {% if discussion.status == 'ACTIVE' %}{% trans "Waiting for action proposals…" %}{% endif %}
+                {% if discussion.status == 'AWAITING_SELECTION' %}{% trans "No actions were proposed by directors." %}{% endif %}
+                {% if discussion.status == 'COMPLETED' %}{% trans "No actions in this discussion." %}{% endif %}
             </p>
             {% endfor %}
         </div>
@@ -143,9 +152,10 @@
 
 <script>
 (function () {
+    const i18nRejectSelected = '{% trans "Reject this selected action? It will be removed from your approved list and any linked calendar entry that is not yet done."|escapejs %}';
     document.querySelectorAll('form[data-confirm-reject]').forEach(function (form) {
         form.addEventListener('submit', function (e) {
-            var msg = 'Reject this selected action? It will be removed from your approved list and any linked calendar entry that is not yet done.';
+            var msg = i18nRejectSelected;
             if (!window.confirm(msg)) {
                 e.preventDefault();
             }
@@ -158,17 +168,20 @@
 (function pollDiscussion(lastMessages, lastActions) {
     lastMessages = lastMessages || {{ discussion.messages.count }};
     lastActions = lastActions || {{ actions|length }};
+    const i18nDirectorsProgress = '{% trans "{count} of {total} directors contributed"|escapejs %}';
+    const i18nLastDirector = '{% trans " (last: {name})"|escapejs %}';
+    const i18nStartingDiscussion = '{% trans "Starting discussion…"|escapejs %}';
     fetch('{% url "discussion_status" company_pk=company.pk discussion_pk=discussion.pk %}')
         .then(r => r.json())
         .then(function(data) {
             var progressEl = document.getElementById('progress-msg');
             if (progressEl) {
                 if (data.messages_count > 0) {
-                    var txt = data.messages_count + ' of ' + (data.directors_count || '?') + ' directors contributed';
-                    if (data.last_director) txt += ' (last: ' + data.last_director + ')';
+                    var txt = i18nDirectorsProgress.replace('{count}', data.messages_count).replace('{total}', data.directors_count || '?');
+                    if (data.last_director) txt += i18nLastDirector.replace('{name}', data.last_director);
                     progressEl.textContent = txt;
                 } else {
-                    progressEl.textContent = 'Starting discussion…';
+                    progressEl.textContent = i18nStartingDiscussion;
                 }
             }
             if (data.status !== 'ACTIVE') {

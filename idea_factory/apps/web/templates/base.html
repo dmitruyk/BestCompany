@@ -1,10 +1,11 @@
+{% load i18n %}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ LANGUAGE_CODE }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#EA580C">
-    <title>{% block title %}Idea Factory{% endblock %}</title>
+    <title>{% block title %}{% trans "Idea Factory" %}{% endblock %}</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23EA580C'/%3E%3Cellipse cx='16' cy='13' rx='7' ry='7.5' fill='%23FFFFFF'/%3E%3Crect x='14' y='19' width='4' height='5' fill='%23FFFFFF'/%3E%3Crect x='11' y='23.5' width='10' height='4' rx='1.5' fill='%23FFFFFF'/%3E%3C/svg%3E">
     <link rel="icon" href="{% url 'favicon_ico' %}" sizes="32x32" type="image/x-icon">
     <link rel="apple-touch-icon" href="{% url 'apple_touch_icon' %}">
@@ -69,37 +70,49 @@
 <body class="bg-slate-50 font-sans text-base text-slate-900 antialiased min-h-screen">
     <a href="#main-content"
         class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:bg-white focus:rounded-lg focus:shadow-lg focus:text-indigo-600 focus:font-medium">
-        Skip to main content
+        {% trans "Skip to main content" %}
     </a>
-    <nav class="bg-white border-b border-slate-200 shadow-sm" aria-label="Main navigation">
+    <nav class="bg-white border-b border-slate-200 shadow-sm" aria-label="{% trans 'Main navigation' %}">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-wrap justify-between gap-y-2 min-h-14 py-2 items-center">
                 <a href="{% url 'home' %}"
                     class="text-lg font-semibold text-slate-900 hover:text-indigo-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 rounded">
-                    Idea Factory
+                    {% trans "Idea Factory" %}
                 </a>
                 <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
                     {% if has_team_memberships %}
-                    <a href="{% url 'my_tasks' %}" class="link-nav">My Tasks</a>
+                    <a href="{% url 'my_tasks' %}" class="link-nav">{% trans "My Tasks" %}</a>
                     {% endif %}
                     <a href="{% url 'company_list' %}" class="link-nav">
-                        {% if is_app_admin %}Companies{% else %}My Companies{% endif %}
+                        {% if is_app_admin %}{% trans "Companies" %}{% else %}{% trans "My Companies" %}{% endif %}
                     </a>
                     {% if can_create_ideas and not is_team_member_only %}
-                    <a href="{% url 'new_idea' %}" class="link-nav text-indigo-600 hover:text-indigo-800">New Request</a>
+                    <a href="{% url 'new_idea' %}" class="link-nav text-indigo-600 hover:text-indigo-800">{% trans "New Request" %}</a>
                     {% endif %}
                     {% if user.is_authenticated %}
-                        <a href="{% url 'google_calendar_settings' %}" class="link-nav">Google Calendar</a>
-                        <span class="text-sm text-slate-600 hidden sm:inline" aria-label="Signed in as">{{ user.username }}</span>
+                        <a href="{% url 'google_calendar_settings' %}" class="link-nav">{% trans "Google Calendar" %}</a>
+                        <span class="text-sm text-slate-600 hidden sm:inline" aria-label="{% trans 'Signed in as' %}">{{ user.username }}</span>
                         {% if is_app_admin %}
-                        <a href="{% url 'user_list' %}" class="link-nav">Users</a>
-                        <a href="{% url 'llm_settings' %}" class="link-nav">Service LLM</a>
-                        <a href="{% url 'admin:index' %}" class="link-nav">Admin</a>
+                        <a href="{% url 'user_list' %}" class="link-nav">{% trans "Users" %}</a>
+                        <a href="{% url 'llm_settings' %}" class="link-nav">{% trans "Service LLM" %}</a>
+                        <a href="{% url 'admin:index' %}" class="link-nav">{% trans "Admin" %}</a>
                         {% endif %}
-                        <a href="{% url 'app_logout' %}" class="link-nav">Logout</a>
+                        <a href="{% url 'app_logout' %}" class="link-nav">{% trans "Logout" %}</a>
                     {% else %}
-                        <a href="{% url 'app_login' %}" class="link-nav text-indigo-600 hover:text-indigo-800">Login</a>
+                        <a href="{% url 'app_login' %}" class="link-nav text-indigo-600 hover:text-indigo-800">{% trans "Login" %}</a>
                     {% endif %}
+                    <form method="post" action="{% url 'set_language' %}" class="inline-flex items-center gap-1" aria-label="{% trans 'Language' %}">
+                        {% csrf_token %}
+                        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                        <button type="submit" name="language" value="en"
+                            class="px-2 py-1 text-xs font-semibold rounded {% if LANGUAGE_CODE == 'en' %}bg-indigo-600 text-white{% else %}text-slate-600 hover:text-indigo-700{% endif %}"
+                            {% if LANGUAGE_CODE == 'en' %}aria-current="true"{% endif %}
+                            aria-label="{% trans 'Switch to English' %}">EN</button>
+                        <button type="submit" name="language" value="uk"
+                            class="px-2 py-1 text-xs font-semibold rounded {% if LANGUAGE_CODE == 'uk' %}bg-indigo-600 text-white{% else %}text-slate-600 hover:text-indigo-700{% endif %}"
+                            {% if LANGUAGE_CODE == 'uk' %}aria-current="true"{% endif %}
+                            aria-label="{% trans 'Switch to Ukrainian' %}">UK</button>
+                    </form>
                 </div>
             </div>
         </div>

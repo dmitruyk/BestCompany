@@ -2,6 +2,7 @@
 from django import forms
 from django.contrib.auth import get_user_model
 from django.contrib.auth.forms import AuthenticationForm, UserCreationForm
+from django.utils.translation import gettext_lazy as _
 
 from apps.core.llm_choices import OLLAMA_MODELS, OPENAI_MODELS
 from apps.core.models import ServiceLLMConfig, UserProfile
@@ -72,13 +73,13 @@ class ForcePasswordChangeForm(forms.Form):
     """Require a new password on first login (or when flagged by admin)."""
 
     new_password1 = forms.CharField(
-        label="New password",
+        label=_("New password"),
         widget=forms.PasswordInput(
             attrs={"class": _INPUT_CLASS, "autocomplete": "new-password"}
         ),
     )
     new_password2 = forms.CharField(
-        label="Confirm new password",
+        label=_("Confirm new password"),
         widget=forms.PasswordInput(
             attrs={"class": _INPUT_CLASS, "autocomplete": "new-password"}
         ),
@@ -89,7 +90,7 @@ class ForcePasswordChangeForm(forms.Form):
         p1 = cleaned.get("new_password1")
         p2 = cleaned.get("new_password2")
         if p1 and p2 and p1 != p2:
-            raise forms.ValidationError("Passwords do not match.")
+            raise forms.ValidationError(_("Passwords do not match."))
         if p1:
             from django.contrib.auth.password_validation import validate_password
 
@@ -149,8 +150,8 @@ class AppUserCreationForm(forms.Form):
         widget=forms.TextInput(attrs={"class": _INPUT_CLASS}),
     )
     initial_password = forms.CharField(
-        label="Default password",
-        help_text="User must change this password on first login.",
+        label=_("Default password"),
+        help_text=_("User must change this password on first login."),
         widget=forms.PasswordInput(
             attrs={"class": _INPUT_CLASS, "autocomplete": "new-password"}
         ),
@@ -166,16 +167,16 @@ class AppUserCreationForm(forms.Form):
         widget=forms.CheckboxInput(attrs={"class": _CHECKBOX_CLASS}),
     )
     is_staff = forms.BooleanField(
-        label="Application admin",
+        label=_("Application admin"),
         required=False,
-        help_text="Admins see all ideas and companies and can manage users.",
+        help_text=_("Admins see all ideas and companies and can manage users."),
         widget=forms.CheckboxInput(attrs={"class": _CHECKBOX_CLASS}),
     )
     link_team_members = forms.ModelMultipleChoiceField(
         queryset=CompanyTeamMember.objects.none(),
         required=False,
-        label="Link to existing humans (team members)",
-        help_text=(
+        label=_("Link to existing humans (team members)"),
+        help_text=_(
             "Select company humans to connect to this login. "
             "The user will see those companies and tasks assigned to them. "
             "Typically disable “Create ideas/companies” for linked-only users."
@@ -192,14 +193,15 @@ class AppUserCreationForm(forms.Form):
         for member in members:
             if member.user_id:
                 raise forms.ValidationError(
-                    f"{member.name} ({member.company.name}) is already linked to a user."
+                    _("%(name)s (%(company)s) is already linked to a user.")
+                    % {"name": member.name, "company": member.company.name}
                 )
         return members
 
     def clean_username(self):
         username = self.cleaned_data["username"].strip()
         if User.objects.filter(username__iexact=username).exists():
-            raise forms.ValidationError("This username is already taken.")
+            raise forms.ValidationError(_("This username is already taken."))
         return username
 
     def clean_initial_password(self):
@@ -258,7 +260,7 @@ class AppUserEditForm(forms.Form):
         widget=forms.CheckboxInput(attrs={"class": _CHECKBOX_CLASS}),
     )
     is_staff = forms.BooleanField(
-        label="Application admin",
+        label=_("Application admin"),
         required=False,
         widget=forms.CheckboxInput(attrs={"class": _CHECKBOX_CLASS}),
     )
@@ -271,20 +273,20 @@ class AppUserEditForm(forms.Form):
         widget=forms.CheckboxInput(attrs={"class": _CHECKBOX_CLASS}),
     )
     must_change_password = forms.BooleanField(
-        label="Require password change on next login",
+        label=_("Require password change on next login"),
         required=False,
         widget=forms.CheckboxInput(attrs={"class": _CHECKBOX_CLASS}),
     )
     new_password = forms.CharField(
         required=False,
-        label="Set new password (optional)",
+        label=_("Set new password (optional)"),
         widget=forms.PasswordInput(attrs={"class": _INPUT_CLASS, "autocomplete": "new-password"}),
     )
     link_team_members = forms.ModelMultipleChoiceField(
         queryset=CompanyTeamMember.objects.none(),
         required=False,
-        label="Linked humans (team members)",
-        help_text=(
+        label=_("Linked humans (team members)"),
+        help_text=_(
             "Humans linked to this user can log in and access their companies "
             "and assigned tasks."
         ),
@@ -323,7 +325,8 @@ class AppUserEditForm(forms.Form):
         for member in members:
             if member.user_id and member.user_id != self.user.pk:
                 raise forms.ValidationError(
-                    f"{member.name} ({member.company.name}) is already linked to another user."
+                    _("%(name)s (%(company)s) is already linked to another user.")
+                    % {"name": member.name, "company": member.company.name}
                 )
         return members
 
@@ -356,7 +359,7 @@ class AppUserEditForm(forms.Form):
         return user
 
 
-_ASSISTANT_INHERIT = ("", "— same as service default —")
+_ASSISTANT_INHERIT = ("", _("— same as service default —"))
 
 
 class ServiceLLMConfigForm(forms.ModelForm):
@@ -364,30 +367,30 @@ class ServiceLLMConfigForm(forms.ModelForm):
 
     ollama_model_id = forms.ChoiceField(
         choices=OLLAMA_MODELS,
-        help_text="Local model name as shown by Ollama (e.g. llama3.2, qwen3).",
+        help_text=_("Local model name as shown by Ollama (e.g. llama3.2, qwen3)."),
         widget=forms.Select(attrs={"class": _INPUT_CLASS}),
     )
     openai_model_id = forms.ChoiceField(
         choices=OPENAI_MODELS,
-        help_text="Used for idea pipelines and agents when OpenAI is the default provider.",
+        help_text=_("Used for idea pipelines and agents when OpenAI is the default provider."),
         widget=forms.Select(attrs={"class": _INPUT_CLASS}),
     )
     assistant_provider = forms.ChoiceField(
         choices=[_ASSISTANT_INHERIT, *ServiceLLMConfig.Provider.choices],
         required=False,
-        help_text="Leave as “same as service default” unless the company Assistant should use a different provider.",
+        help_text=_("Leave as “same as service default” unless the company Assistant should use a different provider."),
         widget=forms.Select(attrs={"class": _INPUT_CLASS}),
     )
     assistant_ollama_model_id = forms.ChoiceField(
         choices=[_ASSISTANT_INHERIT, *OLLAMA_MODELS],
         required=False,
-        help_text="Leave inherited to use the service default Ollama model.",
+        help_text=_("Leave inherited to use the service default Ollama model."),
         widget=forms.Select(attrs={"class": _INPUT_CLASS}),
     )
     assistant_openai_model_id = forms.ChoiceField(
         choices=[_ASSISTANT_INHERIT, *OPENAI_MODELS],
         required=False,
-        help_text="Leave inherited to use the service default OpenAI model.",
+        help_text=_("Leave inherited to use the service default OpenAI model."),
         widget=forms.Select(attrs={"class": _INPUT_CLASS}),
     )
 
@@ -411,9 +414,9 @@ class ServiceLLMConfigForm(forms.ModelForm):
             "openai_auto_route": forms.CheckboxInput(attrs={"class": _CHECKBOX_CLASS}),
         }
         help_texts = {
-            "default_provider": "Default for new idea requests, agent pipelines, and background jobs.",
-            "ollama_host": "Base URL of your Ollama server (include http:// or https://).",
-            "openai_auto_route": (
+            "default_provider": _("Default for new idea requests, agent pipelines, and background jobs."),
+            "ollama_host": _("Base URL of your Ollama server (include http:// or https://)."),
+            "openai_auto_route": _(
                 "Route each OpenAI call to a cheaper or stronger model for that workload, "
                 "never above the model selected above."
             ),
@@ -439,14 +442,14 @@ class GoogleCalendarSettingsForm(forms.ModelForm):
                 attrs={"class": _CHECKBOX_CLASS}
             ),
             "google_calendar_id": forms.TextInput(
-                attrs={"class": _INPUT_CLASS, "placeholder": "Auto: dedicated Idea Factory calendar"}
+                attrs={"class": _INPUT_CLASS, "placeholder": _("Auto: dedicated Idea Factory calendar")}
             ),
             "google_calendar_reminder_minutes": forms.TextInput(
                 attrs={"class": _INPUT_CLASS, "placeholder": "60,1440"}
             ),
         }
         help_texts = {
-            "google_calendar_reminder_minutes": (
+            "google_calendar_reminder_minutes": _(
                 "Minutes before the action date. Example: 60,1440 = 1 hour and 1 day before."
             ),
         }

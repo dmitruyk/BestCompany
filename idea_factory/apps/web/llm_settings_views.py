@@ -6,6 +6,7 @@ from django.contrib.auth.decorators import login_required, user_passes_test
 from django.http import HttpRequest, HttpResponse, JsonResponse
 from django.shortcuts import redirect, render
 from django.views.decorators.http import require_http_methods, require_POST
+from django.utils.translation import gettext as _
 
 from apps.agents.llm_settings import get_llm_settings_for_assistant, get_service_llm_settings
 from apps.agents.providers import get_model, validate_provider_config
@@ -30,11 +31,16 @@ def llm_settings(request: HttpRequest) -> HttpResponse:
             form.save()
             messages.success(
                 request,
-                f"LLM settings saved. Assistant uses {config.resolved_assistant_provider()} "
-                f"({config.resolved_assistant_model_id()}).",
+                _(
+                    "LLM settings saved. Assistant uses %(provider)s (%(model)s)."
+                )
+                % {
+                    "provider": config.resolved_assistant_provider(),
+                    "model": config.resolved_assistant_model_id(),
+                },
             )
             return redirect("llm_settings")
-        messages.error(request, "Could not save LLM settings. Fix the errors below and try again.")
+        messages.error(request, _("Could not save LLM settings. Fix the errors below and try again."))
     else:
         form = ServiceLLMConfigForm(instance=config)
 

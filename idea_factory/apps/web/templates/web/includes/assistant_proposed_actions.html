@@ -1,7 +1,8 @@
+{% load i18n %}
 {% load web_extras %}
 {% if actions %}
-<div class="assistant-proposed-actions mt-3 space-y-2" aria-label="Suggested actions">
-    <p class="text-xs font-semibold text-slate-600 uppercase tracking-wide">Suggested actions</p>
+<div class="assistant-proposed-actions mt-3 space-y-2" aria-label="{% trans 'Suggested actions' %}">
+    <p class="text-xs font-semibold text-slate-600 uppercase tracking-wide">{% trans "Suggested actions" %}</p>
     {% for action in actions %}
     <div class="assistant-action-card rounded-lg border border-slate-200 bg-white p-3 text-sm shadow-sm"
         data-action-id="{{ action.pk }}"
@@ -16,21 +17,21 @@
             <button type="button"
                 class="assistant-action-approve btn-primary text-xs py-1.5 px-3"
                 data-action-id="{{ action.pk }}"
-                aria-label="Approve {{ action.title }}">
-                Approve
+                aria-label="{% blocktrans with title=action.title %}Approve {{ title }}{% endblocktrans %}">
+                {% trans "Approve" %}
             </button>
             <button type="button"
                 class="assistant-action-reject btn-secondary text-xs py-1.5 px-3"
                 data-action-id="{{ action.pk }}"
-                aria-label="Reject {{ action.title }}">
-                Reject
+                aria-label="{% blocktrans with title=action.title %}Reject {{ title }}{% endblocktrans %}">
+                {% trans "Reject" %}
             </button>
             {% else %}
-            <p class="text-xs text-slate-500">Only the company owner can approve actions.</p>
+            <p class="text-xs text-slate-500">{% trans "Only the company owner can approve actions." %}</p>
             {% endif %}
         </div>
         {% elif action.status == "running" %}
-        <p class="text-xs text-amber-700 mt-2 animate-pulse">Running…</p>
+        <p class="text-xs text-amber-700 mt-2 animate-pulse">{% trans "Running…" %}</p>
         {% elif action.status == "completed" %}
         <div class="text-xs text-green-800 mt-2 assistant-action-result assistant-response-body">
             {{ action.result_message|assistant_response_html }}
@@ -38,7 +39,7 @@
         {% elif action.status == "failed" %}
         <p class="text-xs text-red-700 mt-2">{{ action.result_message }}</p>
         {% elif action.status == "rejected" %}
-        <p class="text-xs text-slate-500 mt-2">Rejected.</p>
+        <p class="text-xs text-slate-500 mt-2">{% trans "Rejected." %}</p>
         {% endif %}
     </div>
     {% endfor %}

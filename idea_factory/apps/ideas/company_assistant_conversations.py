@@ -4,6 +4,7 @@ from __future__ import annotations
 from django.contrib.auth.models import AbstractBaseUser
 from django.db import transaction
 from django.utils import timezone
+from django.utils.translation import gettext as _
 
 from apps.ideas.models import (
     Company,
@@ -17,7 +18,8 @@ TITLE_MAX_LEN = 120
 
 
 def default_conversation_title() -> str:
-    return f"Chat {timezone.localtime().strftime('%b %d, %H:%M')}"
+    when = timezone.localtime().strftime("%b %d, %H:%M")
+    return _("Chat %(when)s") % {"when": when}
 
 
 def list_conversations(

@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load i18n %}
 
 {% block title %}{{ task.title }} - {{ company.name }}{% endblock %}
 
@@ -11,30 +12,30 @@
     <p class="text-sm text-slate-600 mt-1 whitespace-pre-wrap">{{ task.description }}</p>
     {% if task.is_deleted %}
     <p class="mt-3 text-sm text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2" role="status">
-        This task is soft-deleted. Admins can restore it. Files and consortium records are kept.
+        {% trans "This task is soft-deleted. Admins can restore it. Files and consortium records are kept." %}
     </p>
     {% endif %}
     {% if execution_hint %}
     <p class="mt-3 text-sm text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2" role="note">
-        <span class="font-medium">Automatic execution:</span> {{ execution_hint }}
+        <span class="font-medium">{% trans "Automatic execution:" %}</span> {{ execution_hint }}
     </p>
     {% elif task.status == 'TODO' and task.assigned_agent %}
     <p class="mt-3 text-sm text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-lg px-3 py-2" role="note">
-        Eligible for agent execution on the ticker or <a href="{% url 'company_tasks' company_pk=company.pk %}" class="underline font-medium">Run agent tasks now</a>.
+        {% trans "Eligible for agent execution on the ticker or" %} <a href="{% url 'company_tasks' company_pk=company.pk %}" class="underline font-medium">{% trans "Run agent tasks now" %}</a>.
     </p>
     {% endif %}
 </header>
 
 <div class="grid gap-6 lg:grid-cols-2">
     <section class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
-        <h3 class="text-lg font-semibold text-slate-900 mb-4">Update task</h3>
+        <h3 class="text-lg font-semibold text-slate-900 mb-4">{% trans "Update task" %}</h3>
         {% if not can_update_task %}
-        <p class="text-sm text-slate-600">You do not have permission to update this task.</p>
+        <p class="text-sm text-slate-600">{% trans "You do not have permission to update this task." %}</p>
         {% else %}
         <form method="post" class="space-y-4">
             {% csrf_token %}
             <div>
-                <label for="status" class="block text-sm font-medium text-slate-700 mb-1">Status</label>
+                <label for="status" class="block text-sm font-medium text-slate-700 mb-1">{% trans "Status" %}</label>
                 <select name="status" id="status" class="form-control">
                     {% for value, label in status_choices %}
                     <option value="{{ value }}" {% if task.status == value %}selected{% endif %}>{{ label }}</option>
@@ -42,12 +43,12 @@
                 </select>
             </div>
             <div>
-                <label for="progress_percent" class="block text-sm font-medium text-slate-700 mb-1">progress_percent (0–100)</label>
+                <label for="progress_percent" class="block text-sm font-medium text-slate-700 mb-1">progress_percent {% trans "(0–100)" %}</label>
                 <input type="number" name="progress_percent" id="progress_percent" min="0" max="100" value="{{ task.progress_percent }}" class="form-control">
             </div>
             {% if can_reassign_task %}
             <div>
-                <label for="assigned_agent_id" class="block text-sm font-medium text-slate-700 mb-1">Assign to agent</label>
+                <label for="assigned_agent_id" class="block text-sm font-medium text-slate-700 mb-1">{% trans "Assign to agent" %}</label>
                 <select name="assigned_agent_id" id="assigned_agent_id" class="form-control">
                     <option value="">—</option>
                     {% for agent in agents %}
@@ -56,7 +57,7 @@
                 </select>
             </div>
             <div>
-                <label for="assigned_human_id" class="block text-sm font-medium text-slate-700 mb-1">Assign to human</label>
+                <label for="assigned_human_id" class="block text-sm font-medium text-slate-700 mb-1">{% trans "Assign to human" %}</label>
                 <select name="assigned_human_id" id="assigned_human_id" class="form-control">
                     <option value="">—</option>
                     {% for human in humans %}
@@ -66,28 +67,28 @@
             </div>
             {% endif %}
             <div>
-                <label for="result_summary" class="block text-sm font-medium text-slate-700 mb-1">Result summary (for next planning)</label>
-                <textarea name="result_summary" id="result_summary" rows="3" class="form-control" placeholder="Outcome for next planning…">{{ task.result_summary }}</textarea>
+                <label for="result_summary" class="block text-sm font-medium text-slate-700 mb-1">{% trans "Result summary (for next planning)" %}</label>
+                <textarea name="result_summary" id="result_summary" rows="3" class="form-control" placeholder="{% trans 'Outcome for next planning…' %}">{{ task.result_summary }}</textarea>
             </div>
             <div>
-                <label for="result_notes" class="block text-sm font-medium text-slate-700 mb-1">Result notes / links</label>
+                <label for="result_notes" class="block text-sm font-medium text-slate-700 mb-1">{% trans "Result notes / links" %}</label>
                 <textarea name="result_notes" id="result_notes" rows="2" class="form-control">{{ task.result_notes }}</textarea>
             </div>
-            <button type="submit" class="btn-primary w-full sm:w-auto">Save changes</button>
+            <button type="submit" class="btn-primary w-full sm:w-auto">{% trans "Save changes" %}</button>
         </form>
         {% endif %}
         {% if can_manage_company and task.assignee_type == 'agent' and task.status != 'DONE' %}
         <form method="post" action="{% url 'company_task_escalate' company_pk=company.pk task_pk=task.pk %}" class="mt-4 pt-4 border-t border-slate-200">
             {% csrf_token %}
-            <p class="text-sm text-slate-600 mb-2">Agent cannot complete this task?</p>
-            <button type="submit" class="btn-secondary text-amber-800 border-amber-300">Escalate to human</button>
+            <p class="text-sm text-slate-600 mb-2">{% trans "Agent cannot complete this task?" %}</p>
+            <button type="submit" class="btn-secondary text-amber-800 border-amber-300">{% trans "Escalate to human" %}</button>
         </form>
         {% endif %}
     </section>
 
     <section class="space-y-4">
         <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
-            <h3 class="text-lg font-semibold text-slate-900 mb-3">Dependencies</h3>
+            <h3 class="text-lg font-semibold text-slate-900 mb-3">{% trans "Dependencies" %}</h3>
             {% if dependencies %}
             <ul class="text-sm space-y-2">
                 {% for dep in dependencies %}
@@ -98,10 +99,10 @@
                 {% endfor %}
             </ul>
             {% else %}
-            <p class="text-sm text-slate-500">No prerequisites.</p>
+            <p class="text-sm text-slate-500">{% trans "No prerequisites." %}</p>
             {% endif %}
             {% if dependents %}
-            <p class="text-xs font-medium text-slate-500 uppercase mt-4 mb-2">Blocks</p>
+            <p class="text-xs font-medium text-slate-500 uppercase mt-4 mb-2">{% trans "Blocks" %}</p>
             <ul class="text-sm space-y-1">
                 {% for d in dependents %}
                 <li><a href="{% url 'company_task_detail' company_pk=company.pk task_pk=d.task.pk %}" class="text-indigo-600 hover:underline">{{ d.task.title }}</a></li>
@@ -110,24 +111,24 @@
             {% endif %}
         </div>
         {% if task.planning_session %}
-        <p class="text-sm text-slate-500">From planning <a href="{% url 'company_planning_detail' company_pk=company.pk session_pk=task.planning_session.pk %}" class="text-indigo-600 hover:underline">{{ task.planning_session.week_start|date:"M j, Y" }}</a></p>
+        <p class="text-sm text-slate-500">{% trans "From planning" %} <a href="{% url 'company_planning_detail' company_pk=company.pk session_pk=task.planning_session.pk %}" class="text-indigo-600 hover:underline">{{ task.planning_session.week_start|date:"M j, Y" }}</a></p>
         {% endif %}
-        <a href="{% url 'company_tasks' company_pk=company.pk %}" class="text-sm text-indigo-600 hover:underline font-medium">← Back to task board</a>
+        <a href="{% url 'company_tasks' company_pk=company.pk %}" class="text-sm text-indigo-600 hover:underline font-medium">← {% trans "Back to task board" %}</a>
     </section>
 </div>
 
 <section class="mt-6 bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
-    <h3 class="text-lg font-semibold text-slate-900 mb-3">Task files</h3>
-    <p class="text-sm text-slate-600 mb-4">Uploads and agent-created files are stored under this company path{% if task_files %} — keys include the company id and slug{% endif %}.</p>
+    <h3 class="text-lg font-semibold text-slate-900 mb-3">{% trans "Task files" %}</h3>
+    <p class="text-sm text-slate-600 mb-4">{% if task_files %}{% trans "Uploads and agent-created files are stored under this company path — keys include the company id and slug." %}{% else %}{% trans "Uploads and agent-created files are stored under this company path." %}{% endif %}</p>
     {% if can_update_task or can_manage_company %}
     {% if not task.is_deleted %}
     <form method="post" action="{% url 'company_task_file_upload' company_pk=company.pk task_pk=task.pk %}" enctype="multipart/form-data" class="mb-4 flex flex-col sm:flex-row gap-2 items-stretch sm:items-end">
         {% csrf_token %}
         <label class="flex-1">
-            <span class="block text-sm font-medium text-slate-700 mb-1">Add file</span>
-            <input type="file" name="file" required class="form-control" aria-label="Upload a file to this task">
+            <span class="block text-sm font-medium text-slate-700 mb-1">{% trans "Add file" %}</span>
+            <input type="file" name="file" required class="form-control" aria-label="{% trans 'Upload a file to this task' %}">
         </label>
-        <button type="submit" class="btn-primary">Upload</button>
+        <button type="submit" class="btn-primary">{% trans "Upload" %}</button>
     </form>
     {% endif %}
     {% endif %}
@@ -138,9 +139,9 @@
             <div class="min-w-0">
                 <a href="{% url 'company_task_file_download' company_pk=company.pk task_pk=task.pk file_pk=stored.pk %}" class="font-medium text-indigo-700 hover:underline">{{ stored.original_filename }}</a>
                 <p class="text-xs text-slate-500 mt-1">
-                    {{ stored.get_source_display }} · {{ stored.file_size }} bytes · {{ stored.storage_backend }}
+                    {{ stored.get_source_display }} · {{ stored.file_size }} {% trans "bytes" %} · {{ stored.storage_backend }}
                     {% if stored.created_by_agent %} · {{ stored.created_by_agent.name }}{% endif %}
-                    {% if stored.is_deleted %} · deleted{% endif %}
+                    {% if stored.is_deleted %} · {% trans "deleted" %}{% endif %}
                 </p>
                 <p class="text-xs text-slate-400 break-all">{{ stored.storage_key }}</p>
             </div>
@@ -148,13 +149,13 @@
                 {% if can_manage_company and not stored.is_deleted %}
                 <form method="post" action="{% url 'company_task_file_delete' company_pk=company.pk task_pk=task.pk file_pk=stored.pk %}">
                     {% csrf_token %}
-                    <button type="submit" class="btn-secondary text-xs">Delete</button>
+                    <button type="submit" class="btn-secondary text-xs">{% trans "Delete" %}</button>
                 </form>
                 {% endif %}
                 {% if can_view_deleted and stored.is_deleted %}
                 <form method="post" action="{% url 'company_task_file_restore' company_pk=company.pk task_pk=task.pk file_pk=stored.pk %}">
                     {% csrf_token %}
-                    <button type="submit" class="btn-secondary text-xs">Restore</button>
+                    <button type="submit" class="btn-secondary text-xs">{% trans "Restore" %}</button>
                 </form>
                 {% endif %}
             </div>
@@ -162,12 +163,12 @@
         {% endfor %}
     </ul>
     {% else %}
-    <p class="text-sm text-slate-500">No files on this task yet.</p>
+    <p class="text-sm text-slate-500">{% trans "No files on this task yet." %}</p>
     {% endif %}
 </section>
 
 <section class="mt-6 bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
-    <h3 class="text-lg font-semibold text-slate-900 mb-3">Agent consortium and technical runs</h3>
+    <h3 class="text-lg font-semibold text-slate-900 mb-3">{% trans "Agent consortium and technical runs" %}</h3>
     {% if consortiums %}
     <div class="space-y-4">
         {% for consortium in consortiums %}
@@ -175,17 +176,17 @@
             <p class="text-sm font-medium text-slate-900">
                 {{ consortium.get_status_display }}
                 {% if consortium.complexity %} · {{ consortium.complexity }}{% endif %}
-                {% if consortium.lead_agent %} · lead {{ consortium.lead_agent.name }}{% endif %}
+                {% if consortium.lead_agent %} · {% trans "lead" %} {{ consortium.lead_agent.name }}{% endif %}
             </p>
             {% if consortium.rationale %}<p class="text-sm text-slate-600 mt-1">{{ consortium.rationale }}</p>{% endif %}
             <p class="text-xs text-slate-500 mt-1">estimated_cost_usd: {{ consortium.estimated_cost_usd }}</p>
             {% if consortium.participants.all %}
-            <h4 class="text-sm font-semibold text-slate-800 mt-3 mb-2">Agents involved</h4>
+            <h4 class="text-sm font-semibold text-slate-800 mt-3 mb-2">{% trans "Agents involved" %}</h4>
             <ul class="text-sm space-y-2">
                 {% for p in consortium.participants.all %}
                 <li class="bg-slate-50 rounded-lg px-3 py-2">
                     <p class="font-medium text-slate-900">
-                        {% if p.agent %}{{ p.agent.name }} ({{ p.agent.get_role_display }}){% else %}Removed agent{% endif %}
+                        {% if p.agent %}{{ p.agent.name }} ({{ p.agent.get_role_display }}){% else %}{% trans "Removed agent" %}{% endif %}
                         · {{ p.get_origin_display }}
                     </p>
                     {% if p.agent %}
@@ -193,7 +194,7 @@
                     {% endif %}
                     {% if p.system_prompt_snapshot %}
                     <details class="mt-1">
-                        <summary class="text-xs text-indigo-700 cursor-pointer">System prompt</summary>
+                        <summary class="text-xs text-indigo-700 cursor-pointer">{% trans "System prompt" %}</summary>
                         <pre class="mt-1 text-xs whitespace-pre-wrap text-slate-700">{{ p.system_prompt_snapshot }}</pre>
                     </details>
                     {% endif %}
@@ -202,39 +203,39 @@
             </ul>
             {% endif %}
             {% if consortium.messages.all %}
-            <h4 class="text-sm font-semibold text-slate-800 mt-3 mb-2">Discussion</h4>
+            <h4 class="text-sm font-semibold text-slate-800 mt-3 mb-2">{% trans "Discussion" %}</h4>
             <ul class="text-sm space-y-2">
                 {% for msg in consortium.messages.all %}
                 <li>
-                    <span class="font-medium">{% if msg.agent %}{{ msg.agent.name }}{% else %}Agent{% endif %}:</span>
+                    <span class="font-medium">{% if msg.agent %}{{ msg.agent.name }}{% else %}{% trans "Agent" %}{% endif %}:</span>
                     <span class="text-slate-700 whitespace-pre-wrap">{{ msg.content }}</span>
                 </li>
                 {% endfor %}
             </ul>
             {% endif %}
             {% if consortium.synthesis %}
-            <p class="text-sm text-slate-700 mt-3"><span class="font-medium">Synthesis:</span> {{ consortium.synthesis }}</p>
+            <p class="text-sm text-slate-700 mt-3"><span class="font-medium">{% trans "Synthesis:" %}</span> {{ consortium.synthesis }}</p>
             {% endif %}
         </article>
         {% endfor %}
     </div>
     {% else %}
-    <p class="text-sm text-slate-500">No consortium has been convened for this task yet.</p>
+    <p class="text-sm text-slate-500">{% trans "No consortium has been convened for this task yet." %}</p>
     {% endif %}
 
     {% if agent_runs %}
-    <h4 class="text-sm font-semibold text-slate-800 mt-6 mb-2">LLM runs</h4>
+    <h4 class="text-sm font-semibold text-slate-800 mt-6 mb-2">{% trans "LLM runs" %}</h4>
     <div class="overflow-x-auto">
         <table class="min-w-full text-xs text-left">
             <thead class="text-slate-500">
                 <tr>
-                    <th class="py-1 pr-3">Purpose</th>
-                    <th class="py-1 pr-3">Agent</th>
-                    <th class="py-1 pr-3">Model</th>
-                    <th class="py-1 pr-3">Tokens</th>
+                    <th class="py-1 pr-3">{% trans "Purpose" %}</th>
+                    <th class="py-1 pr-3">{% trans "Agent" %}</th>
+                    <th class="py-1 pr-3">{% trans "Model" %}</th>
+                    <th class="py-1 pr-3">{% trans "Tokens" %}</th>
                     <th class="py-1 pr-3">estimated_cost_usd</th>
-                    <th class="py-1 pr-3">Duration</th>
-                    <th class="py-1">Status</th>
+                    <th class="py-1 pr-3">{% trans "Duration" %}</th>
+                    <th class="py-1">{% trans "Status" %}</th>
                 </tr>
             </thead>
             <tbody>
@@ -245,19 +246,19 @@
                     <td class="py-2 pr-3">{{ run.provider }} / {{ run.model_id }}{% if run.model_tier %} ({{ run.model_tier }}){% endif %}</td>
                     <td class="py-2 pr-3">{{ run.total_tokens|default:"—" }}</td>
                     <td class="py-2 pr-3">{{ run.estimated_cost_usd }}</td>
-                    <td class="py-2 pr-3">{% if run.duration_ms %}{{ run.duration_ms }} ms{% else %}—{% endif %}</td>
+                    <td class="py-2 pr-3">{% if run.duration_ms %}{{ run.duration_ms }} {% trans "ms" %}{% else %}—{% endif %}</td>
                     <td class="py-2">{{ run.get_status_display }}</td>
                 </tr>
                 <tr>
                     <td colspan="7" class="pb-2">
                         <details>
-                            <summary class="text-indigo-700 cursor-pointer">Prompts and output</summary>
-                            <p class="mt-1 font-medium">System prompt</p>
+                            <summary class="text-indigo-700 cursor-pointer">{% trans "Prompts and output" %}</summary>
+                            <p class="mt-1 font-medium">{% trans "System prompt" %}</p>
                             <pre class="whitespace-pre-wrap text-slate-700">{{ run.system_prompt }}</pre>
-                            <p class="mt-1 font-medium">User prompt</p>
+                            <p class="mt-1 font-medium">{% trans "User prompt" %}</p>
                             <pre class="whitespace-pre-wrap text-slate-700">{{ run.user_prompt }}</pre>
                             {% if run.output_json %}
-                            <p class="mt-1 font-medium">Output</p>
+                            <p class="mt-1 font-medium">{% trans "Output" %}</p>
                             <pre class="whitespace-pre-wrap text-slate-700">{{ run.output_json }}</pre>
                             {% endif %}
                             {% if run.error %}<p class="text-red-700 mt-1">{{ run.error }}</p>{% endif %}
@@ -274,13 +275,13 @@
 {% if can_manage_company and not task.is_deleted %}
 <form method="post" action="{% url 'company_task_delete' company_pk=company.pk task_pk=task.pk %}" class="mt-6">
     {% csrf_token %}
-    <button type="submit" class="btn-secondary text-amber-800 border-amber-300">Delete task</button>
+    <button type="submit" class="btn-secondary text-amber-800 border-amber-300">{% trans "Delete task" %}</button>
 </form>
 {% endif %}
 {% if can_view_deleted and task.is_deleted %}
 <form method="post" action="{% url 'company_task_restore' company_pk=company.pk task_pk=task.pk %}" class="mt-6">
     {% csrf_token %}
-    <button type="submit" class="btn-primary">Restore task</button>
+    <button type="submit" class="btn-primary">{% trans "Restore task" %}</button>
 </form>
 {% endif %}
 {% endblock %}

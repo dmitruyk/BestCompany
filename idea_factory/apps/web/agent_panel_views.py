@@ -8,6 +8,7 @@ from django.contrib.auth.decorators import login_required
 from django.http import HttpRequest, HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_http_methods, require_POST
+from django.utils.translation import gettext as _
 
 from apps.core.access import get_company_for_user
 from apps.ideas.models import AgentPanelDiscussion, AgentPanelMessage, AgentPanelParticipant
@@ -39,10 +40,14 @@ def start_agent_panel(request: HttpRequest, company_pk: str) -> HttpResponse:
         question = request.POST.get("question", "").strip()
         selected_ids = request.POST.getlist("agent_ids")
         if not question:
-            messages.error(request, "Please enter a question for the panel.")
+            messages.error(request, _("Please enter a question for the panel."))
             return redirect("start_agent_panel", company_pk=company_pk)
         if len(selected_ids) < MIN_PANEL_AGENTS:
-            messages.error(request, f"Select at least {MIN_PANEL_AGENTS} agents for a panel discussion.")
+            messages.error(
+                request,
+                _("Select at least %(count)s agents for a panel discussion.")
+                % {"count": MIN_PANEL_AGENTS},
+            )
             return redirect("start_agent_panel", company_pk=company_pk)
 
         valid_agents = {
@@ -51,7 +56,10 @@ def start_agent_panel(request: HttpRequest, company_pk: str) -> HttpResponse:
             if str(a.pk) in selected_ids
         }
         if len(valid_agents) < MIN_PANEL_AGENTS:
-            messages.error(request, f"Select at least {MIN_PANEL_AGENTS} valid agents.")
+            messages.error(
+                request,
+                _("Select at least %(count)s valid agents.") % {"count": MIN_PANEL_AGENTS},
+            )
             return redirect("start_agent_panel", company_pk=company_pk)
 
         discussion = AgentPanelDiscussion.objects.create(

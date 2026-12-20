@@ -1,6 +1,7 @@
 {% extends "base.html" %}
+{% load i18n %}
 
-{% block title %}Reports - {{ company.name }}{% endblock %}
+{% block title %}{% trans "Reports" %} - {{ company.name }}{% endblock %}
 
 {% block content %}
 {% include "web/includes/company_header.html" %}
@@ -9,28 +10,28 @@
 
 <div class="mb-6 flex flex-wrap gap-4 items-start justify-between">
     <div>
-        <h2 class="text-lg font-semibold text-slate-900">Analytics reports</h2>
-        <p class="text-sm text-slate-600 mt-1">Request a report from uploaded data, internet search, or both. History is kept for this company.</p>
+        <h2 class="text-lg font-semibold text-slate-900">{% trans "Analytics reports" %}</h2>
+        <p class="text-sm text-slate-600 mt-1">{% trans "Request a report from uploaded data, internet search, or both. History is kept for this company." %}</p>
     </div>
     {% if can_manage_company %}
-    <a href="{% url 'company_report_new' company_pk=company.pk %}" class="btn-primary">New report</a>
+    <a href="{% url 'company_report_new' company_pk=company.pk %}" class="btn-primary">{% trans "New report" %}</a>
     {% endif %}
 </div>
 
 {% if can_manage_company and not web_search_available %}
 <p class="text-sm text-amber-800 bg-amber-50 border border-amber-100 rounded-lg px-3 py-2 mb-4" role="note">
-    Internet search needs the <code class="text-xs">ddgs</code> package. You can still upload data files.
+    {% blocktrans %}Internet search needs the <code class="text-xs">ddgs</code> package. You can still upload data files.{% endblocktrans %}
 </p>
 {% endif %}
 
 {% if can_view_deleted %}
 <p class="mb-4">
     <a href="{% url 'company_reports' company_pk=company.pk %}?deleted=1"
-        class="text-sm {% if show_deleted %}text-amber-800 font-medium{% else %}text-slate-600 hover:text-indigo-700{% endif %}">Deleted reports</a>
+        class="text-sm {% if show_deleted %}text-amber-800 font-medium{% else %}text-slate-600 hover:text-indigo-700{% endif %}">{% trans "Deleted reports" %}</a>
 </p>
 {% endif %}
 
-<div class="space-y-3" role="list" aria-label="Analytics reports">
+<div class="space-y-3" role="list" aria-label="{% trans 'Analytics reports' %}">
     {% for report in reports %}
     <article class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm" role="listitem">
         <div class="flex flex-col sm:flex-row sm:justify-between gap-3">
@@ -48,7 +49,7 @@
         </div>
     </article>
     {% empty %}
-    <p class="text-sm text-slate-500">No reports yet. Request one with a direction and optional data files.</p>
+    <p class="text-sm text-slate-500">{% trans "No reports yet. Request one with a direction and optional data files." %}</p>
     {% endfor %}
 </div>
 {% endblock %}

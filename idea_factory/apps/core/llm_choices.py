@@ -1,5 +1,7 @@
 """Shared LLM provider and model choices for forms and admin."""
 
+from django.utils.translation import gettext_lazy as _
+
 from apps.agents.openai_catalog import OPENAI_MODELS
 
 OLLAMA_MODELS = [
@@ -9,4 +11,4 @@ OLLAMA_MODELS = [
     ("qwen3-coder", "qwen3-coder"),
 ]
 
-ASSISTANT_PROVIDER_INHERIT = ("", "Same as default provider")
+ASSISTANT_PROVIDER_INHERIT = ("", _("Same as default provider"))

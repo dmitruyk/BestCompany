@@ -6,6 +6,8 @@ from typing import Any, Literal
 
 from django.urls import reverse
 from django.utils import timezone
+from django.utils.translation import gettext as _
+from django.utils.translation import ngettext
 
 from apps.ideas.best_practices import assess_company_readiness
 from apps.ideas.development_plan import get_development_plan_summary
@@ -50,8 +52,13 @@ def build_attention_items(company: Company, *, counts: dict[str, int]) -> list[A
         items.append(
             AttentionItem(
                 severity="high",
-                label=f"Review {n} discussion{'s' if n != 1 else ''} awaiting your decision",
-                detail="Directors proposed actions — select or reject, then schedule.",
+                label=ngettext(
+                    "Review %(count)s discussion awaiting your decision",
+                    "Review %(count)s discussions awaiting your decision",
+                    n,
+                )
+                % {"count": n},
+                detail=_("Directors proposed actions — select or reject, then schedule."),
                 href=reverse("company_detail", kwargs={"pk": pk}) + "#discussions",
             )
         )
@@ -61,8 +68,13 @@ def build_attention_items(company: Company, *, counts: dict[str, int]) -> list[A
         items.append(
             AttentionItem(
                 severity="high",
-                label=f"Schedule {n} selected action{'s' if n != 1 else ''}",
-                detail="Approved actions are not on the calendar yet.",
+                label=ngettext(
+                    "Schedule %(count)s selected action",
+                    "Schedule %(count)s selected actions",
+                    n,
+                )
+                % {"count": n},
+                detail=_("Approved actions are not on the calendar yet."),
                 href=reverse("company_detail", kwargs={"pk": pk}) + "#discussions",
             )
         )
@@ -72,8 +84,13 @@ def build_attention_items(company: Company, *, counts: dict[str, int]) -> list[A
         items.append(
             AttentionItem(
                 severity="high",
-                label=f"{n} overdue calendar action{'s' if n != 1 else ''}",
-                detail="Open the calendar and mark progress or defer.",
+                label=ngettext(
+                    "%(count)s overdue calendar action",
+                    "%(count)s overdue calendar actions",
+                    n,
+                )
+                % {"count": n},
+                detail=_("Open the calendar and mark progress or defer."),
                 href=reverse("company_calendar", kwargs={"company_pk": pk}),
             )
         )
@@ -83,8 +100,8 @@ def build_attention_items(company: Company, *, counts: dict[str, int]) -> list[A
         items.append(
             AttentionItem(
                 severity="medium",
-                label="Set strategic direction",
-                detail="Founders should align on direction before weekly planning.",
+                label=_("Set strategic direction"),
+                detail=_("Founders should align on direction before weekly planning."),
                 href=reverse("company_direction", kwargs={"company_pk": pk}),
             )
         )
@@ -92,8 +109,8 @@ def build_attention_items(company: Company, *, counts: dict[str, int]) -> list[A
         items.append(
             AttentionItem(
                 severity="medium",
-                label="Verify strategic direction with founders",
-                detail="Mark direction as founder-verified when aligned.",
+                label=_("Verify strategic direction with founders"),
+                detail=_("Mark direction as founder-verified when aligned."),
                 href=reverse("company_direction", kwargs={"company_pk": pk}),
             )
         )
@@ -103,8 +120,13 @@ def build_attention_items(company: Company, *, counts: dict[str, int]) -> list[A
         items.append(
             AttentionItem(
                 severity="medium",
-                label=f"{n} blocked task{'s' if n != 1 else ''}",
-                detail="Resolve dependencies or escalate to a human owner.",
+                label=ngettext(
+                    "%(count)s blocked task",
+                    "%(count)s blocked tasks",
+                    n,
+                )
+                % {"count": n},
+                detail=_("Resolve dependencies or escalate to a human owner."),
                 href=reverse("company_tasks", kwargs={"company_pk": pk}) + "?status=BLOCKED",
             )
         )
@@ -114,8 +136,13 @@ def build_attention_items(company: Company, *, counts: dict[str, int]) -> list[A
         items.append(
             AttentionItem(
                 severity="low",
-                label=f"{n} agent task{'s' if n != 1 else ''} ready to run",
-                detail="Execute now or wait for the hourly company ticker.",
+                label=ngettext(
+                    "%(count)s agent task ready to run",
+                    "%(count)s agent tasks ready to run",
+                    n,
+                )
+                % {"count": n},
+                detail=_("Execute now or wait for the hourly company ticker."),
                 href=reverse("company_tasks", kwargs={"company_pk": pk}),
             )
         )
@@ -125,8 +152,13 @@ def build_attention_items(company: Company, *, counts: dict[str, int]) -> list[A
         items.append(
             AttentionItem(
                 severity="medium",
-                label=f"{n} readiness check{'s' if n != 1 else ''} failing",
-                detail="See readiness panel on overview for owners and next steps.",
+                label=ngettext(
+                    "%(count)s readiness check failing",
+                    "%(count)s readiness checks failing",
+                    n,
+                )
+                % {"count": n},
+                detail=_("See readiness panel on overview for owners and next steps."),
                 href=reverse("company_detail", kwargs={"pk": pk}) + "#readiness",
             )
         )
@@ -135,8 +167,10 @@ def build_attention_items(company: Company, *, counts: dict[str, int]) -> list[A
         items.append(
             AttentionItem(
                 severity="low",
-                label="No tasks on the board",
-                detail="Run planning to generate weekly scope from direction and pipeline KPIs.",
+                label=_("No tasks on the board"),
+                detail=_(
+                    "Run planning to generate weekly scope from direction and pipeline KPIs."
+                ),
                 href=reverse("company_planning", kwargs={"company_pk": pk}),
             )
         )

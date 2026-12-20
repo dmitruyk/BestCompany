@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import logging
 
+from apps.core.i18n import activate_user_language, language_for_user, response_language_instruction
 from apps.ideas.calendar_context import build_calendar_context
 from apps.ideas.context import build_idea_request_prompt
 from apps.ideas.models import AgentPanelDiscussion, AgentPanelMessage, CompanyAgent
@@ -54,6 +55,7 @@ def run_agent_panel_discussion(discussion: AgentPanelDiscussion) -> None:
         return
 
     company = discussion.company
+    activate_user_language(company.owner)
     model = _get_provider_model_for_company(company)
     if model is None:
         discussion.status = AgentPanelDiscussion.Status.FAILED
@@ -94,7 +96,8 @@ def run_agent_panel_discussion(discussion: AgentPanelDiscussion) -> None:
                 f"You are {agent.name}, {agent.get_role_display()}, in a panel discussion "
                 f"with other company agents. {agent.system_prompt}\n"
                 f"The user is the owner and main investor. You are helping them decide — "
-                f"do not pretend to execute actions. Output valid JSON with a message field."
+                f"do not pretend to execute actions. Output valid JSON with a message field.\n"
+                f"{response_language_instruction(language_for_user(company.owner))}"
             )
             out, _ = _run_agent(
                 model,
@@ -132,14 +135,16 @@ def run_agent_panel_discussion(discussion: AgentPanelDiscussion) -> None:
                 f"You are {moderator.name}, moderating a panel discussion. "
                 f"{moderator.system_prompt}\n"
                 "Produce a synthesis: areas of agreement, key trade-offs, 3-5 concrete next "
-                "steps, and any open questions for the owner. Output valid JSON with synthesis."
+                "steps, and any open questions for the owner. Output valid JSON with synthesis.\n"
+                + response_language_instruction(language_for_user(company.owner))
             )
             moderator_name = moderator.name
         else:
             moderator_system = (
                 "You are the panel moderator. Produce a synthesis: areas of agreement, "
                 "key trade-offs, 3-5 concrete next steps, and open questions for the owner. "
-                "Output valid JSON with synthesis."
+                "Output valid JSON with synthesis.\n"
+                + response_language_instruction(language_for_user(company.owner))
             )
             moderator_name = "Panel Moderator"
 

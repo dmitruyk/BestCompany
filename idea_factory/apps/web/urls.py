@@ -4,6 +4,7 @@ from django.urls import path
 from . import (
     auth_views,
     agent_panel_views,
+    language_views,
     company_assistant_views,
     company_planning_views,
     company_report_views,
@@ -15,6 +16,7 @@ from . import (
 )
 
 urlpatterns = [
+    path("i18n/setlang/", language_views.set_language, name="set_language"),
     path("login/", auth_views.app_login, name="app_login"),
     path("logout/", auth_views.app_logout, name="app_logout"),
     path(

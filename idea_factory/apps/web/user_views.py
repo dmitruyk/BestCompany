@@ -5,6 +5,7 @@ from django.contrib.auth.decorators import login_required, user_passes_test
 from django.http import HttpRequest, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_http_methods
+from django.utils.translation import gettext as _
 
 from apps.core.access import is_app_admin
 from apps.core.forms import AppUserCreationForm, AppUserEditForm
@@ -43,7 +44,8 @@ def user_create(request: HttpRequest) -> HttpResponse:
             user = form.save()
             messages.success(
                 request,
-                f"Created user “{user.username}”. They must change their password on first login.",
+                _("Created user “%(username)s”. They must change their password on first login.")
+                % {"username": user.username},
             )
             return redirect("user_list")
     else:
@@ -60,7 +62,10 @@ def user_edit(request: HttpRequest, user_id: int) -> HttpResponse:
         form = AppUserEditForm(request.POST, user=user)
         if form.is_valid():
             form.save()
-            messages.success(request, f"Updated user “{user.username}”.")
+            messages.success(
+                request,
+                _("Updated user “%(username)s”.") % {"username": user.username},
+            )
             return redirect("user_list")
     else:
         form = AppUserEditForm(user=user)

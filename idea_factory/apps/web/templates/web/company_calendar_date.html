@@ -1,24 +1,27 @@
 {% extends "base.html" %}
+{% load i18n %}
 {% load web_extras %}
 
 {% block title %}{{ action_date|date:"M d, Y" }} - {{ company.name }}{% endblock %}
 
 {% block content %}
-{% guide_hint title="Update actions for this day" body="Change status from the dropdown when work starts or finishes. Add completion notes before marking done — useful for your records and readiness reviews." %}
+{% trans "Update actions for this day" as guide_day_title %}
+{% trans "Change status from the dropdown when work starts or finishes. Add completion notes before marking done — useful for your records and readiness reviews." as guide_day_body %}
+{% guide_hint title=guide_day_title body=guide_day_body %}
 
 <header class="mb-4 flex flex-col gap-3 sm:flex-row sm:justify-between sm:items-start">
     <div class="min-w-0">
-        <a href="{% url 'company_calendar' company_pk=company.pk %}?year={{ action_date.year }}&month={{ action_date.month }}" class="link-back">← Calendar</a>
+        <a href="{% url 'company_calendar' company_pk=company.pk %}?year={{ action_date.year }}&month={{ action_date.month }}" class="link-back">← {% trans "Calendar" %}</a>
         <h1 class="text-xl sm:text-2xl font-bold text-slate-900 mt-1 flex flex-wrap items-center gap-2">
             <time datetime="{{ action_date|date:'Y-m-d' }}">{{ action_date|date:"l, F j, Y" }}</time>
             {% if is_today %}
-            <span class="inline-flex items-center rounded-full bg-indigo-100 px-2.5 py-0.5 text-xs font-semibold text-indigo-800">Today</span>
+            <span class="inline-flex items-center rounded-full bg-indigo-100 px-2.5 py-0.5 text-xs font-semibold text-indigo-800">{% trans "Today" %}</span>
             {% endif %}
         </h1>
     </div>
     <a href="{% url 'calendar_action_add' company_pk=company.pk %}?date={{ action_date|date:'Y-m-d' }}"
         class="btn-primary w-full sm:w-auto shrink-0">
-        + Add Action
+        {% trans "+ Add Action" %}
     </a>
 </header>
 
@@ -32,13 +35,13 @@
                 <p class="mt-1 text-sm text-slate-600 leading-relaxed">{{ entry.description }}</p>
                 {% endif %}
                 {% if entry.completion_notes %}
-                <p class="mt-2 text-sm text-slate-500 italic">Notes: {{ entry.completion_notes }}</p>
+                <p class="mt-2 text-sm text-slate-500 italic">{% trans "Notes:" %} {{ entry.completion_notes }}</p>
                 {% endif %}
             </div>
             <div class="flex flex-wrap items-center gap-2 shrink-0">
                 <form method="post" action="{% url 'calendar_action_update_status' company_pk=company.pk entry_pk=entry.pk %}" class="inline">
                     {% csrf_token %}
-                    <label for="status-{{ entry.pk }}" class="sr-only">Status for {{ entry.title }}</label>
+                    <label for="status-{{ entry.pk }}" class="sr-only">{% blocktrans with title=entry.title %}Status for {{ title }}{% endblocktrans %}</label>
                     <select id="status-{{ entry.pk }}" name="status" onchange="this.form.submit()"
                         class="form-control w-auto min-w-[8.5rem] min-h-[2.75rem]">
                         {% for val, label in status_choices %}
@@ -58,17 +61,17 @@
         <form method="post" action="{% url 'calendar_action_update_status' company_pk=company.pk entry_pk=entry.pk %}" class="mt-4 pt-4 border-t border-slate-100">
             {% csrf_token %}
             <input type="hidden" name="status" value="{{ entry.status }}">
-            <label for="notes-{{ entry.pk }}" class="block text-xs font-medium text-slate-500">Completion notes</label>
+            <label for="notes-{{ entry.pk }}" class="block text-xs font-medium text-slate-500">{% trans "Completion notes" %}</label>
             <textarea id="notes-{{ entry.pk }}" name="completion_notes" rows="2"
                 class="form-control mt-1"
-                placeholder="Add notes when marking done...">{{ entry.completion_notes }}</textarea>
+                placeholder="{% trans 'Add notes when marking done...' %}">{{ entry.completion_notes }}</textarea>
             <button type="submit" class="mt-2 text-sm font-medium text-indigo-600 hover:text-indigo-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded px-1">
-                Save notes
+                {% trans "Save notes" %}
             </button>
         </form>
     </article>
     {% empty %}
-    <p class="text-slate-500 py-8 text-center text-sm sm:text-base">No actions for this date.</p>
+    <p class="text-slate-500 py-8 text-center text-sm sm:text-base">{% trans "No actions for this date." %}</p>
     {% endfor %}
 </div>
 {% endblock %}

@@ -5,6 +5,7 @@ import uuid
 from django.conf import settings
 from django.core.validators import FileExtensionValidator
 from django.db import models
+from django.utils.translation import gettext_lazy as _
 
 from apps.ideas.soft_delete import AllObjectsManager, SoftDeleteManager, SoftDeleteModel
 
@@ -18,22 +19,22 @@ class IdeaRequest(models.Model):
     """A user's business idea request that triggers the agent pipeline."""
 
     class Status(models.TextChoices):
-        PENDING = "PENDING", "Pending"
-        RUNNING = "RUNNING", "Running"
-        SUCCEEDED = "SUCCEEDED", "Succeeded"
-        FAILED = "FAILED", "Failed"
-        CANCELLED = "CANCELLED", "Cancelled"
+        PENDING = "PENDING", _("Pending")
+        RUNNING = "RUNNING", _("Running")
+        SUCCEEDED = "SUCCEEDED", _("Succeeded")
+        FAILED = "FAILED", _("Failed")
+        CANCELLED = "CANCELLED", _("Cancelled")
 
     class DevelopmentStatus(models.TextChoices):
-        NOT_STARTED = "NOT_STARTED", "Not Started"
-        GENERATING_FLEET = "GENERATING_FLEET", "Generating Agent Fleet"
-        READY = "READY", "Ready"
-        DEVELOPING = "DEVELOPING", "Developing"
-        COMPLETED = "COMPLETED", "Completed"
+        NOT_STARTED = "NOT_STARTED", _("Not Started")
+        GENERATING_FLEET = "GENERATING_FLEET", _("Generating Agent Fleet")
+        READY = "READY", _("Ready")
+        DEVELOPING = "DEVELOPING", _("Developing")
+        COMPLETED = "COMPLETED", _("Completed")
 
     class Provider(models.TextChoices):
-        OLLAMA = "ollama", "Ollama (local)"
-        OPENAI = "openai", "OpenAI"
+        OLLAMA = "ollama", _("Ollama (local)")
+        OPENAI = "openai", _("OpenAI")
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     title = models.CharField(max_length=255)
@@ -107,19 +108,19 @@ class AgentRun(models.Model):
     """Records a single agent execution within the pipeline."""
 
     class Role(models.TextChoices):
-        ORCHESTRATOR = "orchestrator", "Orchestrator"
-        INTERNET_EXPLORER = "internet_explorer", "Internet Explorer"
-        IDEA_GENERATOR = "idea_generator", "Idea Generator"
-        ESTIMATOR = "estimator", "Estimator"
-        EXECUTOR = "executor", "Executor"
-        CRITIC = "critic", "Critic"
-        OVERVIEWER = "overviewer", "Overviewer"
-        EVALUATOR = "evaluator", "Evaluator"
-        PROMPT_GENERATOR = "prompt_generator", "Prompt Generator"
+        ORCHESTRATOR = "orchestrator", _("Orchestrator")
+        INTERNET_EXPLORER = "internet_explorer", _("Internet Explorer")
+        IDEA_GENERATOR = "idea_generator", _("Idea Generator")
+        ESTIMATOR = "estimator", _("Estimator")
+        EXECUTOR = "executor", _("Executor")
+        CRITIC = "critic", _("Critic")
+        OVERVIEWER = "overviewer", _("Overviewer")
+        EVALUATOR = "evaluator", _("Evaluator")
+        PROMPT_GENERATOR = "prompt_generator", _("Prompt Generator")
 
     class RunStatus(models.TextChoices):
-        SUCCEEDED = "SUCCEEDED", "Succeeded"
-        FAILED = "FAILED", "Failed"
+        SUCCEEDED = "SUCCEEDED", _("Succeeded")
+        FAILED = "FAILED", _("Failed")
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     idea_request = models.ForeignKey(
@@ -152,10 +153,10 @@ class AgentMessage(models.Model):
     """Individual message within an agent run (for traceability)."""
 
     class Kind(models.TextChoices):
-        SYSTEM = "SYSTEM", "System"
-        USER = "USER", "User"
-        ASSISTANT = "ASSISTANT", "Assistant"
-        TOOL_RESULT = "TOOL_RESULT", "Tool Result"
+        SYSTEM = "SYSTEM", _("System")
+        USER = "USER", _("User")
+        ASSISTANT = "ASSISTANT", _("Assistant")
+        TOOL_RESULT = "TOOL_RESULT", _("Tool Result")
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     agent_run = models.ForeignKey(
@@ -195,10 +196,10 @@ class Company(models.Model):
     """Company created when user accepts an idea and starts development."""
 
     class Status(models.TextChoices):
-        INITIALIZING = "INITIALIZING", "Initializing"
-        ACTIVE = "ACTIVE", "Active"
-        REGENERATING_AGENTS = "REGENERATING_AGENTS", "Regenerating Agents"
-        COMPLETED = "COMPLETED", "Completed"
+        INITIALIZING = "INITIALIZING", _("Initializing")
+        ACTIVE = "ACTIVE", _("Active")
+        REGENERATING_AGENTS = "REGENERATING_AGENTS", _("Regenerating Agents")
+        COMPLETED = "COMPLETED", _("Completed")
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     idea_request = models.OneToOneField(
@@ -232,17 +233,17 @@ class CompanyAgent(models.Model):
     """Persistent agent in a company fleet - CPA, Director, Marketer, etc."""
 
     class Role(models.TextChoices):
-        FOUNDER = "founder", "Founder (AI)"
-        FOUNDER_ASSISTANT = "founder_assistant", "Founder Assistant (AI)"
-        DIRECTOR = "director", "Director"
-        PLANNER = "planner", "Planner"
-        QA = "qa", "QA / Quality"
-        CPA = "cpa", "CPA (Budget & Finance)"
-        MARKETER = "marketer", "Marketer"
-        DEVELOPER = "developer", "Developer"
-        PRODUCT = "product", "Product Manager"
-        OPERATIONS = "operations", "Operations"
-        SPECIALIST = "specialist", "Specialist"
+        FOUNDER = "founder", _("Founder (AI)")
+        FOUNDER_ASSISTANT = "founder_assistant", _("Founder Assistant (AI)")
+        DIRECTOR = "director", _("Director")
+        PLANNER = "planner", _("Planner")
+        QA = "qa", _("QA / Quality")
+        CPA = "cpa", _("CPA (Budget & Finance)")
+        MARKETER = "marketer", _("Marketer")
+        DEVELOPER = "developer", _("Developer")
+        PRODUCT = "product", _("Product Manager")
+        OPERATIONS = "operations", _("Operations")
+        SPECIALIST = "specialist", _("Specialist")
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     company = models.ForeignKey(
@@ -284,10 +285,10 @@ class DirectorDiscussion(models.Model):
     """Discussion among directors that produces action proposals."""
 
     class Status(models.TextChoices):
-        ACTIVE = "ACTIVE", "Active"
-        AWAITING_SELECTION = "AWAITING_SELECTION", "Awaiting Selection"
-        COMPLETED = "COMPLETED", "Completed"
-        FAILED = "FAILED", "Failed"
+        ACTIVE = "ACTIVE", _("Active")
+        AWAITING_SELECTION = "AWAITING_SELECTION", _("Awaiting Selection")
+        COMPLETED = "COMPLETED", _("Completed")
+        FAILED = "FAILED", _("Failed")
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     company = models.ForeignKey(
@@ -325,8 +326,8 @@ class DiscussionMessage(models.Model):
     """Message in a director discussion (from agent or user)."""
 
     class SenderType(models.TextChoices):
-        USER = "user", "User"
-        AGENT = "agent", "Agent"
+        USER = "user", _("User")
+        AGENT = "agent", _("Agent")
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     discussion = models.ForeignKey(
@@ -350,9 +351,9 @@ class ActionProposal(models.Model):
     """Action proposed by a director for user to select."""
 
     class ActionStatus(models.TextChoices):
-        PROPOSED = "PROPOSED", "Proposed"
-        SELECTED = "SELECTED", "Selected"
-        REJECTED = "REJECTED", "Rejected"
+        PROPOSED = "PROPOSED", _("Proposed")
+        SELECTED = "SELECTED", _("Selected")
+        REJECTED = "REJECTED", _("Rejected")
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     discussion = models.ForeignKey(
@@ -433,9 +434,9 @@ class AgentPanelDiscussion(models.Model):
     """Multi-agent panel where selected fleet agents discuss an owner question."""
 
     class Status(models.TextChoices):
-        ACTIVE = "ACTIVE", "Active"
-        COMPLETED = "COMPLETED", "Completed"
-        FAILED = "FAILED", "Failed"
+        ACTIVE = "ACTIVE", _("Active")
+        COMPLETED = "COMPLETED", _("Completed")
+        FAILED = "FAILED", _("Failed")
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     company = models.ForeignKey(
@@ -592,11 +593,11 @@ class CompanyAssistantProposedAction(models.Model):
         )
 
     class Status(models.TextChoices):
-        PENDING = "pending", "Pending approval"
-        RUNNING = "running", "Running"
-        COMPLETED = "completed", "Completed"
-        FAILED = "failed", "Failed"
-        REJECTED = "rejected", "Rejected"
+        PENDING = "pending", _("Pending approval")
+        RUNNING = "running", _("Running")
+        COMPLETED = "completed", _("Completed")
+        FAILED = "failed", _("Failed")
+        REJECTED = "rejected", _("Rejected")
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     message = models.ForeignKey(
@@ -650,10 +651,10 @@ class CompanyCalendarAction(models.Model):
     """Action scheduled or completed for a specific date in the company calendar."""
 
     class ActionStatus(models.TextChoices):
-        PLANNED = "PLANNED", "Planned"
-        IN_PROGRESS = "IN_PROGRESS", "In Progress"
-        DONE = "DONE", "Done"
-        DEFERRED = "DEFERRED", "Deferred"
+        PLANNED = "PLANNED", _("Planned")
+        IN_PROGRESS = "IN_PROGRESS", _("In Progress")
+        DONE = "DONE", _("Done")
+        DEFERRED = "DEFERRED", _("Deferred")
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     company = models.ForeignKey(
@@ -694,15 +695,15 @@ class CompanyTeamMember(models.Model):
     """Human participant in company development (founders, assistants, QA, etc.)."""
 
     class Role(models.TextChoices):
-        FOUNDER = "founder", "Founder"
-        FOUNDER_ASSISTANT = "founder_assistant", "Founder Assistant"
-        DIRECTOR = "director", "Director (Human)"
-        PLANNER = "planner", "Planner"
-        QA = "qa", "QA"
-        ACCOUNTANT = "accountant", "Accountant"
-        MARKETING = "marketing", "Marketing"
-        OPERATIONS = "operations", "Operations"
-        OTHER = "other", "Other"
+        FOUNDER = "founder", _("Founder")
+        FOUNDER_ASSISTANT = "founder_assistant", _("Founder Assistant")
+        DIRECTOR = "director", _("Director (Human)")
+        PLANNER = "planner", _("Planner")
+        QA = "qa", _("QA")
+        ACCOUNTANT = "accountant", _("Accountant")
+        MARKETING = "marketing", _("Marketing")
+        OPERATIONS = "operations", _("Operations")
+        OTHER = "other", _("Other")
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     company = models.ForeignKey(
@@ -777,14 +778,14 @@ class PlanningSession(models.Model):
     """Weekly (Monday) or on-demand planning that produces a task scope."""
 
     class Trigger(models.TextChoices):
-        WEEKLY = "weekly", "Weekly (Monday)"
-        MANUAL = "manual", "User Request"
+        WEEKLY = "weekly", _("Weekly (Monday)")
+        MANUAL = "manual", _("User Request")
 
     class Status(models.TextChoices):
-        DRAFT = "DRAFT", "Draft"
-        IN_PROGRESS = "IN_PROGRESS", "In Progress"
-        COMPLETED = "COMPLETED", "Completed"
-        FAILED = "FAILED", "Failed"
+        DRAFT = "DRAFT", _("Draft")
+        IN_PROGRESS = "IN_PROGRESS", _("In Progress")
+        COMPLETED = "COMPLETED", _("Completed")
+        FAILED = "FAILED", _("Failed")
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     company = models.ForeignKey(
@@ -830,22 +831,22 @@ class CompanyTask(SoftDeleteModel):
     """Assignable work item from planning — agent or human."""
 
     class Status(models.TextChoices):
-        TODO = "TODO", "To Do"
-        IN_PROGRESS = "IN_PROGRESS", "In Progress"
-        BLOCKED = "BLOCKED", "Blocked"
-        DONE = "DONE", "Done"
-        CANCELLED = "CANCELLED", "Cancelled"
+        TODO = "TODO", _("To Do")
+        IN_PROGRESS = "IN_PROGRESS", _("In Progress")
+        BLOCKED = "BLOCKED", _("Blocked")
+        DONE = "DONE", _("Done")
+        CANCELLED = "CANCELLED", _("Cancelled")
 
     class AssigneeType(models.TextChoices):
-        UNASSIGNED = "unassigned", "Unassigned"
-        AGENT = "agent", "AI Agent"
-        HUMAN = "human", "Human"
+        UNASSIGNED = "unassigned", _("Unassigned")
+        AGENT = "agent", _("AI Agent")
+        HUMAN = "human", _("Human")
 
     class ExecutionMode(models.TextChoices):
-        STANDARD = "standard", "Standard"
-        WEB_RESEARCH = "web_research", "Web research"
-        RESEARCH_SYNTHESIS = "research_synthesis", "Research synthesis"
-        ANALYTICS_REPORT = "analytics_report", "Analytics report"
+        STANDARD = "standard", _("Standard")
+        WEB_RESEARCH = "web_research", _("Web research")
+        RESEARCH_SYNTHESIS = "research_synthesis", _("Research synthesis")
+        ANALYTICS_REPORT = "analytics_report", _("Analytics report")
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     company = models.ForeignKey(
@@ -986,25 +987,25 @@ class CompanyHistoryEntry(models.Model):
     """Compact audit trail for company actions and task lifecycle."""
 
     class EntryType(models.TextChoices):
-        DIRECTION_CREATED = "direction_created", "Direction Set"
-        DIRECTION_VERIFIED = "direction_verified", "Direction Verified"
-        PLANNING_STARTED = "planning_started", "Planning Started"
-        PLANNING_COMPLETED = "planning_completed", "Planning Completed"
-        TASK_CREATED = "task_created", "Task Created"
-        TASK_UPDATED = "task_updated", "Task Updated"
-        TASK_COMPLETED = "task_completed", "Task Completed"
-        TASK_ESCALATED = "task_escalated", "Task Escalated to Human"
-        TASK_DELETED = "task_deleted", "Task Deleted"
-        TASK_RESTORED = "task_restored", "Task Restored"
-        FILE_UPLOADED = "file_uploaded", "File Uploaded"
-        FILE_DELETED = "file_deleted", "File Deleted"
-        CONSORTIUM_COMPLETED = "consortium_completed", "Consortium Completed"
-        CALENDAR_LINKED = "calendar_linked", "Calendar Linked"
-        REPORT_REQUESTED = "report_requested", "Report Requested"
-        REPORT_COMPLETED = "report_completed", "Report Completed"
-        REPORT_FAILED = "report_failed", "Report Failed"
-        REPORT_DELETED = "report_deleted", "Report Deleted"
-        REPORT_RESTORED = "report_restored", "Report Restored"
+        DIRECTION_CREATED = "direction_created", _("Direction Set")
+        DIRECTION_VERIFIED = "direction_verified", _("Direction Verified")
+        PLANNING_STARTED = "planning_started", _("Planning Started")
+        PLANNING_COMPLETED = "planning_completed", _("Planning Completed")
+        TASK_CREATED = "task_created", _("Task Created")
+        TASK_UPDATED = "task_updated", _("Task Updated")
+        TASK_COMPLETED = "task_completed", _("Task Completed")
+        TASK_ESCALATED = "task_escalated", _("Task Escalated to Human")
+        TASK_DELETED = "task_deleted", _("Task Deleted")
+        TASK_RESTORED = "task_restored", _("Task Restored")
+        FILE_UPLOADED = "file_uploaded", _("File Uploaded")
+        FILE_DELETED = "file_deleted", _("File Deleted")
+        CONSORTIUM_COMPLETED = "consortium_completed", _("Consortium Completed")
+        CALENDAR_LINKED = "calendar_linked", _("Calendar Linked")
+        REPORT_REQUESTED = "report_requested", _("Report Requested")
+        REPORT_COMPLETED = "report_completed", _("Report Completed")
+        REPORT_FAILED = "report_failed", _("Report Failed")
+        REPORT_DELETED = "report_deleted", _("Report Deleted")
+        REPORT_RESTORED = "report_restored", _("Report Restored")
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     company = models.ForeignKey(
@@ -1042,8 +1043,8 @@ class CompanyStoredFile(SoftDeleteModel):
     """User- or agent-created file stored in S3 (or local media fallback)."""
 
     class Source(models.TextChoices):
-        USER = "user", "User upload"
-        AGENT = "agent", "Agent created"
+        USER = "user", _("User upload")
+        AGENT = "agent", _("Agent created")
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     company = models.ForeignKey(
@@ -1110,11 +1111,11 @@ class TaskConsortium(models.Model):
     """Discussion convened by the assigned agent to solve a company task."""
 
     class Status(models.TextChoices):
-        PLANNING = "PLANNING", "Planning"
-        ACTIVE = "ACTIVE", "Active"
-        COMPLETED = "COMPLETED", "Completed"
-        FAILED = "FAILED", "Failed"
-        SKIPPED = "SKIPPED", "Skipped"
+        PLANNING = "PLANNING", _("Planning")
+        ACTIVE = "ACTIVE", _("Active")
+        COMPLETED = "COMPLETED", _("Completed")
+        FAILED = "FAILED", _("Failed")
+        SKIPPED = "SKIPPED", _("Skipped")
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     task = models.ForeignKey(
@@ -1152,9 +1153,9 @@ class TaskConsortiumParticipant(models.Model):
     """Agent invited or spawned for a task consortium."""
 
     class Origin(models.TextChoices):
-        LEAD = "lead", "Lead"
-        INVITED = "invited", "Invited fleet agent"
-        CREATED = "created", "Created specialist"
+        LEAD = "lead", _("Lead")
+        INVITED = "invited", _("Invited fleet agent")
+        CREATED = "created", _("Created specialist")
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     consortium = models.ForeignKey(
@@ -1206,15 +1207,15 @@ class TaskAgentRun(models.Model):
     """Technical record of one LLM call made while working a company task."""
 
     class Purpose(models.TextChoices):
-        PLAN = "plan", "Consortium plan"
-        CONTRIBUTION = "contribution", "Consortium contribution"
-        SYNTHESIS = "synthesis", "Consortium synthesis"
-        EXECUTION = "execution", "Task execution"
-        FILE = "file", "File creation"
+        PLAN = "plan", _("Consortium plan")
+        CONTRIBUTION = "contribution", _("Consortium contribution")
+        SYNTHESIS = "synthesis", _("Consortium synthesis")
+        EXECUTION = "execution", _("Task execution")
+        FILE = "file", _("File creation")
 
     class RunStatus(models.TextChoices):
-        SUCCEEDED = "SUCCEEDED", "Succeeded"
-        FAILED = "FAILED", "Failed"
+        SUCCEEDED = "SUCCEEDED", _("Succeeded")
+        FAILED = "FAILED", _("Failed")
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     task = models.ForeignKey(
@@ -1265,16 +1266,16 @@ class CompanyAnalyticsReport(SoftDeleteModel):
     """Analytics report requested by a user or agent, with saved history."""
 
     class Status(models.TextChoices):
-        QUEUED = "QUEUED", "Queued"
-        RESEARCHING = "RESEARCHING", "Researching"
-        WRITING = "WRITING", "Writing"
-        READY = "READY", "Ready"
-        FAILED = "FAILED", "Failed"
+        QUEUED = "QUEUED", _("Queued")
+        RESEARCHING = "RESEARCHING", _("Researching")
+        WRITING = "WRITING", _("Writing")
+        READY = "READY", _("Ready")
+        FAILED = "FAILED", _("Failed")
 
     class SourceMode(models.TextChoices):
-        UPLOADED = "uploaded", "Uploaded data"
-        WEB = "web", "Internet search"
-        MIXED = "mixed", "Uploaded data and internet search"
+        UPLOADED = "uploaded", _("Uploaded data")
+        WEB = "web", _("Internet search")
+        MIXED = "mixed", _("Uploaded data and internet search")
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     company = models.ForeignKey(

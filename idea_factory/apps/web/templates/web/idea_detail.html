@@ -1,27 +1,40 @@
 {% extends "base.html" %}
+{% load i18n %}
 {% load web_extras %}
 
-{% block title %}{{ idea.title }} - Idea Factory{% endblock %}
+{% block title %}{% blocktrans with title=idea.title %}{{ title }} - Idea Factory{% endblocktrans %}{% endblock %}
 
 {% block content %}
 {% if idea.status == 'RUNNING' %}
-{% guide_hint title="Pipeline running" body="AI agents are analyzing your request. This page refreshes automatically. Use Stop if you need to cancel. When status becomes Succeeded, you can start developing a company." %}
+{% trans "Pipeline running" as guide_title %}
+{% trans "AI agents are analyzing your request. This page refreshes automatically. Use Stop if you need to cancel. When status becomes Succeeded, you can start developing a company." as guide_body %}
+{% guide_hint title=guide_title body=guide_body %}
 {% elif idea.status == 'SUCCEEDED' and idea.development_status == 'NOT_STARTED' and can_create_companies %}
-{% guide_hint title="Ready for the next step" body="Review the final summary and agent runs below. When satisfied, click Start Developing to generate your company agent fleet (CPA, Directors, Marketer, and more)." %}
+{% trans "Ready for the next step" as guide_title %}
+{% trans "Review the final summary and agent runs below. When satisfied, click Start Developing to generate your company agent fleet (CPA, Directors, Marketer, and more)." as guide_body %}
+{% guide_hint title=guide_title body=guide_body %}
 {% elif idea.development_status == 'GENERATING_FLEET' %}
-{% guide_hint title="Generating agent fleet" body="Your company is being set up. This page refreshes when the fleet is ready. Then open the company to chat with agents and start director discussions." %}
+{% trans "Generating agent fleet" as guide_title %}
+{% trans "Your company is being set up. This page refreshes when the fleet is ready. Then open the company to chat with agents and start director discussions." as guide_body %}
+{% guide_hint title=guide_title body=guide_body %}
 {% elif idea.development_status == 'READY' and idea.company %}
-{% guide_hint title="Company is ready" body="Click Open Company to chat with agents, run director discussions, and manage actions on the calendar." %}
+{% trans "Company is ready" as guide_title %}
+{% trans "Click Open Company to chat with agents, run director discussions, and manage actions on the calendar." as guide_body %}
+{% guide_hint title=guide_title body=guide_body %}
 {% elif idea.status == 'FAILED' %}
-{% guide_hint title="Pipeline failed" body="Check agent runs below for errors. Use Rerun failed steps or Rerun from scratch after fixing provider settings or your prompt." %}
+{% trans "Pipeline failed" as guide_title %}
+{% trans "Check agent runs below for errors. Use Rerun failed steps or Rerun from scratch after fixing provider settings or your prompt." as guide_body %}
+{% guide_hint title=guide_title body=guide_body %}
 {% else %}
-{% guide_hint title="Review this request" body="Expand agent runs to inspect outputs. Download JSON for offline review, or rerun the pipeline if you added PDFs or changed settings." %}
+{% trans "Review this request" as guide_title %}
+{% trans "Expand agent runs to inspect outputs. Download JSON for offline review, or rerun the pipeline if you added PDFs or changed settings." as guide_body %}
+{% guide_hint title=guide_title body=guide_body %}
 {% endif %}
 
 <div class="mb-6 flex flex-col gap-4 lg:flex-row lg:justify-between lg:items-start">
     <div>
         <h1 class="text-2xl font-bold text-slate-900">{{ idea.title }}</h1>
-        <p class="mt-1 text-slate-500">Created {{ idea.created_at|date:"M d, Y H:i" }} · {{ idea.get_provider_display }}{% if idea.model_id %} · {{ idea.model_id }}{% endif %}</p>
+        <p class="mt-1 text-slate-500">{% trans "Created" %} {{ idea.created_at|date:"M d, Y H:i" }} · {{ idea.get_provider_display }}{% if idea.model_id %} · {{ idea.model_id }}{% endif %}</p>
         <div class="mt-2 flex flex-wrap gap-2 items-center">
             <span class="inline-flex px-2 py-1 text-xs font-medium rounded-full
                 {% if idea.status == 'SUCCEEDED' %}bg-green-100 text-green-800
@@ -45,21 +58,21 @@
         {% if idea.status == 'SUCCEEDED' and idea.development_status == 'NOT_STARTED' and can_create_companies %}
         <form method="post" action="{% url 'accept_idea' pk=idea.pk %}" class="inline">
             {% csrf_token %}
-            <button type="submit" class="inline-flex items-center px-4 py-2 rounded-lg bg-emerald-600 text-white text-sm font-medium hover:bg-emerald-700" aria-label="Start Developing - Generate agent fleet">
-                Start Developing
+            <button type="submit" class="inline-flex items-center px-4 py-2 rounded-lg bg-emerald-600 text-white text-sm font-medium hover:bg-emerald-700" aria-label="{% trans 'Start Developing - Generate agent fleet' %}">
+                {% trans "Start Developing" %}
             </button>
         </form>
         {% endif %}
         {% if idea.development_status == 'READY' and idea.company %}
         <a href="{% url 'company_detail' pk=idea.company.pk %}" class="inline-flex items-center px-4 py-2 rounded-lg bg-emerald-600 text-white text-sm font-medium hover:bg-emerald-700">
-            Open Company
+            {% trans "Open Company" %}
         </a>
         {% endif %}
         {% if idea.status == 'RUNNING' %}
         <form method="post" action="{% url 'stop_pipeline' pk=idea.pk %}" class="inline">
             {% csrf_token %}
-            <button type="submit" class="inline-flex items-center px-4 py-2 rounded-lg bg-red-600 text-white text-sm font-medium hover:bg-red-700" aria-label="Stop pipeline">
-                Stop
+            <button type="submit" class="inline-flex items-center px-4 py-2 rounded-lg bg-red-600 text-white text-sm font-medium hover:bg-red-700" aria-label="{% trans 'Stop pipeline' %}">
+                {% trans "Stop" %}
             </button>
         </form>
         {% endif %}
@@ -67,30 +80,30 @@
         <form method="post" action="{% url 'rerun_failed' pk=idea.pk %}" class="inline">
             {% csrf_token %}
             <button type="submit" class="inline-flex items-center px-4 py-2 rounded-lg bg-amber-600 text-white text-sm font-medium hover:bg-amber-700">
-                Rerun failed steps
+                {% trans "Rerun failed steps" %}
             </button>
         </form>
         {% endif %}
         {% if idea.status != 'RUNNING' %}
         <form method="post" action="{% url 'rerun_from_scratch' pk=idea.pk %}" class="inline">
             {% csrf_token %}
-            <button type="submit" class="inline-flex items-center px-4 py-2 rounded-lg border border-slate-300 text-slate-700 text-sm font-medium hover:bg-slate-50" aria-label="Rerun entire pipeline from scratch">
-                Rerun from scratch
+            <button type="submit" class="inline-flex items-center px-4 py-2 rounded-lg border border-slate-300 text-slate-700 text-sm font-medium hover:bg-slate-50" aria-label="{% trans 'Rerun entire pipeline from scratch' %}">
+                {% trans "Rerun from scratch" %}
             </button>
         </form>
         {% endif %}
         <a href="{% url 'download_json' pk=idea.pk %}" class="inline-flex items-center px-4 py-2 rounded-lg border border-slate-300 text-slate-700 text-sm font-medium hover:bg-slate-50">
-            Download JSON
+            {% trans "Download JSON" %}
         </a>
         <a href="{% url 'delete_idea_confirm' pk=idea.pk %}" class="inline-flex items-center px-4 py-2 rounded-lg border border-red-300 text-red-700 text-sm font-medium hover:bg-red-50">
-            Delete
+            {% trans "Delete" %}
         </a>
     </div>
 </div>
 
 {% if attachment_warnings %}
 <div class="mb-6 p-4 rounded-lg bg-amber-50 border border-amber-200 text-amber-800">
-    <p class="font-medium">Some attachments were not saved</p>
+    <p class="font-medium">{% trans "Some attachments were not saved" %}</p>
     <ul class="text-sm mt-1 list-disc list-inside">
         {% for msg in attachment_warnings %}
         <li>{{ msg }}</li>
@@ -100,22 +113,22 @@
 {% endif %}
 
 <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 mb-6">
-    <h2 class="text-lg font-semibold text-slate-900 mb-2">Request</h2>
+    <h2 class="text-lg font-semibold text-slate-900 mb-2">{% trans "Request" %}</h2>
     <p class="text-slate-600 whitespace-pre-wrap">{{ idea.prompt }}</p>
 </div>
 
 {% if attachments %}
 <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 mb-6">
-    <h2 class="text-lg font-semibold text-slate-900 mb-3">PDF context documents</h2>
+    <h2 class="text-lg font-semibold text-slate-900 mb-3">{% trans "PDF context documents" %}</h2>
     <ul class="space-y-2">
         {% for att in attachments %}
         <li class="flex flex-wrap items-center gap-3 text-sm">
             <a href="{{ att.file.url }}" class="text-indigo-600 hover:text-indigo-800 font-medium" target="_blank" rel="noopener noreferrer">{{ att.original_filename }}</a>
             <span class="text-slate-500">{{ att.file_size|filesizeformat }}</span>
             {% if att.extracted_text %}
-            <span class="text-emerald-600">text extracted</span>
+            <span class="text-emerald-600">{% trans "text extracted" %}</span>
             {% else %}
-            <span class="text-amber-600">no text extracted</span>
+            <span class="text-amber-600">{% trans "no text extracted" %}</span>
             {% endif %}
         </li>
         {% endfor %}
@@ -125,17 +138,17 @@
 
 {% if can_add_attachments %}
 <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 mb-6">
-    <h2 class="text-lg font-semibold text-slate-900 mb-2">Add PDF documents</h2>
-    <p class="text-sm text-slate-500 mb-3">Upload more context PDFs. Rerun the pipeline from scratch to include new documents in agent analysis.</p>
+    <h2 class="text-lg font-semibold text-slate-900 mb-2">{% trans "Add PDF documents" %}</h2>
+    <p class="text-sm text-slate-500 mb-3">{% trans "Upload more context PDFs. Rerun the pipeline from scratch to include new documents in agent analysis." %}</p>
     <form method="post" action="{% url 'add_idea_attachment' pk=idea.pk %}" enctype="multipart/form-data" class="flex flex-wrap items-end gap-4">
         {% csrf_token %}
         <div class="flex-1 min-w-[200px]">
-            <label for="pdf_documents" class="sr-only">PDF documents</label>
+            <label for="pdf_documents" class="sr-only">{% trans "PDF documents" %}</label>
             <input type="file" name="pdf_documents" id="pdf_documents" accept="application/pdf,.pdf" multiple
                 class="block w-full text-sm text-slate-600 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-medium file:bg-slate-100 file:text-slate-700 hover:file:bg-slate-200">
         </div>
         <button type="submit" class="inline-flex items-center px-4 py-2 rounded-lg bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700">
-            Upload PDFs
+            {% trans "Upload PDFs" %}
         </button>
     </form>
 </div>
@@ -143,40 +156,45 @@
 
 {% if conclusion or result_bundle.final_summary %}
 <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 mb-6">
-    <h2 class="text-lg font-semibold text-slate-900 mb-2">Final Summary</h2>
+    <h2 class="text-lg font-semibold text-slate-900 mb-2">{% trans "Final Summary" %}</h2>
     <p class="text-slate-600 whitespace-pre-wrap">{{ result_bundle.final_summary }}</p>
 </div>
 {% endif %}
 
 <div class="mb-6">
-    <h2 class="text-lg font-semibold text-slate-900 mb-4">Agent Runs</h2>
+    <h2 class="text-lg font-semibold text-slate-900 mb-4">{% trans "Agent Runs" %}</h2>
     <div class="space-y-4">
         {% for run in runs %}
         <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
-            <button type="button" onclick="toggleRun('run-{{ run.id }}')" class="w-full px-6 py-4 text-left flex justify-between items-center hover:bg-slate-50"
+            <button type="button" onclick="toggleRun('run-{{ run.id }}')" class="w-full px-6 py-4 text-left flex justify-between items-start gap-4 hover:bg-slate-50"
                 aria-expanded="false" aria-controls="run-{{ run.id }}" id="btn-run-{{ run.id }}">
-                <div class="flex items-center gap-4">
-                    <span class="font-medium text-slate-900">{{ run.agent_name }}</span>
-                    <span class="text-sm text-slate-500">{{ run.get_role_display }}</span>
-                    {% if run.role == 'evaluator' %}
-                    <span class="inline-flex px-2 py-0.5 text-xs font-medium rounded-full bg-blue-100 text-blue-800">Quality Check</span>
-                    {% elif run.role == 'prompt_generator' %}
-                    <span class="inline-flex px-2 py-0.5 text-xs font-medium rounded-full bg-purple-100 text-purple-800">Prompt Improvement</span>
+                <div class="min-w-0">
+                    <div class="flex flex-wrap items-center gap-4">
+                        <span class="font-medium text-slate-900">{{ run.agent_name }}</span>
+                        <span class="text-sm text-slate-500">{{ run.get_role_display }}</span>
+                        {% if run.role == 'evaluator' %}
+                        <span class="inline-flex px-2 py-0.5 text-xs font-medium rounded-full bg-blue-100 text-blue-800">{% trans "Quality Check" %}</span>
+                        {% elif run.role == 'prompt_generator' %}
+                        <span class="inline-flex px-2 py-0.5 text-xs font-medium rounded-full bg-purple-100 text-purple-800">{% trans "Prompt Improvement" %}</span>
+                        {% endif %}
+                        {% if run.confidence is not None %}
+                        <span class="text-sm text-slate-600">{% blocktrans with confidence=run.confidence|floatformat:2 %}Confidence: {{ confidence }}{% endblocktrans %}</span>
+                        {% endif %}
+                        <span class="text-sm text-slate-500">{% blocktrans with cycles=run.cycles %}Cycles: {{ cycles }}{% endblocktrans %}</span>
+                        {% if run.duration_ms %}
+                        <span class="text-sm text-slate-500">{% blocktrans with duration=run.duration_ms %}{{ duration }}ms{% endblocktrans %}</span>
+                        {% endif %}
+                        <span class="inline-flex px-2 py-0.5 text-xs font-medium rounded-full
+                            {% if run.status == 'SUCCEEDED' %}bg-green-100 text-green-800
+                            {% else %}bg-red-100 text-red-800{% endif %}">
+                            {{ run.get_status_display }}
+                        </span>
+                    </div>
+                    {% if run.error %}
+                    <p class="mt-2 text-sm text-red-600">{{ run.error }}</p>
                     {% endif %}
-                    {% if run.confidence is not None %}
-                    <span class="text-sm text-slate-600">Confidence: {{ run.confidence|floatformat:2 }}</span>
-                    {% endif %}
-                    <span class="text-sm text-slate-500">Cycles: {{ run.cycles }}</span>
-                    {% if run.duration_ms %}
-                    <span class="text-sm text-slate-500">{{ run.duration_ms }}ms</span>
-                    {% endif %}
-                    <span class="inline-flex px-2 py-0.5 text-xs font-medium rounded-full
-                        {% if run.status == 'SUCCEEDED' %}bg-green-100 text-green-800
-                        {% else %}bg-red-100 text-red-800{% endif %}">
-                        {{ run.get_status_display }}
-                    </span>
                 </div>
-                <svg class="w-5 h-5 text-slate-400 transform transition-transform" id="icon-run-{{ run.id }}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                <svg class="w-5 h-5 text-slate-400 transform transition-transform shrink-0" id="icon-run-{{ run.id }}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
                     <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
                 </svg>
             </button>
@@ -187,31 +205,31 @@
                 {% if run.output_json %}
                 <pre class="text-xs overflow-x-auto p-4 rounded-lg bg-slate-900 text-slate-100 max-h-96 overflow-y-auto">{{ run.output_json }}</pre>
                 {% else %}
-                <p class="text-sm text-slate-500">No structured output.</p>
+                <p class="text-sm text-slate-500">{% trans "No structured output." %}</p>
                 {% endif %}
             </div>
         </div>
         {% empty %}
-        <p class="text-slate-500">No agent runs yet. Pipeline may still be running.</p>
+        <p class="text-slate-500">{% trans "No agent runs yet. Pipeline may still be running." %}</p>
         {% endfor %}
     </div>
         {% if idea.status == 'RUNNING' %}
-    <p class="mt-2 text-sm text-slate-500" id="status-msg">Running… Evaluating and improving responses. Page refreshes automatically.</p>
+    <p class="mt-2 text-sm text-slate-500" id="status-msg">{% trans "Running… Evaluating and improving responses. Page refreshes automatically." %}</p>
     {% endif %}
     {% if idea.development_status == 'GENERATING_FLEET' %}
-    <p class="mt-2 text-sm text-slate-500" id="fleet-status-msg">Generating agent fleet (CPA, Directors, Marketer…)… Page refreshes when ready.</p>
+    <p class="mt-2 text-sm text-slate-500" id="fleet-status-msg">{% trans "Generating agent fleet (CPA, Directors, Marketer…)… Page refreshes when ready." %}</p>
     {% endif %}
 </div>
 
 <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
-    <h2 class="text-lg font-semibold text-slate-900 mb-2">Save as Conclusion</h2>
-    <p class="text-sm text-slate-500 mb-4">Persist the current result as a saved conclusion.</p>
+    <h2 class="text-lg font-semibold text-slate-900 mb-2">{% trans "Save as Conclusion" %}</h2>
+    <p class="text-sm text-slate-500 mb-4">{% trans "Persist the current result as a saved conclusion." %}</p>
     <form method="post" action="{% url 'save_conclusion' pk=idea.pk %}">
         {% csrf_token %}
         <textarea name="final_summary" class="hidden">{{ result_bundle.final_summary }}</textarea>
         <textarea name="result_json" class="hidden">{{ result_json_str }}</textarea>
         <button type="submit" class="inline-flex items-center px-4 py-2 rounded-lg bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700">
-            Save as Conclusion
+            {% trans "Save as Conclusion" %}
         </button>
     </form>
 </div>
@@ -252,8 +270,11 @@ function toggleRun(id) {
             }
             var statusEl = document.getElementById('status-msg');
             var fleetEl = document.getElementById('fleet-status-msg');
-            if (statusEl) statusEl.textContent = data.last_agent ? 'Running: ' + data.last_agent + '…' : 'Running…';
-            if (fleetEl) fleetEl.textContent = 'Generating agent fleet…';
+            const running = "{% trans 'Running…'|escapejs %}";
+            const runningPrefix = "{% trans 'Running:'|escapejs %}";
+            const generatingFleet = "{% trans 'Generating agent fleet…'|escapejs %}";
+            if (statusEl) statusEl.textContent = data.last_agent ? runningPrefix + ' ' + data.last_agent + '…' : running;
+            if (fleetEl) fleetEl.textContent = generatingFleet;
             setTimeout(function() { pollStatus(data.runs_count); }, 2500);
         })
         .catch(function() { setTimeout(function() { pollStatus(lastRunsCount); }, 5000); });

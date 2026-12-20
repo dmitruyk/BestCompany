@@ -165,6 +165,8 @@ def create_market_investigation(
 
 def investigation_status_message(company: Company, group_id: uuid.UUID) -> str:
     """Short status for UI after creating an investigation."""
+    from django.utils.translation import gettext as _
+
     qs = company.tasks.filter(investigation_group_id=group_id)
     research = qs.filter(execution_mode=CompanyTask.ExecutionMode.WEB_RESEARCH)
     synth = qs.filter(execution_mode=CompanyTask.ExecutionMode.RESEARCH_SYNTHESIS).first()
@@ -172,9 +174,13 @@ def investigation_status_message(company: Company, group_id: uuid.UUID) -> str:
     total = research.count()
     search_note = ""
     if not web_search_available():
-        search_note = " Install ddgs for web search."
-    return (
-        f"Created market investigation ({total} research tasks + synthesis). "
-        f"Research progress: {done}/{total} done.{search_note}"
-        + (f" Synthesis: {synth.get_status_display()}." if synth else "")
-    )
+        search_note = _(" Install ddgs for web search.")
+    message = _(
+        "Created market investigation (%(total)s research tasks + synthesis). "
+        "Research progress: %(done)s/%(total)s done.%(note)s"
+    ) % {"total": total, "done": done, "note": search_note}
+    if synth:
+        message += " " + _("Synthesis: %(status)s.") % {
+            "status": synth.get_status_display()
+        }
+    return message

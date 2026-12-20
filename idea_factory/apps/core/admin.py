@@ -13,6 +13,7 @@ class UserProfileInline(admin.StackedInline):
     extra = 0
     fields = (
         "must_change_password",
+        "preferred_language",
         "can_create_ideas",
         "can_create_companies",
     )

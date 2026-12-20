@@ -261,6 +261,18 @@ def get_model_spec(model_id: str | None) -> OpenAIModelSpec | None:
     return OPENAI_MODELS_BY_ID.get(model_id.strip())
 
 
+def openai_chat_params(model_id: str, max_tokens: int = 4096) -> dict:
+    """Chat Completions params that the selected OpenAI model accepts."""
+    spec = get_model_spec(model_id)
+    params: dict = {}
+    if spec is not None and not spec.supports_temperature:
+        params["max_completion_tokens"] = max_tokens
+        return params
+    params["max_tokens"] = max_tokens
+    params["temperature"] = 0.7
+    return params
+
+
 def estimate_cost_usd(
     model_id: str,
     input_tokens: int | None,

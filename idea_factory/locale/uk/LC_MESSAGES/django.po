@@ -1,0 +1,5098 @@
+# Ukrainian translation for Idea Factory.
+# Copyright (C) 2026 Idea Factory
+# This file is distributed under the same license as the Idea Factory package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Idea Factory\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-20 02:19+0000\n"
+"PO-Revision-Date: 2026-12-19 18:06-0800\n"
+"Last-Translator: Idea Factory translators\n"
+"Language-Team: Ukrainian\n"
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=4; plural=(n % 1 == 0 && n % 10 == 1 && n % 100 != "
+"11 ? 0 : n % 1 == 0 && n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % "
+"100 > 14) ? 1 : n % 1 == 0 && (n % 10 ==0 || (n % 10 >=5 && n % 10 <=9) || "
+"(n % 100 >=11 && n % 100 <=14 )) ? 2: 3);\n"
+
+#: apps/core/forms.py:76 apps/web/templates/web/force_password_change.html:23
+msgid "New password"
+msgstr "Новий пароль"
+
+#: apps/core/forms.py:82 apps/web/templates/web/force_password_change.html:28
+msgid "Confirm new password"
+msgstr "Підтвердьте новий пароль"
+
+#: apps/core/forms.py:93
+msgid "Passwords do not match."
+msgstr "Паролі не збігаються."
+
+#: apps/core/forms.py:153
+msgid "Default password"
+msgstr "Пароль за замовчуванням"
+
+#: apps/core/forms.py:154
+msgid "User must change this password on first login."
+msgstr "Користувач має змінити цей пароль під час першого входу."
+
+#: apps/core/forms.py:170 apps/core/forms.py:263
+msgid "Application admin"
+msgstr "Адміністратор застосунку"
+
+#: apps/core/forms.py:172
+msgid "Admins see all ideas and companies and can manage users."
+msgstr ""
+"Адміністратори бачать усі ідеї та компанії й можуть керувати користувачами."
+
+#: apps/core/forms.py:178
+msgid "Link to existing humans (team members)"
+msgstr "Пов’язати з наявними людьми (членами команди)"
+
+#: apps/core/forms.py:180
+msgid ""
+"Select company humans to connect to this login. The user will see those "
+"companies and tasks assigned to them. Typically disable “Create ideas/"
+"companies” for linked-only users."
+msgstr ""
+"Виберіть людей компанії, яких потрібно пов’язати з цим обліковим записом. "
+"Користувач бачитиме ці компанії та призначені йому завдання. Для "
+"користувачів лише зі зв’язком зазвичай варто вимкнути «Створювати ідеї/"
+"компанії»."
+
+#: apps/core/forms.py:196
+#, python-format
+msgid "%(name)s (%(company)s) is already linked to a user."
+msgstr "%(name)s (%(company)s) уже пов’язано з користувачем."
+
+#: apps/core/forms.py:204
+msgid "This username is already taken."
+msgstr "Це ім’я користувача вже зайняте."
+
+#: apps/core/forms.py:276
+msgid "Require password change on next login"
+msgstr "Вимагати зміну пароля під час наступного входу"
+
+#: apps/core/forms.py:282
+msgid "Set new password (optional)"
+msgstr "Установити новий пароль (необов’язково)"
+
+#: apps/core/forms.py:288
+msgid "Linked humans (team members)"
+msgstr "Пов’язані люди (члени команди)"
+
+#: apps/core/forms.py:290
+msgid ""
+"Humans linked to this user can log in and access their companies and "
+"assigned tasks."
+msgstr ""
+"Люди, пов’язані з цим користувачем, можуть увійти й отримати доступ до своїх "
+"компаній і призначених завдань."
+
+#: apps/core/forms.py:328
+#, python-format
+msgid "%(name)s (%(company)s) is already linked to another user."
+msgstr "%(name)s (%(company)s) уже пов’язано з іншим користувачем."
+
+#: apps/core/forms.py:362
+msgid "— same as service default —"
+msgstr "— як у сервісі за замовчуванням —"
+
+#: apps/core/forms.py:370
+msgid "Local model name as shown by Ollama (e.g. llama3.2, qwen3)."
+msgstr ""
+"Назва локальної моделі, як її показує Ollama (наприклад, llama3.2, qwen3)."
+
+#: apps/core/forms.py:375
+msgid "Used for idea pipelines and agents when OpenAI is the default provider."
+msgstr ""
+"Використовується для конвеєрів ідей і агентів, коли OpenAI є постачальником "
+"за замовчуванням."
+
+#: apps/core/forms.py:381
+msgid ""
+"Leave as “same as service default” unless the company Assistant should use a "
+"different provider."
+msgstr ""
+"Залиште «як у сервісі за замовчуванням», якщо асистент компанії не має "
+"використовувати іншого постачальника."
+
+#: apps/core/forms.py:387
+msgid "Leave inherited to use the service default Ollama model."
+msgstr ""
+"Залиште успадковане значення, щоб використовувати модель Ollama сервісу за "
+"замовчуванням."
+
+#: apps/core/forms.py:393
+msgid "Leave inherited to use the service default OpenAI model."
+msgstr ""
+"Залиште успадковане значення, щоб використовувати модель OpenAI сервісу за "
+"замовчуванням."
+
+#: apps/core/forms.py:417
+msgid "Default for new idea requests, agent pipelines, and background jobs."
+msgstr ""
+"За замовчуванням для нових запитів на ідеї, конвеєрів агентів і фонових "
+"завдань."
+
+#: apps/core/forms.py:418
+msgid "Base URL of your Ollama server (include http:// or https://)."
+msgstr ""
+"Базова URL-адреса вашого сервера Ollama (вкажіть http:// або https://)."
+
+#: apps/core/forms.py:420
+msgid ""
+"Route each OpenAI call to a cheaper or stronger model for that workload, "
+"never above the model selected above."
+msgstr ""
+"Спрямовуйте кожен виклик OpenAI до дешевшої або потужнішої моделі для цього "
+"навантаження, але не вище за модель, вибрану вище."
+
+#: apps/core/forms.py:445
+msgid "Auto: dedicated Idea Factory calendar"
+msgstr "Авто: окремий календар Idea Factory"
+
+#: apps/core/forms.py:453
+msgid ""
+"Minutes before the action date. Example: 60,1440 = 1 hour and 1 day before."
+msgstr "Хвилини до дати дії. Приклад: 60,1440 = за 1 годину і за 1 день."
+
+#: apps/core/i18n.py:96
+msgid "English"
+msgstr "Англійська"
+
+#: apps/core/i18n.py:97
+msgid "Ukrainian"
+msgstr "Українська"
+
+#: apps/core/llm_choices.py:14
+msgid "Same as default provider"
+msgstr "Як у постачальника за замовчуванням"
+
+#: apps/core/models.py:72 apps/ideas/models.py:36
+#: apps/web/templates/web/llm_settings.html:160
+msgid "Ollama (local)"
+msgstr "Ollama (локально)"
+
+#: apps/core/models.py:73 apps/ideas/models.py:37
+#: apps/web/templates/web/llm_settings.html:99
+#: apps/web/templates/web/new_idea.html:68
+msgid "OpenAI"
+msgstr "OpenAI"
+
+#: apps/ideas/best_practices.py:72
+msgid "OK"
+msgstr "Гаразд"
+
+#: apps/ideas/best_practices.py:75
+msgid "Needs attention"
+msgstr "Потребує уваги"
+
+#: apps/ideas/best_practices.py:78
+msgid "Not met"
+msgstr "Не виконано"
+
+#: apps/ideas/best_practices.py:104
+msgid "Idea analysis pipeline completed"
+msgstr "Конвеєр аналізу ідеї завершено"
+
+#: apps/ideas/best_practices.py:106
+msgid "Pipeline succeeded"
+msgstr "Конвеєр виконано успішно"
+
+#: apps/ideas/best_practices.py:108
+#, python-format
+msgid "Status: %(status)s"
+msgstr "Статус: %(status)s"
+
+#: apps/ideas/best_practices.py:109 apps/ideas/best_practices.py:119
+#: apps/ideas/best_practices.py:228 apps/web/templates/web/home.html:56
+msgid "Owner"
+msgstr "Власник"
+
+#: apps/ideas/best_practices.py:117
+msgid "Final conclusion saved"
+msgstr "Підсумковий висновок збережено"
+
+#: apps/ideas/best_practices.py:128
+msgid "Go / no-go decision recorded"
+msgstr "Рішення go / no-go зафіксовано"
+
+#: apps/ideas/best_practices.py:131
+msgid "Missing from overview"
+msgstr "Немає в огляді"
+
+#: apps/ideas/best_practices.py:132
+msgid "Directors + Owner"
+msgstr "Директори + власник"
+
+#: apps/ideas/best_practices.py:139
+msgid "Development plan (milestones / backlog)"
+msgstr "План розробки (віхи / беклог)"
+
+#: apps/ideas/best_practices.py:141
+msgid "Milestones or MVP backlog present"
+msgstr "Є віхи або беклог MVP"
+
+#: apps/ideas/best_practices.py:143
+msgid "Run pipeline or add calendar milestones"
+msgstr "Запустіть конвеєр або додайте віхи в календар"
+
+#: apps/ideas/best_practices.py:144 apps/ideas/best_practices.py:199
+msgid "Planner / Product"
+msgstr "Планувальник / продукт"
+
+#: apps/ideas/best_practices.py:151
+msgid "KPIs / success metrics defined"
+msgstr "Визначено KPI / метрики успіху"
+
+#: apps/ideas/best_practices.py:154
+#, python-format
+msgid "%(count)s KPI(s)"
+msgstr "KPI: %(count)s"
+
+#: apps/ideas/best_practices.py:156
+msgid "No KPIs in estimate"
+msgstr "В оцінці немає KPI"
+
+#: apps/ideas/best_practices.py:157
+msgid "CPA / Product"
+msgstr "CPA / продукт"
+
+#: apps/ideas/best_practices.py:165
+msgid "At least 3 director agents"
+msgstr "Щонайменше 3 агенти-директори"
+
+#: apps/ideas/best_practices.py:167
+#, python-format
+msgid "%(count)s director(s)"
+msgstr "Директорів: %(count)s"
+
+#: apps/ideas/best_practices.py:168
+msgid "Fleet generator"
+msgstr "Генератор флоту"
+
+#: apps/ideas/best_practices.py:175
+msgid "Finance agent (CPA)"
+msgstr "Фінансовий агент (CPA)"
+
+#: apps/ideas/best_practices.py:177
+msgid "CPA agent"
+msgstr "Агент CPA"
+
+#: apps/ideas/best_practices.py:184
+msgid "Marketing agent"
+msgstr "Маркетинговий агент"
+
+#: apps/ideas/best_practices.py:186
+msgid "Marketer agent"
+msgstr "Агент-маркетолог"
+
+#: apps/ideas/best_practices.py:197
+msgid "Planner or product agent"
+msgstr "Агент-планувальник або продуктовий агент"
+
+#: apps/ideas/best_practices.py:210
+msgid "QA agent or human"
+msgstr "Агент QA або людина"
+
+#: apps/ideas/best_practices.py:213
+msgid "QA role assigned"
+msgstr "Роль QA призначено"
+
+#: apps/ideas/best_practices.py:213
+msgid "Add QA agent or human member"
+msgstr "Додайте агента QA або людину в команду"
+
+#: apps/ideas/best_practices.py:214 apps/ideas/models.py:702
+msgid "QA"
+msgstr "QA"
+
+#: apps/ideas/best_practices.py:222
+msgid "Human founder(s) on team"
+msgstr "Засновники-люди в команді"
+
+#: apps/ideas/best_practices.py:225
+msgid "Founder(s) registered"
+msgstr "Засновників зареєстровано"
+
+#: apps/ideas/best_practices.py:227
+msgid "Optional: add founders to involve humans"
+msgstr "За бажанням: додайте засновників, щоб залучити людей"
+
+#: apps/ideas/best_practices.py:236
+msgid "Director discussions started"
+msgstr "Обговорення директорів розпочато"
+
+#: apps/ideas/best_practices.py:238
+#, python-format
+msgid "%(count)s discussion(s)"
+msgstr "Обговорень: %(count)s"
+
+#: apps/ideas/best_practices.py:239
+msgid "Directors"
+msgstr "Директори"
+
+#: apps/ideas/best_practices.py:247
+msgid "Actions on company calendar"
+msgstr "Дії в календарі компанії"
+
+#: apps/ideas/best_practices.py:250
+#, python-format
+msgid "%(count)s calendar entry(ies)"
+msgstr "Записів у календарі: %(count)s"
+
+#: apps/ideas/best_practices.py:251
+msgid "Planner / Scheduler"
+msgstr "Планувальник / календар"
+
+#: apps/ideas/best_practices.py:261
+msgid "Completed calendar actions (results checked)"
+msgstr "Виконані дії календаря (результати перевірено)"
+
+#: apps/ideas/best_practices.py:264
+#, python-format
+msgid "%(count)s completed"
+msgstr "Виконано: %(count)s"
+
+#: apps/ideas/best_practices.py:265
+msgid "Operations / Executor"
+msgstr "Операції / виконавець"
+
+#: apps/ideas/best_practices.py:276
+msgid "Actions selected from discussions"
+msgstr "Дії, вибрані з обговорень"
+
+#: apps/ideas/best_practices.py:279
+msgid "Owner or autonomous selector"
+msgstr "Власник або автономний селектор"
+
+#: apps/ideas/company_assistant_conversations.py:22
+#, python-format
+msgid "Chat %(when)s"
+msgstr "Чат %(when)s"
+
+#: apps/ideas/company_assistant_runner.py:30
+msgid ""
+"Sorry, I could not generate an answer right now. Check LLM settings or try "
+"again in a moment."
+msgstr ""
+"На жаль, зараз не вдалося сформувати відповідь. Перевірте налаштування LLM "
+"або спробуйте ще раз за хвилину."
+
+#: apps/ideas/company_assistant_runner.py:69
+msgid ""
+"Cannot reach Ollama. Check that Ollama is running and OLLAMA_HOST is "
+"reachable from the app server (LLM settings)."
+msgstr ""
+"Не вдається з’єднатися з Ollama. Перевірте, що Ollama запущено і що "
+"OLLAMA_HOST доступний із сервера застосунку (налаштування LLM)."
+
+#: apps/ideas/company_assistant_runner.py:73
+msgid ""
+"Cannot reach the OpenAI API. Check OPENAI_API_KEY and network access (LLM "
+"settings)."
+msgstr ""
+"Не вдається з’єднатися з API OpenAI. Перевірте OPENAI_API_KEY і доступ до "
+"мережі (налаштування LLM)."
+
+#: apps/ideas/company_assistant_runner.py:77
+msgid "The LLM request timed out. Try a shorter question or try again."
+msgstr ""
+"Час очікування запиту LLM вичерпано. Спробуйте коротше запитання або "
+"повторіть спробу."
+
+#: apps/ideas/company_assistant_runner.py:85
+msgid ""
+"OpenAI rate limit reached for this API key. Wait a minute and try again, or "
+"switch the Assistant to Ollama in LLM settings."
+msgstr ""
+"Для цього ключа API OpenAI досягнуто ліміт запитів. Зачекайте хвилину й "
+"спробуйте знову або перемкніть асистента на Ollama в налаштуваннях LLM."
+
+#: apps/ideas/company_assistant_runner.py:111
+#, python-format
+msgid "Unable to connect to AI. %(error)s"
+msgstr "Не вдалося підключитися до ШІ. %(error)s"
+
+#: apps/ideas/company_assistant_runner.py:117
+msgid "Unable to connect to AI. Check provider configuration in LLM settings."
+msgstr ""
+"Не вдалося підключитися до ШІ. Перевірте налаштування постачальника в "
+"розділі LLM."
+
+#: apps/ideas/company_assistant_runner.py:168
+#: apps/ideas/company_assistant_runner.py:169 apps/web/views.py:673
+msgid "No response generated."
+msgstr "Відповідь не сформовано."
+
+#: apps/ideas/market_investigation.py:177
+msgid " Install ddgs for web search."
+msgstr " Установіть ddgs для вебпошуку."
+
+#: apps/ideas/market_investigation.py:179
+#, python-format
+msgid ""
+"Created market investigation (%(total)s research tasks + synthesis). "
+"Research progress: %(done)s/%(total)s done.%(note)s"
+msgstr ""
+"Створено дослідження ринку (%(total)s дослідницьких завдань + синтез). "
+"Прогрес дослідження: %(done)s/%(total)s виконано.%(note)s"
+
+#: apps/ideas/market_investigation.py:183
+#, python-format
+msgid "Synthesis: %(status)s."
+msgstr "Синтез: %(status)s."
+
+#: apps/ideas/models.py:22
+msgid "Pending"
+msgstr "Очікує"
+
+#: apps/ideas/models.py:23 apps/ideas/models.py:597
+msgid "Running"
+msgstr "Виконується"
+
+#: apps/ideas/models.py:24 apps/ideas/models.py:122 apps/ideas/models.py:1217
+msgid "Succeeded"
+msgstr "Успішно"
+
+#: apps/ideas/models.py:25 apps/ideas/models.py:123 apps/ideas/models.py:291
+#: apps/ideas/models.py:439 apps/ideas/models.py:599 apps/ideas/models.py:788
+#: apps/ideas/models.py:1117 apps/ideas/models.py:1218
+#: apps/ideas/models.py:1273 apps/web/templates/web/company_assistant.html:148
+msgid "Failed"
+msgstr "Помилка"
+
+#: apps/ideas/models.py:26 apps/ideas/models.py:838
+msgid "Cancelled"
+msgstr "Скасовано"
+
+#: apps/ideas/models.py:29
+msgid "Not Started"
+msgstr "Не розпочато"
+
+#: apps/ideas/models.py:30
+msgid "Generating Agent Fleet"
+msgstr "Формування флоту агентів"
+
+#: apps/ideas/models.py:31 apps/ideas/models.py:1272
+msgid "Ready"
+msgstr "Готово"
+
+#: apps/ideas/models.py:32
+msgid "Developing"
+msgstr "Розробка"
+
+#: apps/ideas/models.py:33 apps/ideas/models.py:202 apps/ideas/models.py:290
+#: apps/ideas/models.py:438 apps/ideas/models.py:598 apps/ideas/models.py:787
+#: apps/ideas/models.py:1116
+msgid "Completed"
+msgstr "Завершено"
+
+#: apps/ideas/models.py:111
+msgid "Orchestrator"
+msgstr "Оркестратор"
+
+#: apps/ideas/models.py:112
+msgid "Internet Explorer"
+msgstr "Дослідник інтернету"
+
+#: apps/ideas/models.py:113
+msgid "Idea Generator"
+msgstr "Генератор ідей"
+
+#: apps/ideas/models.py:114
+msgid "Estimator"
+msgstr "Оцінювач"
+
+#: apps/ideas/models.py:115
+msgid "Executor"
+msgstr "Виконавець"
+
+#: apps/ideas/models.py:116
+msgid "Critic"
+msgstr "Критик"
+
+#: apps/ideas/models.py:117
+msgid "Overviewer"
+msgstr "Оглядач"
+
+#: apps/ideas/models.py:118
+msgid "Evaluator"
+msgstr "Рецензент"
+
+#: apps/ideas/models.py:119
+msgid "Prompt Generator"
+msgstr "Генератор промптів"
+
+#: apps/ideas/models.py:156
+msgid "System"
+msgstr "Система"
+
+#: apps/ideas/models.py:157 apps/ideas/models.py:329
+#: apps/web/templates/web/discussion_detail.html:62
+msgid "User"
+msgstr "Користувач"
+
+#: apps/ideas/models.py:158 apps/web/templates/web/company_assistant.html:5
+#: apps/web/templates/web/company_assistant.html:84
+#: apps/web/templates/web/company_assistant.html:92
+#: apps/web/templates/web/company_assistant.html:141
+#: apps/web/templates/web/includes/company_nav.html:45
+msgid "Assistant"
+msgstr "Асистент"
+
+#: apps/ideas/models.py:159
+msgid "Tool Result"
+msgstr "Результат інструмента"
+
+#: apps/ideas/models.py:199
+msgid "Initializing"
+msgstr "Ініціалізація"
+
+#: apps/ideas/models.py:200 apps/ideas/models.py:288 apps/ideas/models.py:437
+#: apps/ideas/models.py:1115 apps/web/templates/web/user_list.html:46
+msgid "Active"
+msgstr "Активна"
+
+#: apps/ideas/models.py:201
+msgid "Regenerating Agents"
+msgstr "Переформування агентів"
+
+#: apps/ideas/models.py:236
+msgid "Founder (AI)"
+msgstr "Засновник (ШІ)"
+
+#: apps/ideas/models.py:237
+msgid "Founder Assistant (AI)"
+msgstr "Асистент засновника (ШІ)"
+
+#: apps/ideas/models.py:238
+msgid "Director"
+msgstr "Директор"
+
+#: apps/ideas/models.py:239 apps/ideas/models.py:701
+msgid "Planner"
+msgstr "Планувальник"
+
+#: apps/ideas/models.py:240
+msgid "QA / Quality"
+msgstr "QA / якість"
+
+#: apps/ideas/models.py:241
+msgid "CPA (Budget & Finance)"
+msgstr "CPA (бюджет і фінанси)"
+
+#: apps/ideas/models.py:242
+msgid "Marketer"
+msgstr "Маркетолог"
+
+#: apps/ideas/models.py:243
+msgid "Developer"
+msgstr "Розробник"
+
+#: apps/ideas/models.py:244
+msgid "Product Manager"
+msgstr "Продакт-менеджер"
+
+#: apps/ideas/models.py:245 apps/ideas/models.py:705
+msgid "Operations"
+msgstr "Операції"
+
+#: apps/ideas/models.py:246
+msgid "Specialist"
+msgstr "Спеціаліст"
+
+#: apps/ideas/models.py:289
+msgid "Awaiting Selection"
+msgstr "Очікує вибору"
+
+#: apps/ideas/models.py:330 apps/web/templates/web/company_task_detail.html:210
+#: apps/web/templates/web/company_task_detail.html:233
+msgid "Agent"
+msgstr "Агент"
+
+#: apps/ideas/models.py:354
+msgid "Proposed"
+msgstr "Запропоновано"
+
+#: apps/ideas/models.py:355
+msgid "Selected"
+msgstr "Вибрано"
+
+#: apps/ideas/models.py:356 apps/ideas/models.py:600
+msgid "Rejected"
+msgstr "Відхилено"
+
+#: apps/ideas/models.py:596
+msgid "Pending approval"
+msgstr "Очікує затвердження"
+
+#: apps/ideas/models.py:654 apps/web/templates/web/company_calendar.html:76
+msgid "Planned"
+msgstr "Заплановано"
+
+#: apps/ideas/models.py:655 apps/ideas/models.py:786 apps/ideas/models.py:835
+msgid "In Progress"
+msgstr "В роботі"
+
+#: apps/ideas/models.py:656 apps/ideas/models.py:837
+#: apps/web/templates/web/company_calendar.html:82
+msgid "Done"
+msgstr "Виконано"
+
+#: apps/ideas/models.py:657
+msgid "Deferred"
+msgstr "Відкладено"
+
+#: apps/ideas/models.py:698
+msgid "Founder"
+msgstr "Засновник"
+
+#: apps/ideas/models.py:699
+msgid "Founder Assistant"
+msgstr "Асистент засновника"
+
+#: apps/ideas/models.py:700
+msgid "Director (Human)"
+msgstr "Директор (людина)"
+
+#: apps/ideas/models.py:703
+msgid "Accountant"
+msgstr "Бухгалтер"
+
+#: apps/ideas/models.py:704
+msgid "Marketing"
+msgstr "Маркетинг"
+
+#: apps/ideas/models.py:706
+msgid "Other"
+msgstr "Інше"
+
+#: apps/ideas/models.py:781
+msgid "Weekly (Monday)"
+msgstr "Щотижня (понеділок)"
+
+#: apps/ideas/models.py:782
+msgid "User Request"
+msgstr "Запит користувача"
+
+#: apps/ideas/models.py:785
+msgid "Draft"
+msgstr "Чернетка"
+
+#: apps/ideas/models.py:834
+msgid "To Do"
+msgstr "До виконання"
+
+#: apps/ideas/models.py:836
+msgid "Blocked"
+msgstr "Заблоковано"
+
+#: apps/ideas/models.py:841 apps/web/templates/web/company_tasks.html:114
+msgid "Unassigned"
+msgstr "Не призначено"
+
+#: apps/ideas/models.py:842
+msgid "AI Agent"
+msgstr "ШІ-агент"
+
+#: apps/ideas/models.py:843
+msgid "Human"
+msgstr "Людина"
+
+#: apps/ideas/models.py:846
+msgid "Standard"
+msgstr "Стандартне"
+
+#: apps/ideas/models.py:847 apps/web/templates/web/company_tasks.html:77
+msgid "Web research"
+msgstr "Вебдослідження"
+
+#: apps/ideas/models.py:848
+msgid "Research synthesis"
+msgstr "Синтез дослідження"
+
+#: apps/ideas/models.py:849
+msgid "Analytics report"
+msgstr "Аналітичний звіт"
+
+#: apps/ideas/models.py:990
+msgid "Direction Set"
+msgstr "Напрям задано"
+
+#: apps/ideas/models.py:991
+msgid "Direction Verified"
+msgstr "Напрям підтверджено"
+
+#: apps/ideas/models.py:992
+msgid "Planning Started"
+msgstr "Планування розпочато"
+
+#: apps/ideas/models.py:993
+msgid "Planning Completed"
+msgstr "Планування завершено"
+
+#: apps/ideas/models.py:994
+msgid "Task Created"
+msgstr "Завдання створено"
+
+#: apps/ideas/models.py:995
+msgid "Task Updated"
+msgstr "Завдання оновлено"
+
+#: apps/ideas/models.py:996
+msgid "Task Completed"
+msgstr "Завдання виконано"
+
+#: apps/ideas/models.py:997
+msgid "Task Escalated to Human"
+msgstr "Завдання передано людині"
+
+#: apps/ideas/models.py:998
+msgid "Task Deleted"
+msgstr "Завдання видалено"
+
+#: apps/ideas/models.py:999
+msgid "Task Restored"
+msgstr "Завдання відновлено"
+
+#: apps/ideas/models.py:1000
+msgid "File Uploaded"
+msgstr "Файл завантажено"
+
+#: apps/ideas/models.py:1001
+msgid "File Deleted"
+msgstr "Файл видалено"
+
+#: apps/ideas/models.py:1002
+msgid "Consortium Completed"
+msgstr "Консорціум завершено"
+
+#: apps/ideas/models.py:1003
+msgid "Calendar Linked"
+msgstr "Календар підключено"
+
+#: apps/ideas/models.py:1004
+msgid "Report Requested"
+msgstr "Звіт запитано"
+
+#: apps/ideas/models.py:1005
+msgid "Report Completed"
+msgstr "Звіт готовий"
+
+#: apps/ideas/models.py:1006
+msgid "Report Failed"
+msgstr "Звіт не вдалося сформувати"
+
+#: apps/ideas/models.py:1007
+msgid "Report Deleted"
+msgstr "Звіт видалено"
+
+#: apps/ideas/models.py:1008
+msgid "Report Restored"
+msgstr "Звіт відновлено"
+
+#: apps/ideas/models.py:1046
+msgid "User upload"
+msgstr "Завантаження користувача"
+
+#: apps/ideas/models.py:1047
+msgid "Agent created"
+msgstr "Створено агентом"
+
+#: apps/ideas/models.py:1114 apps/web/templates/web/company_detail.html:114
+#: apps/web/templates/web/includes/company_nav.html:18
+msgid "Planning"
+msgstr "Планування"
+
+#: apps/ideas/models.py:1118
+msgid "Skipped"
+msgstr "Пропущено"
+
+#: apps/ideas/models.py:1156
+msgid "Lead"
+msgstr "Ведучий"
+
+#: apps/ideas/models.py:1157
+msgid "Invited fleet agent"
+msgstr "Запрошений агент флоту"
+
+#: apps/ideas/models.py:1158
+msgid "Created specialist"
+msgstr "Створений спеціаліст"
+
+#: apps/ideas/models.py:1210
+msgid "Consortium plan"
+msgstr "План консорціуму"
+
+#: apps/ideas/models.py:1211
+msgid "Consortium contribution"
+msgstr "Внесок у консорціум"
+
+#: apps/ideas/models.py:1212
+msgid "Consortium synthesis"
+msgstr "Синтез консорціуму"
+
+#: apps/ideas/models.py:1213
+msgid "Task execution"
+msgstr "Виконання завдання"
+
+#: apps/ideas/models.py:1214
+msgid "File creation"
+msgstr "Створення файлу"
+
+#: apps/ideas/models.py:1269
+msgid "Queued"
+msgstr "У черзі"
+
+#: apps/ideas/models.py:1270
+msgid "Researching"
+msgstr "Дослідження"
+
+#: apps/ideas/models.py:1271
+msgid "Writing"
+msgstr "Написання"
+
+#: apps/ideas/models.py:1276
+msgid "Uploaded data"
+msgstr "Завантажені дані"
+
+#: apps/ideas/models.py:1277
+msgid "Internet search"
+msgstr "Пошук в інтернеті"
+
+#: apps/ideas/models.py:1278
+msgid "Uploaded data and internet search"
+msgstr "Завантажені дані та пошук в інтернеті"
+
+#: apps/ideas/task_execution.py:40
+#, python-format
+msgid "status is %(status)s (need To Do)"
+msgstr "статус %(status)s (потрібен статус «До виконання»)"
+
+#: apps/ideas/task_execution.py:44
+msgid "assigned to human (only AI agent tasks run automatically)"
+msgstr "призначено людині (автоматично виконуються лише завдання ШІ-агентів)"
+
+#: apps/ideas/task_execution.py:46
+msgid "no AI agent assigned"
+msgstr "ШІ-агента не призначено"
+
+#: apps/ideas/task_execution.py:48
+msgid "blocked by unfinished dependencies"
+msgstr "заблоковано незавершеними залежностями"
+
+#: apps/web/agent_panel_views.py:43
+msgid "Please enter a question for the panel."
+msgstr "Введіть запитання для панелі."
+
+#: apps/web/agent_panel_views.py:48
+#, python-format
+msgid "Select at least %(count)s agents for a panel discussion."
+msgstr "Виберіть щонайменше %(count)s агентів для панельного обговорення."
+
+#: apps/web/agent_panel_views.py:61
+#, python-format
+msgid "Select at least %(count)s valid agents."
+msgstr "Виберіть щонайменше %(count)s дійсних агентів."
+
+#: apps/web/auth_views.py:35
+#, python-format
+msgid "Welcome, %(username)s."
+msgstr "Вітаємо, %(username)s."
+
+#: apps/web/auth_views.py:45
+msgid "You have been logged out."
+msgstr "Ви вийшли з облікового запису."
+
+#: apps/web/auth_views.py:64
+msgid "Password updated. You can now use Idea Factory."
+msgstr "Пароль оновлено. Тепер можна користуватися Idea Factory."
+
+#: apps/web/company_assistant_views.py:89
+msgid ""
+"\n"
+"\n"
+"---\n"
+"\n"
+"**Suggested actions** — approve or reject below. Nothing runs until you "
+"confirm."
+msgstr ""
+"\n"
+"\n"
+"---\n"
+"\n"
+"**Запропоновані дії** — схваліть або відхиліть нижче. Нічого не "
+"запускається, доки ви не підтвердите."
+
+#: apps/web/company_assistant_views.py:144
+msgid "Conversation deleted."
+msgstr "Розмову видалено."
+
+#: apps/web/company_assistant_views.py:166 apps/web/views.py:592
+msgid "Message cannot be empty."
+msgstr "Повідомлення не може бути порожнім."
+
+#: apps/web/company_assistant_views.py:184
+#: apps/web/company_assistant_views.py:187
+msgid "Please wait for the assistant to finish responding."
+msgstr "Зачекайте, доки асистент завершить відповідь."
+
+#: apps/web/company_planning_views.py:106
+msgid "You do not have permission to start market investigations."
+msgstr "У вас немає дозволу запускати дослідження ринку."
+
+#: apps/web/company_planning_views.py:109
+msgid "Company must be active to start investigations."
+msgstr "Щоб розпочати дослідження, компанія має бути активною."
+
+#: apps/web/company_planning_views.py:114
+msgid "Enter a market or competitor topic to investigate."
+msgstr "Введіть тему ринку або конкурентів для дослідження."
+
+#: apps/web/company_planning_views.py:124
+msgid "Could not create market investigation tasks."
+msgstr "Не вдалося створити завдання дослідження ринку."
+
+#: apps/web/company_planning_views.py:137
+msgid "Company must be active to run tasks."
+msgstr "Щоб запускати завдання, компанія має бути активною."
+
+#: apps/web/company_planning_views.py:145
+msgid ""
+"No agent tasks are ready. Tasks must be To Do, assigned to an AI agent, and "
+"not blocked by dependencies. Human-assigned tasks must be completed manually."
+msgstr ""
+"Немає готових завдань агентів. Завдання мають бути в статусі «До виконання», "
+"призначені ШІ-агенту й не заблоковані залежностями. Завдання, призначені "
+"людям, виконуються вручну."
+
+#: apps/web/company_planning_views.py:161
+msgid "Task execution failed. Check LLM settings and server logs."
+msgstr ""
+"Не вдалося виконати завдання. Перевірте налаштування LLM і журнали сервера."
+
+#: apps/web/company_planning_views.py:168
+#, python-format
+msgid "Completed %(count)s task(s)."
+msgstr "Виконано завдань: %(count)s."
+
+#: apps/web/company_planning_views.py:172
+#, python-format
+msgid "%(count)s task(s) in progress with partial results."
+msgstr "Завдань у роботі з частковими результатами: %(count)s."
+
+#: apps/web/company_planning_views.py:177
+#, python-format
+msgid "Escalated %(count)s task(s) to human."
+msgstr "Передано людині завдань: %(count)s."
+
+#: apps/web/company_planning_views.py:182
+#, python-format
+msgid "%(count)s task(s) failed (reverted to To Do)."
+msgstr "Завдань із помилкою (повернуто до «До виконання»): %(count)s."
+
+#: apps/web/company_planning_views.py:186
+msgid "No tasks were executed."
+msgstr "Жодного завдання не виконано."
+
+#: apps/web/company_planning_views.py:212
+msgid "You cannot update this task."
+msgstr "Ви не можете оновити це завдання."
+
+#: apps/web/company_planning_views.py:321
+msgid "Task updated."
+msgstr "Завдання оновлено."
+
+#: apps/web/company_planning_views.py:356
+#, python-format
+msgid "Task «%(title)s» escalated to human."
+msgstr "Завдання «%(title)s» передано людині."
+
+#: apps/web/company_planning_views.py:376
+msgid "Company must be active to run planning."
+msgstr "Щоб запускати планування, компанія має бути активною."
+
+#: apps/web/company_planning_views.py:385
+msgid "Planning session started. Refresh when complete."
+msgstr "Сесію планування розпочато. Оновіть сторінку після завершення."
+
+#: apps/web/company_planning_views.py:446
+msgid "Direction marked as founder-verified."
+msgstr "Напрям позначено як підтверджений засновниками."
+
+#: apps/web/company_planning_views.py:462
+msgid "Strategic direction saved."
+msgstr "Стратегічний напрям збережено."
+
+#: apps/web/company_planning_views.py:501
+msgid "You cannot delete this task."
+msgstr "Ви не можете видалити це завдання."
+
+#: apps/web/company_planning_views.py:514
+#, python-format
+msgid "Task «%(title)s» deleted."
+msgstr "Завдання «%(title)s» видалено."
+
+#: apps/web/company_planning_views.py:526
+msgid "Only admins can restore deleted tasks."
+msgstr "Відновлювати видалені завдання можуть лише адміністратори."
+
+#: apps/web/company_planning_views.py:539
+#, python-format
+msgid "Task «%(title)s» restored."
+msgstr "Завдання «%(title)s» відновлено."
+
+#: apps/web/company_planning_views.py:554
+msgid "Restore the task before adding files."
+msgstr "Відновіть завдання, перш ніж додавати файли."
+
+#: apps/web/company_planning_views.py:559
+msgid "You cannot add files to this task."
+msgstr "Ви не можете додавати файли до цього завдання."
+
+#: apps/web/company_planning_views.py:563
+msgid "Choose a file to upload."
+msgstr "Виберіть файл для завантаження."
+
+#: apps/web/company_planning_views.py:573
+#, python-format
+msgid "Saved %(filename)s."
+msgstr "Збережено %(filename)s."
+
+#: apps/web/company_planning_views.py:613
+msgid "You cannot delete this file."
+msgstr "Ви не можете видалити цей файл."
+
+#: apps/web/company_planning_views.py:619
+#, python-format
+msgid "Deleted %(filename)s."
+msgstr "Видалено %(filename)s."
+
+#: apps/web/company_planning_views.py:631
+msgid "Only admins can restore deleted files."
+msgstr "Відновлювати видалені файли можуть лише адміністратори."
+
+#: apps/web/company_planning_views.py:640
+#, python-format
+msgid "Restored %(filename)s."
+msgstr "Відновлено %(filename)s."
+
+#: apps/web/company_report_views.py:70
+msgid "You do not have permission to request reports."
+msgstr "У вас немає дозволу запитувати звіти."
+
+#: apps/web/company_report_views.py:92
+msgid "Report requested. Research is running."
+msgstr "Звіт запитано. Дослідження виконується."
+
+#: apps/web/company_report_views.py:189
+msgid "This report is not ready to download."
+msgstr "Цей звіт ще не готовий до завантаження."
+
+#: apps/web/company_report_views.py:230
+msgid "You cannot delete this report."
+msgstr "Ви не можете видалити цей звіт."
+
+#: apps/web/company_report_views.py:238
+#, python-format
+msgid "Report «%(title)s» deleted."
+msgstr "Звіт «%(title)s» видалено."
+
+#: apps/web/company_report_views.py:250
+msgid "Only admins can restore deleted reports."
+msgstr "Відновлювати видалені звіти можуть лише адміністратори."
+
+#: apps/web/company_report_views.py:258
+#, python-format
+msgid "Report «%(title)s» restored."
+msgstr "Звіт «%(title)s» відновлено."
+
+#: apps/web/company_workspace.py:56
+#, python-format
+msgid "Review %(count)s discussion awaiting your decision"
+msgid_plural "Review %(count)s discussions awaiting your decision"
+msgstr[0] "Перегляньте %(count)s обговорення, що очікує вашого рішення"
+msgstr[1] "Перегляньте %(count)s обговорення, що очікують вашого рішення"
+msgstr[2] "Перегляньте %(count)s обговорень, що очікують вашого рішення"
+msgstr[3] "Перегляньте %(count)s обговорення, що очікують вашого рішення"
+
+#: apps/web/company_workspace.py:61
+msgid "Directors proposed actions — select or reject, then schedule."
+msgstr ""
+"Директори запропонували дії — виберіть або відхиліть їх, а потім заплануйте."
+
+#: apps/web/company_workspace.py:72
+#, python-format
+msgid "Schedule %(count)s selected action"
+msgid_plural "Schedule %(count)s selected actions"
+msgstr[0] "Запланувати %(count)s вибрану дію"
+msgstr[1] "Запланувати %(count)s вибрані дії"
+msgstr[2] "Запланувати %(count)s вибраних дій"
+msgstr[3] "Запланувати %(count)s вибраної дії"
+
+#: apps/web/company_workspace.py:77
+msgid "Approved actions are not on the calendar yet."
+msgstr "Затверджені дії ще не додано до календаря."
+
+#: apps/web/company_workspace.py:88
+#, python-format
+msgid "%(count)s overdue calendar action"
+msgid_plural "%(count)s overdue calendar actions"
+msgstr[0] "%(count)s прострочена дія в календарі"
+msgstr[1] "%(count)s прострочені дії в календарі"
+msgstr[2] "%(count)s прострочених дій у календарі"
+msgstr[3] "%(count)s простроченої дії в календарі"
+
+#: apps/web/company_workspace.py:93
+msgid "Open the calendar and mark progress or defer."
+msgstr "Відкрийте календар і позначте прогрес або відкладіть дію."
+
+#: apps/web/company_workspace.py:103
+#: apps/web/templates/web/company_planning.html:36
+msgid "Set strategic direction"
+msgstr "Задайте стратегічний напрям"
+
+#: apps/web/company_workspace.py:104
+msgid "Founders should align on direction before weekly planning."
+msgstr "Засновники мають узгодити напрям до щотижневого планування."
+
+#: apps/web/company_workspace.py:112
+msgid "Verify strategic direction with founders"
+msgstr "Підтвердьте стратегічний напрям із засновниками"
+
+#: apps/web/company_workspace.py:113
+msgid "Mark direction as founder-verified when aligned."
+msgstr "Позначте напрям як підтверджений засновниками, коли його узгоджено."
+
+#: apps/web/company_workspace.py:124
+#, python-format
+msgid "%(count)s blocked task"
+msgid_plural "%(count)s blocked tasks"
+msgstr[0] "%(count)s заблоковане завдання"
+msgstr[1] "%(count)s заблоковані завдання"
+msgstr[2] "%(count)s заблокованих завдань"
+msgstr[3] "%(count)s заблокованого завдання"
+
+#: apps/web/company_workspace.py:129
+msgid "Resolve dependencies or escalate to a human owner."
+msgstr "Усуньте залежності або передайте завдання людині-власнику."
+
+#: apps/web/company_workspace.py:140
+#, python-format
+msgid "%(count)s agent task ready to run"
+msgid_plural "%(count)s agent tasks ready to run"
+msgstr[0] "%(count)s завдання агента готове до запуску"
+msgstr[1] "%(count)s завдання агентів готові до запуску"
+msgstr[2] "%(count)s завдань агентів готові до запуску"
+msgstr[3] "%(count)s завдання агента, готового до запуску"
+
+#: apps/web/company_workspace.py:145
+msgid "Execute now or wait for the hourly company ticker."
+msgstr "Виконайте зараз або зачекайте на щогодинний тікер компанії."
+
+#: apps/web/company_workspace.py:156
+#, python-format
+msgid "%(count)s readiness check failing"
+msgid_plural "%(count)s readiness checks failing"
+msgstr[0] "%(count)s перевірка готовності не пройдена"
+msgstr[1] "%(count)s перевірки готовності не пройдені"
+msgstr[2] "%(count)s перевірок готовності не пройдено"
+msgstr[3] "%(count)s перевірки готовності не пройдено"
+
+#: apps/web/company_workspace.py:161
+msgid "See readiness panel on overview for owners and next steps."
+msgstr ""
+"Перегляньте панель готовності в огляді, щоб побачити відповідальних і "
+"наступні кроки."
+
+#: apps/web/company_workspace.py:170
+msgid "No tasks on the board"
+msgstr "На дошці немає завдань"
+
+#: apps/web/company_workspace.py:172
+msgid "Run planning to generate weekly scope from direction and pipeline KPIs."
+msgstr ""
+"Запустіть планування, щоб сформувати тижневий обсяг робіт на основі напряму "
+"та KPI конвеєра."
+
+#: apps/web/google_calendar_views.py:52 apps/web/google_calendar_views.py:56
+msgid "Google Calendar preferences saved."
+msgstr "Налаштування Google Calendar збережено."
+
+#: apps/web/google_calendar_views.py:90
+msgid ""
+"Google Calendar is not configured on this server. Ask an administrator to "
+"set GOOGLE_CALENDAR_CLIENT_ID and GOOGLE_CALENDAR_CLIENT_SECRET."
+msgstr ""
+"Google Calendar не налаштовано на цьому сервері. Попросіть адміністратора "
+"задати GOOGLE_CALENDAR_CLIENT_ID і GOOGLE_CALENDAR_CLIENT_SECRET."
+
+#: apps/web/google_calendar_views.py:105
+#, python-format
+msgid "Google sign-in was cancelled or failed: %(error)s"
+msgstr "Вхід через Google скасовано або він не вдався: %(error)s"
+
+#: apps/web/google_calendar_views.py:111
+msgid "No authorization code received from Google."
+msgstr "Від Google не отримано код авторизації."
+
+#: apps/web/google_calendar_views.py:119
+msgid ""
+"Could not complete Google sign-in. Check server credentials and redirect URI."
+msgstr ""
+"Не вдалося завершити вхід через Google. Перевірте облікові дані сервера та "
+"URI перенаправлення."
+
+#: apps/web/google_calendar_views.py:128
+msgid ""
+"Google Calendar connected. New and updated company calendar actions will "
+"sync to your calendar with reminders."
+msgstr ""
+"Google Calendar підключено. Нові та оновлені дії календаря компанії "
+"синхронізуватимуться з вашим календарем із нагадуваннями."
+
+#: apps/web/google_calendar_views.py:143
+#, python-format
+msgid ""
+"Synced %(synced)s calendar action(s) to Google; %(failed)s could not be "
+"synced. Check server logs."
+msgstr ""
+"Синхронізовано з Google дій календаря: %(synced)s; не вдалося "
+"синхронізувати: %(failed)s. Перевірте журнали сервера."
+
+#: apps/web/google_calendar_views.py:151
+#, python-format
+msgid "Synced %(synced)s existing calendar action(s) to Google Calendar."
+msgstr "Синхронізовано наявних дій календаря з Google Calendar: %(synced)s."
+
+#: apps/web/google_calendar_views.py:157
+msgid ""
+"Could not sync calendar actions to Google. Check server logs and your "
+"connection."
+msgstr ""
+"Не вдалося синхронізувати дії календаря з Google. Перевірте журнали сервера "
+"та підключення."
+
+#: apps/web/google_calendar_views.py:160
+msgid "No calendar actions to sync for your companies."
+msgstr "Для ваших компаній немає дій календаря для синхронізації."
+
+#: apps/web/google_calendar_views.py:171
+msgid "Google Calendar is not configured on this server."
+msgstr "Google Calendar не налаштовано на цьому сервері."
+
+#: apps/web/google_calendar_views.py:175
+msgid "Connect Google Calendar before syncing events."
+msgstr "Підключіть Google Calendar, перш ніж синхронізувати події."
+
+#: apps/web/google_calendar_views.py:180
+msgid "Enable sync on this page before syncing existing events."
+msgstr ""
+"Увімкніть синхронізацію на цій сторінці, перш ніж синхронізувати наявні "
+"події."
+
+#: apps/web/google_calendar_views.py:203
+#, python-format
+msgid ""
+"Google Calendar disconnected. Removed %(synced)s synced event(s) from "
+"Google; %(failed)s could not be deleted."
+msgstr ""
+"Google Calendar відключено. Видалено синхронізованих подій із Google: "
+"%(synced)s; не вдалося видалити: %(failed)s."
+
+#: apps/web/google_calendar_views.py:212
+#, python-format
+msgid ""
+"Google Calendar disconnected and %(synced)s synced event(s) removed from "
+"Google."
+msgstr ""
+"Google Calendar відключено, синхронізованих подій видалено з Google: "
+"%(synced)s."
+
+#: apps/web/google_calendar_views.py:221
+msgid ""
+"Google Calendar disconnected, but some synced events could not be removed "
+"from Google. Delete them manually if needed."
+msgstr ""
+"Google Calendar відключено, але деякі синхронізовані події не вдалося "
+"видалити з Google. За потреби видаліть їх вручну."
+
+#: apps/web/google_calendar_views.py:226
+msgid "Google Calendar disconnected."
+msgstr "Google Calendar відключено."
+
+#: apps/web/google_calendar_views.py:231
+msgid ""
+"Google Calendar disconnected. Synced events were left on your Google "
+"Calendar."
+msgstr ""
+"Google Calendar відключено. Синхронізовані події залишено у вашому Google "
+"Calendar."
+
+#: apps/web/llm_settings_views.py:35
+#, python-format
+msgid "LLM settings saved. Assistant uses %(provider)s (%(model)s)."
+msgstr ""
+"Налаштування LLM збережено. Асистент використовує %(provider)s (%(model)s)."
+
+#: apps/web/llm_settings_views.py:43
+msgid "Could not save LLM settings. Fix the errors below and try again."
+msgstr ""
+"Не вдалося зберегти налаштування LLM. Виправте помилки нижче й спробуйте "
+"знову."
+
+#: apps/web/templates/base.html:8 apps/web/templates/base.html:80
+#: apps/web/templates/web/company_list.html:5
+#: apps/web/templates/web/google_calendar_settings.html:5
+#: apps/web/templates/web/llm_settings.html:5
+#: apps/web/templates/web/user_form.html:4
+msgid "Idea Factory"
+msgstr "Idea Factory"
+
+#: apps/web/templates/base.html:73
+msgid "Skip to main content"
+msgstr "Перейти до основного вмісту"
+
+#: apps/web/templates/base.html:75
+msgid "Main navigation"
+msgstr "Основна навігація"
+
+#: apps/web/templates/base.html:84 apps/web/templates/web/my_tasks.html:8
+msgid "My Tasks"
+msgstr "Мої завдання"
+
+#: apps/web/templates/base.html:87 apps/web/templates/web/company_list.html:5
+#: apps/web/templates/web/user_list.html:37
+msgid "Companies"
+msgstr "Компанії"
+
+#: apps/web/templates/base.html:87 apps/web/templates/web/company_list.html:5
+#: apps/web/templates/web/company_list.html:13
+msgid "My Companies"
+msgstr "Мої компанії"
+
+#: apps/web/templates/base.html:90
+msgid "New Request"
+msgstr "Новий запит"
+
+#: apps/web/templates/base.html:93
+#: apps/web/templates/web/google_calendar_settings.html:5
+#: apps/web/templates/web/google_calendar_settings.html:9
+msgid "Google Calendar"
+msgstr "Google Calendar"
+
+#: apps/web/templates/base.html:94
+msgid "Signed in as"
+msgstr "Ви ввійшли як"
+
+#: apps/web/templates/base.html:96 apps/web/templates/web/user_list.html:9
+msgid "Users"
+msgstr "Користувачі"
+
+#: apps/web/templates/base.html:97 apps/web/templates/web/llm_settings.html:5
+#: apps/web/templates/web/llm_settings.html:11
+msgid "Service LLM"
+msgstr "Сервісний LLM"
+
+#: apps/web/templates/base.html:98
+msgid "Admin"
+msgstr "Адмін"
+
+#: apps/web/templates/base.html:100
+msgid "Logout"
+msgstr "Вийти"
+
+#: apps/web/templates/base.html:102
+msgid "Login"
+msgstr "Увійти"
+
+#: apps/web/templates/base.html:104
+msgid "Language"
+msgstr "Мова"
+
+#: apps/web/templates/base.html:110
+msgid "Switch to English"
+msgstr "Перемкнути на англійську"
+
+#: apps/web/templates/base.html:114
+msgid "Switch to Ukrainian"
+msgstr "Перемкнути на українську"
+
+#: apps/web/templates/web/action_schedule.html:4
+msgid "Schedule Action"
+msgstr "Запланувати дію"
+
+#: apps/web/templates/web/action_schedule.html:8
+msgid "Back to discussion"
+msgstr "Назад до обговорення"
+
+#: apps/web/templates/web/action_schedule.html:9
+#, python-format
+msgid "Schedule: %(action_type)s"
+msgstr "Запланувати: %(action_type)s"
+
+#: apps/web/templates/web/action_schedule.html:16
+#: apps/web/templates/web/calendar_action_add.html:34
+msgid "Date"
+msgstr "Дата"
+
+#: apps/web/templates/web/action_schedule.html:22
+#: apps/web/templates/web/calendar_action_add.html:42
+msgid "Add to Calendar"
+msgstr "Додати до календаря"
+
+#: apps/web/templates/web/agent_chat.html:5
+#: apps/web/templates/web/agent_chat.html:12
+#: apps/web/templates/web/company_detail.html:173
+#, python-format
+msgid "Chat with %(name)s"
+msgstr "Чат із %(name)s"
+
+#: apps/web/templates/web/agent_chat.html:13
+msgid "Back to overview"
+msgstr "Назад до огляду"
+
+#: apps/web/templates/web/agent_chat.html:17
+msgid "What to ask here"
+msgstr "Про що тут запитувати"
+
+#: apps/web/templates/web/agent_chat.html:18
+#, python-format
+msgid ""
+"Ask one clear question at a time about this company. %(name)s answers from "
+"the company context, idea pipeline, and their role. You can send follow-ups "
+"in the same thread."
+msgstr ""
+"Ставте по одному чіткому запитанню про цю компанію. %(name)s відповідає на "
+"основі контексту компанії, конвеєра ідеї та своєї ролі. Уточнення можна "
+"надсилати в тій самій гілці."
+
+#: apps/web/templates/web/agent_chat.html:27
+#: apps/web/templates/web/agent_chat.html:83
+#: apps/web/templates/web/company_assistant.html:77
+#: apps/web/templates/web/company_assistant.html:140
+msgid "You"
+msgstr "Ви"
+
+#: apps/web/templates/web/agent_chat.html:42
+#: apps/web/templates/web/agent_chat.html:84
+#: apps/web/templates/web/company_assistant.html:93
+#: apps/web/templates/web/company_assistant.html:142
+msgid "Thinking…"
+msgstr "Обмірковує…"
+
+#: apps/web/templates/web/agent_chat.html:48
+msgid ""
+"No messages yet. Type a question below or click an example above to fill the "
+"input."
+msgstr ""
+"Повідомлень ще немає. Введіть запитання нижче або натисніть приклад вище, "
+"щоб заповнити поле."
+
+#: apps/web/templates/web/agent_chat.html:53
+#, python-format
+msgid "Waiting for %(name)s to respond…"
+msgstr "Очікуємо відповіді від %(name)s…"
+
+#: apps/web/templates/web/agent_chat.html:53
+#: apps/web/templates/web/agent_chat.html:86
+msgid ""
+"Press Send after your question. Be specific about timeframe, budget, or "
+"decisions you need."
+msgstr ""
+"Після запитання натисніть «Надіслати». Уточніть строки, бюджет або рішення, "
+"які вам потрібні."
+
+#: apps/web/templates/web/agent_chat.html:61
+msgid "e.g. What should we prioritize this week?"
+msgstr "наприклад: Що варто зробити пріоритетом цього тижня?"
+
+#: apps/web/templates/web/agent_chat.html:63
+#, python-format
+msgid "Your message to %(name)s"
+msgstr "Ваше повідомлення для %(name)s"
+
+#: apps/web/templates/web/agent_chat.html:65
+msgid "Send"
+msgstr "Надіслати"
+
+#: apps/web/templates/web/agent_chat.html:85
+#, python-brace-format
+msgid "Waiting for {name} to respond…"
+msgstr "Очікуємо відповіді від {name}…"
+
+#: apps/web/templates/web/agent_chat.html:87
+#: apps/web/templates/web/company_assistant.html:155
+msgid "Send failed"
+msgstr "Не вдалося надіслати"
+
+#: apps/web/templates/web/agent_chat.html:88
+#: apps/web/templates/web/company_assistant.html:156
+msgid "Could not send message."
+msgstr "Не вдалося надіслати повідомлення."
+
+#: apps/web/templates/web/agent_panel_detail.html:5
+#: apps/web/templates/web/agent_panel_detail.html:27
+msgid "Agent panel"
+msgstr "Панель агентів"
+
+#: apps/web/templates/web/agent_panel_detail.html:9
+msgid "Panel in progress"
+msgstr "Панель у роботі"
+
+#: apps/web/templates/web/agent_panel_detail.html:10
+msgid ""
+"Selected agents are discussing your question in turn. This page refreshes "
+"when new messages or the final synthesis appear."
+msgstr ""
+"Вибрані агенти по черзі обговорюють ваше запитання. Сторінка оновлюється, "
+"коли з’являються нові повідомлення або підсумковий синтез."
+
+#: apps/web/templates/web/agent_panel_detail.html:13
+msgid "Recommendation ready"
+msgstr "Рекомендація готова"
+
+#: apps/web/templates/web/agent_panel_detail.html:14
+msgid ""
+"Review each agent's perspective below, then read the combined synthesis for "
+"agreed next steps and open questions."
+msgstr ""
+"Перегляньте позицію кожного агента нижче, а потім прочитайте спільний синтез "
+"щодо узгоджених наступних кроків і відкритих питань."
+
+#: apps/web/templates/web/agent_panel_detail.html:17
+#: apps/web/templates/web/discussion_detail.html:21
+msgid "What to do next"
+msgstr "Що робити далі"
+
+#: apps/web/templates/web/agent_panel_detail.html:18
+msgid ""
+"Fix the issue (agent selection, LLM config, or server logs), then click Re-"
+"run to try again."
+msgstr ""
+"Усуньте проблему (вибір агентів, конфігурація LLM або журнали сервера), а "
+"потім натисніть «Повторити», щоб спробувати знову."
+
+#: apps/web/templates/web/agent_panel_detail.html:30
+msgid "Participants:"
+msgstr "Учасники:"
+
+#: apps/web/templates/web/agent_panel_detail.html:43
+msgid "Interrupt and re-run panel"
+msgstr "Перервати й повторно запустити панель"
+
+#: apps/web/templates/web/agent_panel_detail.html:43
+msgid "Re-run panel"
+msgstr "Повторити панель"
+
+#: apps/web/templates/web/agent_panel_detail.html:44
+#: apps/web/templates/web/discussion_detail.html:43
+msgid "Interrupt & Re-run"
+msgstr "Перервати й повторити"
+
+#: apps/web/templates/web/agent_panel_detail.html:44
+#: apps/web/templates/web/company_detail.html:227
+#: apps/web/templates/web/discussion_detail.html:43
+msgid "Re-run"
+msgstr "Повторити"
+
+#: apps/web/templates/web/agent_panel_detail.html:51
+msgid "Panel discussion failed"
+msgstr "Панельне обговорення не вдалося"
+
+#: apps/web/templates/web/agent_panel_detail.html:52
+msgid ""
+"This may be due to too few agents, provider configuration, or LLM errors. "
+"Check server logs."
+msgstr ""
+"Причиною можуть бути недостатня кількість агентів, налаштування "
+"постачальника або помилки LLM. Перевірте журнали сервера."
+
+#: apps/web/templates/web/agent_panel_detail.html:58
+msgid "Agent contributions"
+msgstr "Внески агентів"
+
+#: apps/web/templates/web/agent_panel_detail.html:70
+msgid "No contributions yet. Agents are thinking…"
+msgstr "Внесків ще немає. Агенти обмірковують…"
+
+#: apps/web/templates/web/agent_panel_detail.html:80
+#: apps/web/templates/web/agent_panel_detail.html:85
+msgid "Combined recommendation"
+msgstr "Спільна рекомендація"
+
+#: apps/web/templates/web/agent_panel_detail.html:86
+msgid "Waiting for moderator synthesis after all agents contribute…"
+msgstr "Очікуємо синтез модератора після внесків усіх агентів…"
+
+#: apps/web/templates/web/agent_panel_detail.html:96
+#, python-brace-format
+msgid "{count} of {total} agents contributed"
+msgstr "Внесок зробили {count} з {total} агентів"
+
+#: apps/web/templates/web/agent_panel_detail.html:97
+#: apps/web/templates/web/discussion_detail.html:172
+#, python-brace-format
+msgid " (last: {name})"
+msgstr " (останній: {name})"
+
+#: apps/web/templates/web/agent_panel_detail.html:98
+msgid "Starting panel…"
+msgstr "Запуск панелі…"
+
+#: apps/web/templates/web/calendar_action_add.html:5
+#: apps/web/templates/web/calendar_action_add.html:14
+msgid "Add Action"
+msgstr "Додати дію"
+
+#: apps/web/templates/web/calendar_action_add.html:8
+msgid "Add a calendar action"
+msgstr "Додати дію в календар"
+
+#: apps/web/templates/web/calendar_action_add.html:9
+msgid ""
+"Use a short title and optional description. Pick a date on or after company "
+"start. You can update status and notes from the day view later."
+msgstr ""
+"Вкажіть коротку назву й за бажанням опис. Виберіть дату не раніше дати "
+"старту компанії. Статус і нотатки можна оновити пізніше в перегляді дня."
+
+#: apps/web/templates/web/calendar_action_add.html:13
+#: apps/web/templates/web/company_calendar.html:5
+#: apps/web/templates/web/company_calendar.html:28
+#: apps/web/templates/web/company_calendar_date.html:14
+#: apps/web/templates/web/company_detail.html:120
+#: apps/web/templates/web/includes/company_nav.html:29
+msgid "Calendar"
+msgstr "Календар"
+
+#: apps/web/templates/web/calendar_action_add.html:22
+#: apps/web/templates/web/company_report_new.html:22
+#: apps/web/templates/web/home.html:54 apps/web/templates/web/new_idea.html:33
+msgid "Title"
+msgstr "Назва"
+
+#: apps/web/templates/web/calendar_action_add.html:25
+msgid "e.g. Launch marketing campaign"
+msgstr "наприклад: Запустити маркетингову кампанію"
+
+#: apps/web/templates/web/calendar_action_add.html:28
+msgid "Description"
+msgstr "Опис"
+
+#: apps/web/templates/web/calendar_action_add.html:31
+msgid "Optional details..."
+msgstr "Додаткові деталі..."
+
+#: apps/web/templates/web/company_assistant.html:13
+msgid "Assistant LLM:"
+msgstr "LLM асистента:"
+
+#: apps/web/templates/web/company_assistant.html:17
+msgid "Change in LLM settings"
+msgstr "Змінити в налаштуваннях LLM"
+
+#: apps/web/templates/web/company_assistant.html:23
+#: apps/web/templates/web/llm_settings.html:117
+msgid "Company Assistant"
+msgstr "Асистент компанії"
+
+#: apps/web/templates/web/company_assistant.html:24
+msgid ""
+"Ask about status, plans, tasks, and recommendations. When you ask to fix a "
+"readiness issue, the assistant can suggest actions you approve before they "
+"run."
+msgstr ""
+"Запитуйте про статус, плани, завдання та рекомендації. Якщо ви просите "
+"усунути проблему готовності, асистент може запропонувати дії, які ви "
+"затверджуєте перед виконанням."
+
+#: apps/web/templates/web/company_assistant.html:28
+msgid "New conversation"
+msgstr "Нова розмова"
+
+#: apps/web/templates/web/company_assistant.html:32
+msgid "Untitled chat"
+msgstr "Чат без назви"
+
+#: apps/web/templates/web/company_assistant.html:33
+msgid "chat"
+msgstr "чат"
+
+#: apps/web/templates/web/company_assistant.html:36
+#: apps/web/templates/web/company_assistant.html:38
+msgid "Conversations"
+msgstr "Розмови"
+
+#: apps/web/templates/web/company_assistant.html:51
+msgid "Delete this conversation and all its messages?"
+msgstr "Видалити цю розмову та всі її повідомлення?"
+
+#: apps/web/templates/web/company_assistant.html:54
+#, python-format
+msgid "Delete conversation %(title)s"
+msgstr "Видалити розмову %(title)s"
+
+#: apps/web/templates/web/company_assistant.html:60
+msgid "No conversations yet."
+msgstr "Розмов ще немає."
+
+#: apps/web/templates/web/company_assistant.html:67
+msgid "What to ask"
+msgstr "Про що запитати"
+
+#: apps/web/templates/web/company_assistant.html:68
+msgid ""
+"Follow-up questions work in this thread — the assistant sees earlier turns "
+"in this conversation."
+msgstr ""
+"Уточнювальні запитання працюють у цій гілці — асистент бачить попередні "
+"репліки цієї розмови."
+
+#: apps/web/templates/web/company_assistant.html:71
+msgid "Company assistant conversation"
+msgstr "Розмова з асистентом компанії"
+
+#: apps/web/templates/web/company_assistant.html:99
+msgid "No messages in this conversation yet. Ask a question below."
+msgstr "У цій розмові ще немає повідомлень. Поставте запитання нижче."
+
+#: apps/web/templates/web/company_assistant.html:104
+#: apps/web/templates/web/company_assistant.html:143
+msgid "Waiting for a response…"
+msgstr "Очікуємо відповіді…"
+
+#: apps/web/templates/web/company_assistant.html:104
+#: apps/web/templates/web/company_assistant.html:144
+msgid "Follow-ups in this thread include prior Q&A."
+msgstr "Уточнення в цій гілці враховують попередні запитання й відповіді."
+
+#: apps/web/templates/web/company_assistant.html:113
+msgid "e.g. Do I have any tasks? Then ask follow-ups here."
+msgstr "наприклад: Чи є в мене завдання? Потім ставте уточнення тут."
+
+#: apps/web/templates/web/company_assistant.html:115
+msgid "Your question to the company assistant"
+msgstr "Ваше запитання асистенту компанії"
+
+#: apps/web/templates/web/company_assistant.html:117
+#: apps/web/templates/web/company_detail.html:174
+msgid "Ask"
+msgstr "Запитати"
+
+#: apps/web/templates/web/company_assistant.html:145
+#: apps/web/templates/web/includes/assistant_proposed_actions.html:21
+msgid "Approve"
+msgstr "Затвердити"
+
+#: apps/web/templates/web/company_assistant.html:146
+#: apps/web/templates/web/discussion_detail.html:117
+#: apps/web/templates/web/includes/assistant_proposed_actions.html:27
+msgid "Reject"
+msgstr "Відхилити"
+
+#: apps/web/templates/web/company_assistant.html:147
+#: apps/web/templates/web/includes/assistant_proposed_actions.html:30
+msgid "Only the company owner can approve actions."
+msgstr "Затверджувати дії може лише власник компанії."
+
+#: apps/web/templates/web/company_assistant.html:149
+msgid "Failed."
+msgstr "Не вдалося."
+
+#: apps/web/templates/web/company_assistant.html:150
+#: apps/web/templates/web/includes/assistant_proposed_actions.html:42
+msgid "Rejected."
+msgstr "Відхилено."
+
+#: apps/web/templates/web/company_assistant.html:151
+#: apps/web/templates/web/includes/assistant_proposed_actions.html:4
+#: apps/web/templates/web/includes/assistant_proposed_actions.html:5
+msgid "Suggested actions"
+msgstr "Запропоновані дії"
+
+#: apps/web/templates/web/company_assistant.html:152
+msgid "Done."
+msgstr "Готово."
+
+#: apps/web/templates/web/company_assistant.html:153
+msgid "Approve failed"
+msgstr "Не вдалося затвердити"
+
+#: apps/web/templates/web/company_assistant.html:154
+msgid "Reject failed"
+msgstr "Не вдалося відхилити"
+
+#: apps/web/templates/web/company_calendar.html:8
+msgid "How to use the calendar"
+msgstr "Як користуватися календарем"
+
+#: apps/web/templates/web/company_calendar.html:9
+msgid ""
+"Tap or click a day to see scheduled actions. Use + Add Action for manual "
+"tasks. Colored chips show status: planned (amber), in progress (blue), done "
+"(green). Today is highlighted with a ring. Selected director actions appear "
+"here after you schedule them."
+msgstr ""
+"Торкніться дня або клацніть його, щоб побачити заплановані дії. Для ручних "
+"завдань використовуйте «+ Додати дію». Кольорові мітки показують статус: "
+"заплановано (бурштиновий), в роботі (синій), виконано (зелений). "
+"Сьогоднішній день виділено кільцем. Вибрані дії директорів з’являються тут "
+"після планування."
+
+#: apps/web/templates/web/company_calendar.html:11
+msgid "Google Calendar sync"
+msgstr "Синхронізація Google Calendar"
+
+#: apps/web/templates/web/company_calendar.html:12
+msgid ""
+"Open Google Calendar in the top menu to connect your account. Scheduled "
+"actions sync as all-day events with reminders (for example 1 hour and 1 day "
+"before)."
+msgstr ""
+"Відкрийте Google Calendar у верхньому меню, щоб підключити обліковий запис. "
+"Заплановані дії синхронізуються як події на весь день із нагадуваннями "
+"(наприклад, за 1 годину і за 1 день)."
+
+#: apps/web/templates/web/company_calendar.html:14
+msgid "Optimize schedule"
+msgstr "Оптимізувати розклад"
+
+#: apps/web/templates/web/company_calendar.html:15
+msgid ""
+"Use Analyze & optimize schedule to redistribute open task due dates (violet "
+"chips). Moved tasks update your Google Calendar when sync is enabled. "
+"Calendar actions (amber/blue/green) keep their dates unless linked to a "
+"moved task."
+msgstr ""
+"Скористайтеся «Проаналізувати й оптимізувати розклад», щоб перерозподілити "
+"строки відкритих завдань (фіолетові мітки). Перенесені завдання оновлюють "
+"Google Calendar, якщо синхронізацію ввімкнено. Дії календаря (бурштинові/"
+"сині/зелені) зберігають свої дати, якщо їх не пов’язано з перенесеним "
+"завданням."
+
+#: apps/web/templates/web/company_calendar.html:22
+#, python-format
+msgid "%(n)s overdue action — open the day view and update status or defer."
+msgid_plural ""
+"%(n)s overdue actions — open the day view and update status or defer."
+msgstr[0] ""
+"%(n)s прострочена дія — відкрийте перегляд дня й оновіть статус або "
+"відкладіть."
+msgstr[1] ""
+"%(n)s прострочені дії — відкрийте перегляд дня й оновіть статус або "
+"відкладіть."
+msgstr[2] ""
+"%(n)s прострочених дій — відкрийте перегляд дня й оновіть статус або "
+"відкладіть."
+msgstr[3] ""
+"%(n)s простроченої дії — відкрийте перегляд дня й оновіть статус або "
+"відкладіть."
+
+#: apps/web/templates/web/company_calendar.html:30
+msgid "Today:"
+msgstr "Сьогодні:"
+
+#: apps/web/templates/web/company_calendar.html:33
+msgid "Calendar navigation"
+msgstr "Навігація календарем"
+
+#: apps/web/templates/web/company_calendar.html:37
+msgid "Previous month"
+msgstr "Попередній місяць"
+
+#: apps/web/templates/web/company_calendar.html:39
+msgid "No earlier months"
+msgstr "Немає попередніх місяців"
+
+#: apps/web/templates/web/company_calendar.html:48
+msgid "Next month"
+msgstr "Наступний місяць"
+
+#: apps/web/templates/web/company_calendar.html:52
+msgid "Go to current month"
+msgstr "Перейти до поточного місяця"
+
+#: apps/web/templates/web/company_calendar.html:52
+#: apps/web/templates/web/company_calendar_date.html:18
+msgid "Today"
+msgstr "Сьогодні"
+
+#: apps/web/templates/web/company_calendar.html:61
+msgid "Analyze and optimize task schedule"
+msgstr "Проаналізувати й оптимізувати розклад завдань"
+
+#: apps/web/templates/web/company_calendar.html:62
+msgid "Need at least two open tasks with due dates"
+msgstr "Потрібно щонайменше два відкриті завдання зі строками"
+
+#: apps/web/templates/web/company_calendar.html:62
+msgid "Use AI to close gaps between task due dates"
+msgstr "Використати ШІ, щоб скоротити розриви між строками завдань"
+
+#: apps/web/templates/web/company_calendar.html:63
+msgid "Analyze & optimize schedule"
+msgstr "Проаналізувати й оптимізувати розклад"
+
+#: apps/web/templates/web/company_calendar.html:69
+#: apps/web/templates/web/company_calendar_date.html:24
+msgid "+ Add Action"
+msgstr "+ Додати дію"
+
+#: apps/web/templates/web/company_calendar.html:74
+msgid "Action status legend"
+msgstr "Легенда статусів дій"
+
+#: apps/web/templates/web/company_calendar.html:79
+msgid "In progress"
+msgstr "В роботі"
+
+#: apps/web/templates/web/company_calendar.html:85
+msgid "Current day"
+msgstr "Поточний день"
+
+#: apps/web/templates/web/company_calendar.html:88
+msgid "Task due (AI/human)"
+msgstr "Строк завдання (ШІ/людина)"
+
+#: apps/web/templates/web/company_calendar.html:93
+#, python-format
+msgid "%(month_name)s %(year)s calendar"
+msgstr "Календар: %(month_name)s %(year)s"
+
+#: apps/web/templates/web/company_calendar.html:96
+msgid "M"
+msgstr "Пн"
+
+#: apps/web/templates/web/company_calendar.html:96
+msgid "Mon"
+msgstr "Пн"
+
+#: apps/web/templates/web/company_calendar.html:99
+msgid "Tu"
+msgstr "Вт"
+
+#: apps/web/templates/web/company_calendar.html:99
+msgid "Tue"
+msgstr "Вт"
+
+#: apps/web/templates/web/company_calendar.html:102
+msgid "W"
+msgstr "Ср"
+
+#: apps/web/templates/web/company_calendar.html:102
+msgid "Wed"
+msgstr "Ср"
+
+#: apps/web/templates/web/company_calendar.html:105
+msgid "Th"
+msgstr "Чт"
+
+#: apps/web/templates/web/company_calendar.html:105
+msgid "Thu"
+msgstr "Чт"
+
+#: apps/web/templates/web/company_calendar.html:108
+msgid "F"
+msgstr "Пт"
+
+#: apps/web/templates/web/company_calendar.html:108
+msgid "Fri"
+msgstr "Пт"
+
+#: apps/web/templates/web/company_calendar.html:111
+msgid "Sa"
+msgstr "Сб"
+
+#: apps/web/templates/web/company_calendar.html:111
+msgid "Sat"
+msgstr "Сб"
+
+#: apps/web/templates/web/company_calendar.html:114
+msgid "Su"
+msgstr "Нд"
+
+#: apps/web/templates/web/company_calendar.html:114
+msgid "Sun"
+msgstr "Нд"
+
+#: apps/web/templates/web/company_calendar.html:130
+#, python-format
+msgid "%(day_label)s, %(n)s action"
+msgid_plural "%(day_label)s, %(n)s actions"
+msgstr[0] "%(day_label)s, %(n)s дія"
+msgstr[1] "%(day_label)s, %(n)s дії"
+msgstr[2] "%(day_label)s, %(n)s дій"
+msgstr[3] "%(day_label)s, %(n)s дії"
+
+#: apps/web/templates/web/company_calendar.html:159
+msgid "Planning task"
+msgstr "Завдання планування"
+
+#: apps/web/templates/web/company_calendar_date.html:8
+msgid "Update actions for this day"
+msgstr "Оновити дії на цей день"
+
+#: apps/web/templates/web/company_calendar_date.html:9
+msgid ""
+"Change status from the dropdown when work starts or finishes. Add completion "
+"notes before marking done — useful for your records and readiness reviews."
+msgstr ""
+"Змініть статус у списку, коли робота починається або завершується. Додайте "
+"нотатки про виконання, перш ніж позначити завдання виконаним — це корисно "
+"для обліку та перевірок готовності."
+
+#: apps/web/templates/web/company_calendar_date.html:38
+msgid "Notes:"
+msgstr "Нотатки:"
+
+#: apps/web/templates/web/company_calendar_date.html:44
+#, python-format
+msgid "Status for %(title)s"
+msgstr "Статус для %(title)s"
+
+#: apps/web/templates/web/company_calendar_date.html:64
+msgid "Completion notes"
+msgstr "Нотатки про виконання"
+
+#: apps/web/templates/web/company_calendar_date.html:67
+msgid "Add notes when marking done..."
+msgstr "Додайте нотатки, позначаючи виконання..."
+
+#: apps/web/templates/web/company_calendar_date.html:69
+msgid "Save notes"
+msgstr "Зберегти нотатки"
+
+#: apps/web/templates/web/company_calendar_date.html:74
+msgid "No actions for this date."
+msgstr "На цю дату дій немає."
+
+#: apps/web/templates/web/company_detail.html:5
+#, python-format
+msgid "%(name)s - Idea Factory"
+msgstr "%(name)s - Idea Factory"
+
+#: apps/web/templates/web/company_detail.html:10
+msgid "Self-Run mode"
+msgstr "Автономний режим"
+
+#: apps/web/templates/web/company_detail.html:11
+msgid ""
+"Agents can select director actions, schedule them on the calendar, and run "
+"tasks due today. Use the tabs below to steer strategy, review KPIs, and "
+"intervene anytime."
+msgstr ""
+"Агенти можуть вибирати дії директорів, планувати їх у календарі та "
+"виконувати завдання зі строком на сьогодні. Користуйтеся вкладками нижче, "
+"щоб спрямовувати стратегію, переглядати KPI і втручатися будь-коли."
+
+#: apps/web/templates/web/company_detail.html:15
+msgid "Manual mode — lead your company"
+msgstr "Ручний режим — керуйте компанією"
+
+#: apps/web/templates/web/company_detail.html:16
+msgid ""
+"You are the owner. Use Overview for KPIs and readiness, Tasks to run agent "
+"work, Planning for weekly scope, and Discussions to approve director actions."
+msgstr ""
+"Ви власник. Вкладка «Огляд» — для KPI і готовності, «Завдання» — для запуску "
+"роботи агентів, «Планування» — для тижневого обсягу, «Обговорення» — для "
+"затвердження дій директорів."
+
+#: apps/web/templates/web/company_detail.html:26
+msgid "Regenerating agent fleet… This page refreshes when complete."
+msgstr "Переформування флоту агентів… Сторінка оновиться після завершення."
+
+#: apps/web/templates/web/company_detail.html:31
+msgid "Executive summary (pipeline)"
+msgstr "Короткий підсумок (конвеєр)"
+
+#: apps/web/templates/web/company_detail.html:36
+msgid "Success metrics and KPIs"
+msgstr "Метрики успіху та KPI"
+
+#: apps/web/templates/web/company_detail.html:38
+msgid "KPIs & success metrics"
+msgstr "KPI і метрики успіху"
+
+#: apps/web/templates/web/company_detail.html:39
+msgid "Align direction →"
+msgstr "Узгодити напрям →"
+
+#: apps/web/templates/web/company_detail.html:43
+msgid "Pipeline KPIs"
+msgstr "KPI конвеєра"
+
+#: apps/web/templates/web/company_detail.html:55
+msgid ""
+"No KPIs from the idea pipeline yet. Re-run the idea analysis or ask the "
+"CPA / Product agent to define measurable success metrics."
+msgstr ""
+"KPI з конвеєра ідеї ще немає. Повторіть аналіз ідеї або попросіть агента "
+"CPA / продукт визначити вимірювані метрики успіху."
+
+#: apps/web/templates/web/company_detail.html:60
+msgid "Milestones & backlog"
+msgstr "Віхи та беклог"
+
+#: apps/web/templates/web/company_detail.html:62
+msgid "Milestones"
+msgstr "Віхи"
+
+#: apps/web/templates/web/company_detail.html:70
+msgid "MVP backlog"
+msgstr "Беклог MVP"
+
+#: apps/web/templates/web/company_detail.html:77
+msgid "No development plan artifacts yet —"
+msgstr "Артефактів плану розробки ще немає —"
+
+#: apps/web/templates/web/company_detail.html:77
+msgid "start planning"
+msgstr "розпочати планування"
+
+#: apps/web/templates/web/company_detail.html:83
+#: apps/web/templates/web/company_detail.html:86
+#: apps/web/templates/web/company_direction.html:11
+msgid "Strategic direction"
+msgstr "Стратегічний напрям"
+
+#: apps/web/templates/web/company_detail.html:91
+msgid "Founder-verified"
+msgstr "Підтверджено засновниками"
+
+#: apps/web/templates/web/company_detail.html:93
+msgid "Draft — verify with founders"
+msgstr "Чернетка — підтвердьте із засновниками"
+
+#: apps/web/templates/web/company_detail.html:97
+msgid ""
+"No direction set. Define it before planning so tasks align with your goals."
+msgstr ""
+"Напрям не задано. Визначте його до планування, щоб завдання відповідали "
+"вашим цілям."
+
+#: apps/web/templates/web/company_detail.html:100
+#: apps/web/templates/web/company_planning.html:32
+msgid "Edit direction"
+msgstr "Редагувати напрям"
+
+#: apps/web/templates/web/company_detail.html:104
+msgid "Quick actions"
+msgstr "Швидкі дії"
+
+#: apps/web/templates/web/company_detail.html:108
+msgid "Task board"
+msgstr "Дошка завдань"
+
+#: apps/web/templates/web/company_detail.html:109
+#, python-format
+msgid "%(n)s open"
+msgid_plural "%(n)s open"
+msgstr[0] "%(n)s відкрите"
+msgstr[1] "%(n)s відкриті"
+msgstr[2] "%(n)s відкритих"
+msgstr[3] "%(n)s відкритого"
+
+#: apps/web/templates/web/company_detail.html:109
+#, python-format
+msgid "%(n)s ready to run"
+msgid_plural "%(n)s ready to run"
+msgstr[0] "%(n)s готове до запуску"
+msgstr[1] "%(n)s готові до запуску"
+msgstr[2] "%(n)s готових до запуску"
+msgstr[3] "%(n)s готового до запуску"
+
+#: apps/web/templates/web/company_detail.html:115
+msgid "Weekly scope & agent assignments"
+msgstr "Тижневий обсяг і призначення агентів"
+
+#: apps/web/templates/web/company_detail.html:122
+#, python-format
+msgid "%(n)s overdue"
+msgid_plural "%(n)s overdue"
+msgstr[0] "%(n)s прострочене"
+msgstr[1] "%(n)s прострочені"
+msgstr[2] "%(n)s прострочених"
+msgstr[3] "%(n)s простроченого"
+
+#: apps/web/templates/web/company_detail.html:122
+#, python-format
+msgid "%(n)s due today"
+msgid_plural "%(n)s due today"
+msgstr[0] "%(n)s зі строком сьогодні"
+msgstr[1] "%(n)s зі строком сьогодні"
+msgstr[2] "%(n)s зі строком сьогодні"
+msgstr[3] "%(n)s зі строком сьогодні"
+
+#: apps/web/templates/web/company_detail.html:122
+#, python-format
+msgid "%(n)s scheduled"
+msgid_plural "%(n)s scheduled"
+msgstr[0] "%(n)s заплановане"
+msgstr[1] "%(n)s заплановані"
+msgstr[2] "%(n)s запланованих"
+msgstr[3] "%(n)s запланованого"
+
+#: apps/web/templates/web/company_detail.html:128
+#: apps/web/templates/web/company_direction.html:49
+#: apps/web/templates/web/includes/company_nav.html:40
+msgid "History"
+msgstr "Історія"
+
+#: apps/web/templates/web/company_detail.html:129
+msgid "Direction, planning, task audit log"
+msgstr "Журнал аудиту напряму, планування та завдань"
+
+#: apps/web/templates/web/company_detail.html:134
+msgid "Company readiness"
+msgstr "Готовність компанії"
+
+#: apps/web/templates/web/company_detail.html:135
+msgid ""
+"Best-practice checks with owners — use failures as your control checklist."
+msgstr ""
+"Перевірки найкращих практик із відповідальними — використовуйте невдалі "
+"пункти як контрольний список."
+
+#: apps/web/templates/web/company_detail.html:146
+msgid "Owner:"
+msgstr "Власник:"
+
+#: apps/web/templates/web/company_detail.html:155
+msgid "Agent fleet"
+msgstr "Флот агентів"
+
+#: apps/web/templates/web/company_detail.html:156
+msgid ""
+"Chat with specialists for advice, or ask several agents together to debate a "
+"question."
+msgstr ""
+"Поспілкуйтеся зі спеціалістами або попросіть кількох агентів разом "
+"обговорити запитання."
+
+#: apps/web/templates/web/company_detail.html:160
+#: apps/web/templates/web/company_detail.html:161
+#: apps/web/templates/web/start_agent_panel.html:12
+msgid "Ask multiple agents"
+msgstr "Запитати кількох агентів"
+
+#: apps/web/templates/web/company_detail.html:178
+#: apps/web/templates/web/start_agent_panel.html:45
+msgid "No agents yet. Fleet may still be generating."
+msgstr "Агентів ще немає. Можливо, флот ще формується."
+
+#: apps/web/templates/web/company_detail.html:183
+msgid "Recent agent panels"
+msgstr "Останні панелі агентів"
+
+#: apps/web/templates/web/company_detail.html:199
+msgid "Director discussions"
+msgstr "Обговорення директорів"
+
+#: apps/web/templates/web/company_detail.html:200
+msgid "Start discussion"
+msgstr "Почати обговорення"
+
+#: apps/web/templates/web/company_detail.html:203
+msgid ""
+"Self-Run may auto-select actions — review proposals and the calendar "
+"regularly."
+msgstr ""
+"Автономний режим може автоматично вибирати дії — регулярно переглядайте "
+"пропозиції та календар."
+
+#: apps/web/templates/web/company_detail.html:203
+msgid "Select actions you agree with, then schedule them on the calendar."
+msgstr "Виберіть дії, з якими згодні, а потім заплануйте їх у календарі."
+
+#: apps/web/templates/web/company_detail.html:207
+#, python-format
+msgid "%(n)s discussion waiting for your selection."
+msgid_plural "%(n)s discussions waiting for your selection."
+msgstr[0] "%(n)s обговорення очікує вашого вибору."
+msgstr[1] "%(n)s обговорення очікують вашого вибору."
+msgstr[2] "%(n)s обговорень очікують вашого вибору."
+msgstr[3] "%(n)s обговорення очікують вашого вибору."
+
+#: apps/web/templates/web/company_detail.html:227
+msgid "Interrupt"
+msgstr "Перервати"
+
+#: apps/web/templates/web/company_detail.html:232
+msgid "No discussions yet. Start one for director recommendations."
+msgstr ""
+"Обговорень ще немає. Почніть одне, щоб отримати рекомендації директорів."
+
+#: apps/web/templates/web/company_detail.html:239
+msgid "Human team"
+msgstr "Команда людей"
+
+#: apps/web/templates/web/company_detail.html:240
+msgid "Founders, assistants, QA, marketing alongside AI agents."
+msgstr "Засновники, асистенти, QA і маркетинг поруч із ШІ-агентами."
+
+#: apps/web/templates/web/company_detail.html:248
+msgid "No human team members yet."
+msgstr "Людей у команді ще немає."
+
+#: apps/web/templates/web/company_detail.html:254
+#: apps/web/templates/web/user_list.html:23
+msgid "Name"
+msgstr "Ім’я"
+
+#: apps/web/templates/web/company_detail.html:258
+msgid "Role"
+msgstr "Роль"
+
+#: apps/web/templates/web/company_detail.html:266
+msgid "Email (optional)"
+msgstr "Електронна пошта (необов’язково)"
+
+#: apps/web/templates/web/company_detail.html:269
+msgid "Add member"
+msgstr "Додати учасника"
+
+#: apps/web/templates/web/company_detail.html:276
+msgid "Toggle full original idea text"
+msgstr "Показати або сховати повний текст початкової ідеї"
+
+#: apps/web/templates/web/company_detail.html:279
+msgid "Original idea"
+msgstr "Початкова ідея"
+
+#: apps/web/templates/web/company_detail.html:283
+msgid "Read more"
+msgstr "Читати далі"
+
+#: apps/web/templates/web/company_detail.html:284
+msgid "Show less"
+msgstr "Згорнути"
+
+#: apps/web/templates/web/company_direction.html:4
+#, python-format
+msgid "Direction - %(name)s"
+msgstr "Напрям - %(name)s"
+
+#: apps/web/templates/web/company_direction.html:12
+msgid ""
+"Agree or clarify with founders before weekly planning. KPIs on Overview "
+"should align with this statement."
+msgstr ""
+"Узгодьте або уточніть із засновниками до щотижневого планування. KPI в "
+"огляді мають відповідати цьому формулюванню."
+
+#: apps/web/templates/web/company_direction.html:17
+msgid "Pipeline KPIs to align with"
+msgstr "KPI конвеєра для узгодження"
+
+#: apps/web/templates/web/company_direction.html:30
+msgid "Where is the company heading?"
+msgstr "Куди рухається компанія?"
+
+#: apps/web/templates/web/company_direction.html:32
+msgid "Goals, market focus, priorities for the next quarter…"
+msgstr "Цілі, фокус ринку, пріоритети на наступний квартал…"
+
+#: apps/web/templates/web/company_direction.html:34
+msgid "Save direction"
+msgstr "Зберегти напрям"
+
+#: apps/web/templates/web/company_direction.html:41
+msgid "Founders have reviewed and agree with this direction?"
+msgstr "Засновники переглянули цей напрям і згодні з ним?"
+
+#: apps/web/templates/web/company_direction.html:42
+msgid "Mark as founder-verified"
+msgstr "Позначити як підтверджений засновниками"
+
+#: apps/web/templates/web/company_direction.html:45
+#, python-format
+msgid "✓ Founder-verified on %(verified_at)s"
+msgstr "✓ Підтверджено засновниками %(verified_at)s"
+
+#: apps/web/templates/web/company_direction.html:54
+msgid "active"
+msgstr "активний"
+
+#: apps/web/templates/web/company_direction.html:55
+#: apps/web/templates/web/company_planning.html:30
+msgid "verified"
+msgstr "підтверджено"
+
+#: apps/web/templates/web/company_history.html:4
+#, python-format
+msgid "History - %(name)s"
+msgstr "Історія - %(name)s"
+
+#: apps/web/templates/web/company_history.html:12
+msgid "Company history"
+msgstr "Історія компанії"
+
+#: apps/web/templates/web/company_history.html:13
+msgid "Audit log of direction, planning, tasks, and escalations."
+msgstr "Журнал аудиту напряму, планування, завдань і ескалацій."
+
+#: apps/web/templates/web/company_history.html:17
+msgid "Planning context preview (high-level)"
+msgstr "Попередній перегляд контексту планування (загальний рівень)"
+
+#: apps/web/templates/web/company_history.html:21
+msgid "Company timeline"
+msgstr "Хронологія компанії"
+
+#: apps/web/templates/web/company_history.html:29
+msgid "View task"
+msgstr "Переглянути завдання"
+
+#: apps/web/templates/web/company_history.html:33
+msgid "No history yet."
+msgstr "Історії ще немає."
+
+#: apps/web/templates/web/company_list.html:8
+msgid "What you can do with a company"
+msgstr "Що можна робити з компанією"
+
+#: apps/web/templates/web/company_list.html:9
+msgid ""
+"Open a company to chat with agents, run director discussions, select "
+"actions, and manage the calendar. Companies are created after you accept a "
+"succeeded idea and click Start Developing."
+msgstr ""
+"Відкрийте компанію, щоб спілкуватися з агентами, проводити обговорення "
+"директорів, вибирати дії та керувати календарем. Компанії створюються після "
+"того, як ви приймаєте успішну ідею й натискаєте «Почати розробку»."
+
+#: apps/web/templates/web/company_list.html:13
+msgid "All Companies"
+msgstr "Усі компанії"
+
+#: apps/web/templates/web/company_list.html:14
+msgid "← Back to Ideas"
+msgstr "← Назад до ідей"
+
+#: apps/web/templates/web/company_list.html:23
+#: apps/web/templates/web/my_tasks.html:51
+msgid "Company"
+msgstr "Компанія"
+
+#: apps/web/templates/web/company_list.html:24
+msgid "Idea"
+msgstr "Ідея"
+
+#: apps/web/templates/web/company_list.html:25
+msgid "Agents"
+msgstr "Агенти"
+
+#: apps/web/templates/web/company_list.html:26
+#: apps/web/templates/web/company_task_detail.html:38
+#: apps/web/templates/web/company_task_detail.html:238
+#: apps/web/templates/web/home.html:58 apps/web/templates/web/my_tasks.html:31
+#: apps/web/templates/web/my_tasks.html:52
+#: apps/web/templates/web/user_list.html:25
+msgid "Status"
+msgstr "Статус"
+
+#: apps/web/templates/web/company_list.html:27
+#: apps/web/templates/web/home.html:60
+#: apps/web/templates/web/idea_detail.html:37
+msgid "Created"
+msgstr "Створено"
+
+#: apps/web/templates/web/company_list.html:28
+#: apps/web/templates/web/home.html:61 apps/web/templates/web/my_tasks.html:54
+#: apps/web/templates/web/user_list.html:26
+msgid "Actions"
+msgstr "Дії"
+
+#: apps/web/templates/web/company_list.html:40
+#, python-format
+msgid "%(n)s agent"
+msgid_plural "%(n)s agents"
+msgstr[0] "%(n)s агент"
+msgstr[1] "%(n)s агенти"
+msgstr[2] "%(n)s агентів"
+msgstr[3] "%(n)s агента"
+
+#: apps/web/templates/web/company_list.html:49
+msgid "Self-run: agents select, schedule, execute"
+msgstr "Автономно: агенти вибирають, планують і виконують"
+
+#: apps/web/templates/web/company_list.html:54
+#: apps/web/templates/web/my_tasks.html:76
+msgid "Open"
+msgstr "Відкрити"
+
+#: apps/web/templates/web/company_list.html:61
+msgid ""
+"No companies linked to your account yet. Ask an administrator to connect "
+"your user to a company human."
+msgstr ""
+"До вашого облікового запису ще не прив’язано компаній. Попросіть "
+"адміністратора пов’язати вашого користувача з людиною компанії."
+
+#: apps/web/templates/web/company_list.html:63
+msgid "No companies yet. Accept an idea and click"
+msgstr "Компаній ще немає. Прийміть ідею й натисніть"
+
+#: apps/web/templates/web/company_list.html:63
+#: apps/web/templates/web/idea_detail.html:62
+msgid "Start Developing"
+msgstr "Почати розробку"
+
+#: apps/web/templates/web/company_list.html:63
+msgid "to create your first company."
+msgstr ", щоб створити першу компанію."
+
+#: apps/web/templates/web/company_list.html:64
+msgid "View ideas"
+msgstr "Переглянути ідеї"
+
+#: apps/web/templates/web/company_planning.html:5
+#, python-format
+msgid "Planning - %(name)s"
+msgstr "Планування - %(name)s"
+
+#: apps/web/templates/web/company_planning.html:8
+msgid "Weekly planning"
+msgstr "Щотижневе планування"
+
+#: apps/web/templates/web/company_planning.html:9
+msgid ""
+"Run planning each Monday or anytime you need new task scope. The planner "
+"uses direction, pipeline KPIs, completed results, and open work summaries. "
+"Review tasks on the Tasks tab and run agent work when ready."
+msgstr ""
+"Запускайте планування щопонеділка або будь-коли, коли потрібен новий обсяг "
+"завдань. Планувальник використовує напрям, KPI конвеєра, результати "
+"виконаної роботи та підсумки відкритих завдань. Переглядайте завдання на "
+"вкладці «Завдання» і запускайте роботу агентів, коли будете готові."
+
+#: apps/web/templates/web/company_planning.html:18
+#: apps/web/templates/web/company_planning_detail.html:11
+msgid "Planning sessions"
+msgstr "Сесії планування"
+
+#: apps/web/templates/web/company_planning.html:19
+#, python-format
+msgid "Week of %(week)s"
+msgstr "Тиждень від %(week)s"
+
+#: apps/web/templates/web/company_planning.html:23
+msgid "Start planning now"
+msgstr "Почати планування зараз"
+
+#: apps/web/templates/web/company_planning.html:29
+msgid "Active direction"
+msgstr "Активний напрям"
+
+#: apps/web/templates/web/company_planning.html:30
+msgid "draft"
+msgstr "чернетка"
+
+#: apps/web/templates/web/company_planning.html:36
+msgid "with founders before planning."
+msgstr "із засновниками до планування."
+
+#: apps/web/templates/web/company_planning.html:42
+msgid "KPIs guiding this plan"
+msgstr "KPI, що спрямовують цей план"
+
+#: apps/web/templates/web/company_planning.html:66
+msgid "No planning sessions yet."
+msgstr "Сесій планування ще немає."
+
+#: apps/web/templates/web/company_planning.html:70
+msgid "Automated via"
+msgstr "Автоматично через"
+
+#: apps/web/templates/web/company_planning.html:70
+msgid "(Mondays) or"
+msgstr "(понеділки) або"
+
+#: apps/web/templates/web/company_planning_detail.html:4
+#, python-format
+msgid "Planning session - %(name)s"
+msgstr "Сесія планування - %(name)s"
+
+#: apps/web/templates/web/company_planning_detail.html:12
+msgid "Planning session"
+msgstr "Сесія планування"
+
+#: apps/web/templates/web/company_planning_detail.html:14
+msgid "week"
+msgstr "тиждень"
+
+#: apps/web/templates/web/company_planning_detail.html:21
+msgid "Planning in progress… this page will refresh when complete."
+msgstr "Планування триває… сторінка оновиться після завершення."
+
+#: apps/web/templates/web/company_planning_detail.html:44
+msgid "Summary"
+msgstr "Підсумок"
+
+#: apps/web/templates/web/company_planning_detail.html:51
+#, python-format
+msgid "Tasks (%(n)s)"
+msgstr "Завдання (%(n)s)"
+
+#: apps/web/templates/web/company_planning_detail.html:52
+msgid "Open task board →"
+msgstr "Відкрити дошку завдань →"
+
+#: apps/web/templates/web/company_planning_detail.html:60
+msgid "Depends:"
+msgstr "Залежить від:"
+
+#: apps/web/templates/web/company_planning_detail.html:62
+#: apps/web/templates/web/company_tasks.html:113
+msgid "human"
+msgstr "людина"
+
+#: apps/web/templates/web/company_planning_detail.html:66
+msgid "No tasks were generated."
+msgstr "Завдань не сформовано."
+
+#: apps/web/templates/web/company_report_detail.html:10
+#: apps/web/templates/web/company_report_new.html:10
+#: apps/web/templates/web/company_reports.html:4
+#: apps/web/templates/web/includes/company_nav.html:35
+msgid "Reports"
+msgstr "Звіти"
+
+#: apps/web/templates/web/company_report_detail.html:18
+msgid "This report is soft-deleted. Admins can restore it."
+msgstr "Цей звіт позначено як видалений. Адміністратори можуть його відновити."
+
+#: apps/web/templates/web/company_report_detail.html:25
+msgid "Research is running. This page refreshes when the report is ready."
+msgstr "Дослідження виконується. Сторінка оновиться, коли звіт буде готовий."
+
+#: apps/web/templates/web/company_report_detail.html:30
+msgid "Report generation failed."
+msgstr "Не вдалося сформувати звіт."
+
+#: apps/web/templates/web/company_report_detail.html:38
+msgid "Executive summary"
+msgstr "Короткий підсумок"
+
+#: apps/web/templates/web/company_report_detail.html:41
+msgid "Confidence:"
+msgstr "Впевненість:"
+
+#: apps/web/templates/web/company_report_detail.html:48
+msgid "Findings"
+msgstr "Висновки"
+
+#: apps/web/templates/web/company_report_detail.html:57
+msgid "Full report"
+msgstr "Повний звіт"
+
+#: apps/web/templates/web/company_report_detail.html:64
+msgid "Sources"
+msgstr "Джерела"
+
+#: apps/web/templates/web/company_report_detail.html:82
+msgid "Limitations"
+msgstr "Обмеження"
+
+#: apps/web/templates/web/company_report_detail.html:88
+msgid "Files"
+msgstr "Файли"
+
+#: apps/web/templates/web/company_report_detail.html:97
+msgid "No files on this report yet."
+msgstr "До цього звіту ще немає файлів."
+
+#: apps/web/templates/web/company_report_detail.html:104
+msgid "Download report"
+msgstr "Завантажити звіт"
+
+#: apps/web/templates/web/company_report_detail.html:107
+msgid "Rerun"
+msgstr "Повторити"
+
+#: apps/web/templates/web/company_report_detail.html:110
+#: apps/web/templates/web/company_task_detail.html:152
+#: apps/web/templates/web/home.html:89
+#: apps/web/templates/web/idea_detail.html:99
+msgid "Delete"
+msgstr "Видалити"
+
+#: apps/web/templates/web/company_report_detail.html:116
+#: apps/web/templates/web/company_task_detail.html:158
+msgid "Restore"
+msgstr "Відновити"
+
+#: apps/web/templates/web/company_report_new.html:4
+#: apps/web/templates/web/company_reports.html:17
+msgid "New report"
+msgstr "Новий звіт"
+
+#: apps/web/templates/web/company_report_new.html:13
+msgid "Request an analytics report"
+msgstr "Запитати аналітичний звіт"
+
+#: apps/web/templates/web/company_report_new.html:14
+msgid ""
+"Upload data, search the internet, or do both. The finished report is saved "
+"in company history and object storage."
+msgstr ""
+"Завантажте дані, виконайте пошук в інтернеті або зробіть і те, і інше. "
+"Готовий звіт зберігається в історії компанії та в об’єктному сховищі."
+
+#: apps/web/templates/web/company_report_new.html:24
+msgid "Optional short title"
+msgstr "Коротка назва (необов’язково)"
+
+#: apps/web/templates/web/company_report_new.html:27
+msgid "Direction or question"
+msgstr "Напрям або запитання"
+
+#: apps/web/templates/web/company_report_new.html:29
+msgid "e.g. Compare CRM pricing for 20-person sales teams in North America"
+msgstr ""
+"наприклад: Порівняти ціни CRM для відділів продажів із 20 осіб у Північній "
+"Америці"
+
+#: apps/web/templates/web/company_report_new.html:32
+msgid "Notes for the analyst"
+msgstr "Нотатки для аналітика"
+
+#: apps/web/templates/web/company_report_new.html:34
+msgid "Audience, constraints, or columns to focus on"
+msgstr "Аудиторія, обмеження або стовпці, на яких варто зосередитися"
+
+#: apps/web/templates/web/company_report_new.html:37
+msgid "Data files"
+msgstr "Файли даних"
+
+#: apps/web/templates/web/company_report_new.html:41
+msgid "Up to 8 files, 10 MB each. PDF, CSV, JSON, text, and images."
+msgstr "До 8 файлів, по 10 МБ кожен. PDF, CSV, JSON, текст і зображення."
+
+#: apps/web/templates/web/company_report_new.html:46
+msgid "Search the internet for current sources"
+msgstr "Шукати в інтернеті актуальні джерела"
+
+#: apps/web/templates/web/company_report_new.html:48
+msgid "Generate report"
+msgstr "Сформувати звіт"
+
+#: apps/web/templates/web/company_reports.html:13
+#: apps/web/templates/web/company_reports.html:34
+msgid "Analytics reports"
+msgstr "Аналітичні звіти"
+
+#: apps/web/templates/web/company_reports.html:14
+msgid ""
+"Request a report from uploaded data, internet search, or both. History is "
+"kept for this company."
+msgstr ""
+"Запитайте звіт на основі завантажених даних, пошуку в інтернеті або обох "
+"джерел. Історія зберігається для цієї компанії."
+
+#: apps/web/templates/web/company_reports.html:23
+msgid ""
+"Internet search needs the <code class=\"text-xs\">ddgs</code> package. You "
+"can still upload data files."
+msgstr ""
+"Для пошуку в інтернеті потрібен пакет <code class=\"text-xs\">ddgs</code>. "
+"Файли даних усе одно можна завантажити."
+
+#: apps/web/templates/web/company_reports.html:30
+msgid "Deleted reports"
+msgstr "Видалені звіти"
+
+#: apps/web/templates/web/company_reports.html:52
+msgid "No reports yet. Request one with a direction and optional data files."
+msgstr ""
+"Звітів ще немає. Запитайте звіт із напрямом і за бажанням файлами даних."
+
+#: apps/web/templates/web/company_task_detail.html:15
+msgid ""
+"This task is soft-deleted. Admins can restore it. Files and consortium "
+"records are kept."
+msgstr ""
+"Це завдання позначено як видалене. Адміністратори можуть його відновити. "
+"Файли та записи консорціуму зберігаються."
+
+#: apps/web/templates/web/company_task_detail.html:20
+msgid "Automatic execution:"
+msgstr "Автоматичне виконання:"
+
+#: apps/web/templates/web/company_task_detail.html:24
+msgid "Eligible for agent execution on the ticker or"
+msgstr "Можна виконати агентом за розкладом тікера або"
+
+#: apps/web/templates/web/company_task_detail.html:24
+#: apps/web/templates/web/company_tasks.html:23
+#: apps/web/templates/web/company_tasks.html:25
+msgid "Run agent tasks now"
+msgstr "Запустити завдання агентів зараз"
+
+#: apps/web/templates/web/company_task_detail.html:31
+msgid "Update task"
+msgstr "Оновити завдання"
+
+#: apps/web/templates/web/company_task_detail.html:33
+msgid "You do not have permission to update this task."
+msgstr "У вас немає дозволу оновлювати це завдання."
+
+#: apps/web/templates/web/company_task_detail.html:46
+msgid "(0–100)"
+msgstr "(0–100)"
+
+#: apps/web/templates/web/company_task_detail.html:51
+msgid "Assign to agent"
+msgstr "Призначити агенту"
+
+#: apps/web/templates/web/company_task_detail.html:60
+msgid "Assign to human"
+msgstr "Призначити людині"
+
+#: apps/web/templates/web/company_task_detail.html:70
+msgid "Result summary (for next planning)"
+msgstr "Підсумок результату (для наступного планування)"
+
+#: apps/web/templates/web/company_task_detail.html:71
+msgid "Outcome for next planning…"
+msgstr "Результат для наступного планування…"
+
+#: apps/web/templates/web/company_task_detail.html:74
+msgid "Result notes / links"
+msgstr "Нотатки / посилання щодо результату"
+
+#: apps/web/templates/web/company_task_detail.html:77
+#: apps/web/templates/web/user_form.html:33
+msgid "Save changes"
+msgstr "Зберегти зміни"
+
+#: apps/web/templates/web/company_task_detail.html:83
+msgid "Agent cannot complete this task?"
+msgstr "Агент не може виконати це завдання?"
+
+#: apps/web/templates/web/company_task_detail.html:84
+msgid "Escalate to human"
+msgstr "Передати людині"
+
+#: apps/web/templates/web/company_task_detail.html:91
+msgid "Dependencies"
+msgstr "Залежності"
+
+#: apps/web/templates/web/company_task_detail.html:102
+msgid "No prerequisites."
+msgstr "Передумов немає."
+
+#: apps/web/templates/web/company_task_detail.html:105
+msgid "Blocks"
+msgstr "Блокує"
+
+#: apps/web/templates/web/company_task_detail.html:114
+msgid "From planning"
+msgstr "З планування"
+
+#: apps/web/templates/web/company_task_detail.html:116
+msgid "Back to task board"
+msgstr "Назад до дошки завдань"
+
+#: apps/web/templates/web/company_task_detail.html:121
+msgid "Task files"
+msgstr "Файли завдання"
+
+#: apps/web/templates/web/company_task_detail.html:122
+msgid ""
+"Uploads and agent-created files are stored under this company path — keys "
+"include the company id and slug."
+msgstr ""
+"Завантажені та створені агентами файли зберігаються за шляхом цієї компанії "
+"— ключі містять ідентифікатор і slug компанії."
+
+#: apps/web/templates/web/company_task_detail.html:122
+msgid "Uploads and agent-created files are stored under this company path."
+msgstr ""
+"Завантажені та створені агентами файли зберігаються за шляхом цієї компанії."
+
+#: apps/web/templates/web/company_task_detail.html:128
+msgid "Add file"
+msgstr "Додати файл"
+
+#: apps/web/templates/web/company_task_detail.html:129
+msgid "Upload a file to this task"
+msgstr "Завантажити файл до цього завдання"
+
+#: apps/web/templates/web/company_task_detail.html:131
+msgid "Upload"
+msgstr "Завантажити"
+
+#: apps/web/templates/web/company_task_detail.html:142
+msgid "bytes"
+msgstr "байт"
+
+#: apps/web/templates/web/company_task_detail.html:144
+msgid "deleted"
+msgstr "видалено"
+
+#: apps/web/templates/web/company_task_detail.html:166
+msgid "No files on this task yet."
+msgstr "До цього завдання ще немає файлів."
+
+#: apps/web/templates/web/company_task_detail.html:171
+msgid "Agent consortium and technical runs"
+msgstr "Консорціум агентів і технічні запуски"
+
+#: apps/web/templates/web/company_task_detail.html:179
+msgid "lead"
+msgstr "ведучий"
+
+#: apps/web/templates/web/company_task_detail.html:184
+msgid "Agents involved"
+msgstr "Залучені агенти"
+
+#: apps/web/templates/web/company_task_detail.html:189
+msgid "Removed agent"
+msgstr "Видалений агент"
+
+#: apps/web/templates/web/company_task_detail.html:197
+#: apps/web/templates/web/company_task_detail.html:256
+msgid "System prompt"
+msgstr "Системний промпт"
+
+#: apps/web/templates/web/company_task_detail.html:206
+msgid "Discussion"
+msgstr "Обговорення"
+
+#: apps/web/templates/web/company_task_detail.html:217
+msgid "Synthesis:"
+msgstr "Синтез:"
+
+#: apps/web/templates/web/company_task_detail.html:223
+msgid "No consortium has been convened for this task yet."
+msgstr "Для цього завдання консорціум ще не скликано."
+
+#: apps/web/templates/web/company_task_detail.html:227
+msgid "LLM runs"
+msgstr "Запуски LLM"
+
+#: apps/web/templates/web/company_task_detail.html:232
+msgid "Purpose"
+msgstr "Призначення"
+
+#: apps/web/templates/web/company_task_detail.html:234
+#: apps/web/templates/web/llm_settings.html:91
+#: apps/web/templates/web/llm_settings.html:101
+#: apps/web/templates/web/new_idea.html:60
+msgid "Model"
+msgstr "Модель"
+
+#: apps/web/templates/web/company_task_detail.html:235
+msgid "Tokens"
+msgstr "Токени"
+
+#: apps/web/templates/web/company_task_detail.html:237
+msgid "Duration"
+msgstr "Тривалість"
+
+#: apps/web/templates/web/company_task_detail.html:249
+msgid "ms"
+msgstr "мс"
+
+#: apps/web/templates/web/company_task_detail.html:255
+msgid "Prompts and output"
+msgstr "Промпти та результат"
+
+#: apps/web/templates/web/company_task_detail.html:258
+msgid "User prompt"
+msgstr "Промпт користувача"
+
+#: apps/web/templates/web/company_task_detail.html:261
+msgid "Output"
+msgstr "Результат"
+
+#: apps/web/templates/web/company_task_detail.html:278
+msgid "Delete task"
+msgstr "Видалити завдання"
+
+#: apps/web/templates/web/company_task_detail.html:284
+msgid "Restore task"
+msgstr "Відновити завдання"
+
+#: apps/web/templates/web/company_tasks.html:5
+#, python-format
+msgid "Tasks - %(name)s"
+msgstr "Завдання - %(name)s"
+
+#: apps/web/templates/web/company_tasks.html:8
+msgid "Task board — run and control work"
+msgstr "Дошка завдань — запуск і контроль роботи"
+
+#: apps/web/templates/web/company_tasks.html:9
+msgid ""
+"Agent tasks run on the hourly ticker or via Run agent tasks now when To Do, "
+"assigned to AI, and unblocked. Starting a task sets its due date to today so "
+"you are never blocked by an old plan date. Human-assigned tasks must be "
+"updated on the task page. Metrics above use the same names as planning and "
+"the ticker logs."
+msgstr ""
+"Завдання агентів запускаються щогодинним тікером або кнопкою «Запустити "
+"завдання агентів зараз», якщо вони в статусі «До виконання», призначені ШІ й "
+"не заблоковані. Під час запуску строк завдання встановлюється на сьогодні, "
+"тож стара дата плану не блокує роботу. Завдання, призначені людям, "
+"оновлюються на сторінці завдання. Метрики вище використовують ті самі назви, "
+"що й планування та журнали тікера."
+
+#: apps/web/templates/web/company_tasks.html:24
+msgid "No eligible agent tasks — see hints on each row"
+msgstr ""
+"Немає завдань агентів, які можна запустити — дивіться підказки в кожному "
+"рядку"
+
+#: apps/web/templates/web/company_tasks.html:24
+#, python-format
+msgid "Run up to %(n)s eligible task(s)"
+msgstr "Запустити до %(n)s доступних завдань"
+
+#: apps/web/templates/web/company_tasks.html:28
+msgid "Start planning"
+msgstr "Почати планування"
+
+#: apps/web/templates/web/company_tasks.html:33
+msgid "Start market investigation"
+msgstr "Почати дослідження ринку"
+
+#: apps/web/templates/web/company_tasks.html:36
+msgid "Market investigation"
+msgstr "Дослідження ринку"
+
+#: apps/web/templates/web/company_tasks.html:38
+msgid "e.g. B2B project management SaaS competitors"
+msgstr "наприклад: конкуренти B2B SaaS для управління проєктами"
+
+#: apps/web/templates/web/company_tasks.html:41
+msgid "Investigation topic"
+msgstr "Тема дослідження"
+
+#: apps/web/templates/web/company_tasks.html:45
+msgid "Creates 3 agent web-research tasks and 1 synthesis task"
+msgstr "Створює 3 завдання вебдослідження агентів і 1 завдання синтезу"
+
+#: apps/web/templates/web/company_tasks.html:46
+msgid "Start investigation"
+msgstr "Почати дослідження"
+
+#: apps/web/templates/web/company_tasks.html:53
+msgid "Web search requires"
+msgstr "Для вебпошуку потрібен"
+
+#: apps/web/templates/web/company_tasks.html:53
+msgid "or"
+msgstr "або"
+
+#: apps/web/templates/web/company_tasks.html:53
+msgid "(pip install ddgs). Research tasks will note if search is unavailable."
+msgstr ""
+"(pip install ddgs). Завдання дослідження повідомлять, якщо пошук недоступний."
+
+#: apps/web/templates/web/company_tasks.html:57
+msgid "Filter by status"
+msgstr "Фільтр за статусом"
+
+#: apps/web/templates/web/company_tasks.html:59
+#: apps/web/templates/web/my_tasks.html:33
+msgid "All"
+msgstr "Усі"
+
+#: apps/web/templates/web/company_tasks.html:66
+msgid "Deleted"
+msgstr "Видалені"
+
+#: apps/web/templates/web/company_tasks.html:70
+msgid "Company tasks"
+msgstr "Завдання компанії"
+
+#: apps/web/templates/web/company_tasks.html:79
+msgid "Synthesis"
+msgstr "Синтез"
+
+#: apps/web/templates/web/company_tasks.html:84
+msgid "Not auto-runnable:"
+msgstr "Не запускається автоматично:"
+
+#: apps/web/templates/web/company_tasks.html:89
+msgid "Depends on:"
+msgstr "Залежить від:"
+
+#: apps/web/templates/web/company_tasks.html:93
+#: apps/web/templates/web/includes/company_metrics.html:27
+msgid "blocked"
+msgstr "заблоковано"
+
+#: apps/web/templates/web/company_tasks.html:97
+msgid "Result:"
+msgstr "Результат:"
+
+#: apps/web/templates/web/company_tasks.html:108
+msgid "Task progress"
+msgstr "Прогрес завдання"
+
+#: apps/web/templates/web/company_tasks.html:112
+msgid "AI"
+msgstr "ШІ"
+
+#: apps/web/templates/web/company_tasks.html:115
+msgid "escalated"
+msgstr "передано людині"
+
+#: apps/web/templates/web/company_tasks.html:117
+#, python-format
+msgid "Due %(due)s"
+msgstr "Строк %(due)s"
+
+#: apps/web/templates/web/company_tasks.html:118
+msgid "Edit / control →"
+msgstr "Редагувати / керувати →"
+
+#: apps/web/templates/web/company_tasks.html:124
+msgid "No tasks yet."
+msgstr "Завдань ще немає."
+
+#: apps/web/templates/web/company_tasks.html:124
+msgid "Run a planning session"
+msgstr "Запустіть сесію планування"
+
+#: apps/web/templates/web/company_tasks.html:124
+msgid "to generate weekly scope aligned with your KPIs."
+msgstr ", щоб сформувати тижневий обсяг відповідно до ваших KPI."
+
+#: apps/web/templates/web/delete_confirm.html:4
+#, python-format
+msgid "Confirm Delete - %(title)s"
+msgstr "Підтвердження видалення - %(title)s"
+
+#: apps/web/templates/web/delete_confirm.html:9
+msgid "Delete request?"
+msgstr "Видалити запит?"
+
+#: apps/web/templates/web/delete_confirm.html:11
+#, python-format
+msgid "Are you sure you want to delete <strong>%(title)s</strong>?"
+msgstr "Ви впевнені, що хочете видалити <strong>%(title)s</strong>?"
+
+#: apps/web/templates/web/delete_confirm.html:12
+msgid "All agent runs and conclusions will be permanently removed."
+msgstr "Усі запуски агентів і висновки буде видалено назавжди."
+
+#: apps/web/templates/web/delete_confirm.html:18
+msgid "Yes, delete"
+msgstr "Так, видалити"
+
+#: apps/web/templates/web/delete_confirm.html:22
+#: apps/web/templates/web/new_idea.html:106
+msgid "Cancel"
+msgstr "Скасувати"
+
+#: apps/web/templates/web/discussion_detail.html:9
+msgid "Discussion in progress"
+msgstr "Обговорення триває"
+
+#: apps/web/templates/web/discussion_detail.html:10
+msgid ""
+"Directors are debating this topic. This page refreshes automatically when "
+"messages or action proposals appear. Use Interrupt & Re-run only if the "
+"discussion is stuck or you want a fresh debate."
+msgstr ""
+"Директори обговорюють цю тему. Сторінка оновлюється автоматично, коли "
+"з’являються повідомлення або пропозиції дій. Використовуйте «Перервати й "
+"повторити» лише якщо обговорення зависло або потрібна нова дискусія."
+
+#: apps/web/templates/web/discussion_detail.html:13
+msgid "Your turn — review proposals"
+msgstr "Ваша черга — перегляньте пропозиції"
+
+#: apps/web/templates/web/discussion_detail.html:14
+msgid ""
+"There is no separate confirm/reject for the discussion itself. For each "
+"action below, click Select or Reject. When every proposal is decided, the "
+"discussion moves to Completed. Use Schedule selected to put approved actions "
+"on the calendar."
+msgstr ""
+"Окремого підтвердження чи відхилення самого обговорення немає. Для кожної "
+"дії нижче натисніть «Вибрати» або «Відхилити». Коли рішення ухвалено щодо "
+"кожної пропозиції, обговорення переходить у статус «Завершено». "
+"Скористайтеся «Запланувати вибрані», щоб додати затверджені дії до календаря."
+
+#: apps/web/templates/web/discussion_detail.html:17
+msgid "Discussion completed"
+msgstr "Обговорення завершено"
+
+#: apps/web/templates/web/discussion_detail.html:18
+msgid ""
+"Selected actions should appear on the calendar. Open Calendar from the "
+"company page to track progress, or start a new discussion for the next topic."
+msgstr ""
+"Вибрані дії мають з’явитися в календарі. Відкрийте «Календар» на сторінці "
+"компанії, щоб стежити за прогресом, або почніть нове обговорення наступної "
+"теми."
+
+#: apps/web/templates/web/discussion_detail.html:22
+msgid ""
+"Fix the issue described below (directors, LLM config, or server logs), then "
+"click Re-run to start the discussion again."
+msgstr ""
+"Усуньте проблему, описану нижче (директори, конфігурація LLM або журнали "
+"сервера), а потім натисніть «Повторити», щоб знову почати обговорення."
+
+#: apps/web/templates/web/discussion_detail.html:42
+msgid "Interrupt and re-run discussion"
+msgstr "Перервати й повторно запустити обговорення"
+
+#: apps/web/templates/web/discussion_detail.html:42
+msgid "Re-run discussion"
+msgstr "Повторити обговорення"
+
+#: apps/web/templates/web/discussion_detail.html:50
+msgid "Discussion failed"
+msgstr "Обговорення не вдалося"
+
+#: apps/web/templates/web/discussion_detail.html:51
+msgid ""
+"The director discussion could not complete. This may be due to no directors "
+"in the company, provider configuration, or LLM errors. Check server logs."
+msgstr ""
+"Обговорення директорів не вдалося завершити. Причиною можуть бути "
+"відсутність директорів у компанії, налаштування постачальника або помилки "
+"LLM. Перевірте журнали сервера."
+
+#: apps/web/templates/web/discussion_detail.html:57
+msgid "Director Messages"
+msgstr "Повідомлення директорів"
+
+#: apps/web/templates/web/discussion_detail.html:68
+msgid "No messages yet. Directors are thinking…"
+msgstr "Повідомлень ще немає. Директори обмірковують…"
+
+#: apps/web/templates/web/discussion_detail.html:77
+msgid "Action Proposals"
+msgstr "Пропозиції дій"
+
+#: apps/web/templates/web/discussion_detail.html:78
+msgid ""
+"You are the owner — <strong>Select</strong> actions to approve, "
+"<strong>Reject</strong> ones you will not pursue, then <strong>Schedule "
+"selected</strong> to plan them on the calendar."
+msgstr ""
+"Ви власник — <strong>Виберіть</strong> дії, які затверджуєте, "
+"<strong>Відхиліть</strong> ті, яких не будете виконувати, а потім натисніть "
+"<strong>Запланувати вибрані</strong>, щоб додати їх до календаря."
+
+#: apps/web/templates/web/discussion_detail.html:84
+#, python-format
+msgid "Schedule %(n)s selected action on the calendar"
+msgid_plural "Schedule %(n)s selected actions on the calendar"
+msgstr[0] "Запланувати %(n)s вибрану дію в календарі"
+msgstr[1] "Запланувати %(n)s вибрані дії в календарі"
+msgstr[2] "Запланувати %(n)s вибраних дій у календарі"
+msgstr[3] "Запланувати %(n)s вибраної дії в календарі"
+
+#: apps/web/templates/web/discussion_detail.html:85
+#, python-format
+msgid "Schedule selected (%(count)s)"
+msgstr "Запланувати вибрані (%(count)s)"
+
+#: apps/web/templates/web/discussion_detail.html:97
+msgid "Rationale:"
+msgstr "Обґрунтування:"
+
+#: apps/web/templates/web/discussion_detail.html:99
+#, python-format
+msgid "Proposed by %(name)s"
+msgstr "Запропонував %(name)s"
+
+#: apps/web/templates/web/discussion_detail.html:107
+msgid "Select again"
+msgstr "Вибрати знову"
+
+#: apps/web/templates/web/discussion_detail.html:107
+msgid "Select"
+msgstr "Вибрати"
+
+#: apps/web/templates/web/discussion_detail.html:116
+#, python-format
+msgid "Reject selected action %(action_type)s"
+msgstr "Відхилити вибрану дію %(action_type)s"
+
+#: apps/web/templates/web/discussion_detail.html:124
+msgid "Schedule"
+msgstr "Запланувати"
+
+#: apps/web/templates/web/discussion_detail.html:144
+msgid "Waiting for action proposals…"
+msgstr "Очікуємо пропозицій дій…"
+
+#: apps/web/templates/web/discussion_detail.html:145
+msgid "No actions were proposed by directors."
+msgstr "Директори не запропонували жодних дій."
+
+#: apps/web/templates/web/discussion_detail.html:146
+msgid "No actions in this discussion."
+msgstr "У цьому обговоренні немає дій."
+
+#: apps/web/templates/web/discussion_detail.html:155
+msgid ""
+"Reject this selected action? It will be removed from your approved list and "
+"any linked calendar entry that is not yet done."
+msgstr ""
+"Відхилити цю вибрану дію? Її буде прибрано зі списку затверджених і з "
+"пов’язаного запису календаря, якщо його ще не виконано."
+
+#: apps/web/templates/web/discussion_detail.html:171
+#, python-brace-format
+msgid "{count} of {total} directors contributed"
+msgstr "Внесок зробили {count} з {total} директорів"
+
+#: apps/web/templates/web/discussion_detail.html:173
+msgid "Starting discussion…"
+msgstr "Запуск обговорення…"
+
+#: apps/web/templates/web/force_password_change.html:4
+msgid "Change password - Idea Factory"
+msgstr "Зміна пароля - Idea Factory"
+
+#: apps/web/templates/web/force_password_change.html:8
+msgid "Change your password"
+msgstr "Змініть пароль"
+
+#: apps/web/templates/web/force_password_change.html:10
+#, python-format
+msgid "Hello <span class=\"font-medium text-slate-700\">%(name)s</span>."
+msgstr "Вітаємо, <span class=\"font-medium text-slate-700\">%(name)s</span>."
+
+#: apps/web/templates/web/force_password_change.html:11
+msgid "You must choose a new password before continuing."
+msgstr "Перш ніж продовжити, потрібно вибрати новий пароль."
+
+#: apps/web/templates/web/force_password_change.html:33
+msgid "Save password and continue"
+msgstr "Зберегти пароль і продовжити"
+
+#: apps/web/templates/web/google_calendar_settings.html:11
+#, python-format
+msgid ""
+"Synced items go to a dedicated <strong>%(portal_calendar_name)s</strong> "
+"calendar in your Google\n"
+"        account (not your primary calendar), as all-day events with popup "
+"reminders."
+msgstr ""
+"Синхронізовані елементи потрапляють в окремий календар <strong>"
+"%(portal_calendar_name)s</strong> у вашому обліковому записі Google\n"
+"        (не в основний календар) як події на весь день зі спливними "
+"нагадуваннями."
+
+#: apps/web/templates/web/google_calendar_settings.html:15
+msgid "What gets synced"
+msgstr "Що синхронізується"
+
+#: apps/web/templates/web/google_calendar_settings.html:16
+msgid ""
+"Calendar actions and open planning tasks with due dates sync to your "
+"dedicated Idea Factory calendar when sync is enabled. Analyze & optimize "
+"schedule updates Google events automatically."
+msgstr ""
+"Дії календаря та відкриті завдання планування зі строками синхронізуються з "
+"окремим календарем Idea Factory, коли синхронізацію ввімкнено. "
+"«Проаналізувати й оптимізувати розклад» автоматично оновлює події Google."
+
+#: apps/web/templates/web/google_calendar_settings.html:21
+msgid "Server not configured"
+msgstr "Сервер не налаштовано"
+
+#: apps/web/templates/web/google_calendar_settings.html:22
+msgid ""
+"An administrator must add Google OAuth credentials to the server <code class="
+"\"text-xs bg-amber-100 px-1 rounded\">.env</code> file. See the setup guide "
+"below."
+msgstr ""
+"Адміністратор має додати облікові дані Google OAuth до файлу <code class="
+"\"text-xs bg-amber-100 px-1 rounded\">.env</code> на сервері. Див. "
+"інструкцію з налаштування нижче."
+
+#: apps/web/templates/web/google_calendar_settings.html:26
+msgid "Connected"
+msgstr "Підключено"
+
+#: apps/web/templates/web/google_calendar_settings.html:28
+#, python-format
+msgid "Linked on %(connected_date)s at %(connected_time)s."
+msgstr "Підключено %(connected_date)s о %(connected_time)s."
+
+#: apps/web/templates/web/google_calendar_settings.html:30
+msgid "Target calendar:"
+msgstr "Цільовий календар:"
+
+#: apps/web/templates/web/google_calendar_settings.html:34
+msgid "Not connected"
+msgstr "Не підключено"
+
+#: apps/web/templates/web/google_calendar_settings.html:35
+#, python-format
+msgid ""
+"Connect your Google account to create the %(portal_calendar_name)s calendar "
+"and start syncing."
+msgstr ""
+"Підключіть обліковий запис Google, щоб створити календар "
+"%(portal_calendar_name)s і почати синхронізацію."
+
+#: apps/web/templates/web/google_calendar_settings.html:42
+msgid "Connect Google Calendar"
+msgstr "Підключити Google Calendar"
+
+#: apps/web/templates/web/google_calendar_settings.html:50
+msgid "Sync all existing company calendar actions to Google Calendar"
+msgstr "Синхронізувати всі наявні дії календаря компанії з Google Calendar"
+
+#: apps/web/templates/web/google_calendar_settings.html:51
+msgid "Enable sync first"
+msgstr "Спочатку ввімкніть синхронізацію"
+
+#: apps/web/templates/web/google_calendar_settings.html:51
+#, python-format
+msgid ""
+"Create or update Google events on your %(portal_calendar_name)s calendar"
+msgstr "Створити або оновити події Google у календарі %(portal_calendar_name)s"
+
+#: apps/web/templates/web/google_calendar_settings.html:52
+msgid "Sync existing events"
+msgstr "Синхронізувати наявні події"
+
+#: apps/web/templates/web/google_calendar_settings.html:58
+msgid "Disconnect Google Calendar"
+msgstr "Відключити Google Calendar"
+
+#: apps/web/templates/web/google_calendar_settings.html:59
+msgid "Disconnect"
+msgstr "Відключити"
+
+#: apps/web/templates/web/google_calendar_settings.html:73
+msgid "Enable sync"
+msgstr "Увімкнути синхронізацію"
+
+#: apps/web/templates/web/google_calendar_settings.html:74
+msgid "Turn off to pause syncing without disconnecting Google."
+msgstr "Вимкніть, щоб призупинити синхронізацію без відключення Google."
+
+#: apps/web/templates/web/google_calendar_settings.html:82
+msgid "Remove synced events on disconnect"
+msgstr "Видаляти синхронізовані події під час відключення"
+
+#: apps/web/templates/web/google_calendar_settings.html:83
+#, python-format
+msgid ""
+"When checked, disconnect deletes Idea Factory events from your "
+"%(portal_calendar_name)s calendar (recommended)."
+msgstr ""
+"Якщо позначено, під час відключення події Idea Factory видаляються з "
+"календаря %(portal_calendar_name)s (рекомендовано)."
+
+#: apps/web/templates/web/google_calendar_settings.html:88
+msgid "Calendar ID (advanced)"
+msgstr "Ідентифікатор календаря (розширене)"
+
+#: apps/web/templates/web/google_calendar_settings.html:90
+#, python-format
+msgid ""
+"Leave empty to use the auto-created <strong>%(portal_calendar_name)s</"
+"strong> calendar. Only set this if you want a different Google calendar."
+msgstr ""
+"Залиште порожнім, щоб використовувати автоматично створений календар <strong>"
+"%(portal_calendar_name)s</strong>. Задавайте це поле лише якщо потрібен "
+"інший календар Google."
+
+#: apps/web/templates/web/google_calendar_settings.html:93
+msgid "Reminders (minutes before)"
+msgstr "Нагадування (хвилин до події)"
+
+#: apps/web/templates/web/google_calendar_settings.html:97
+msgid "Save preferences"
+msgstr "Зберегти налаштування"
+
+#: apps/web/templates/web/google_calendar_settings.html:102
+#: apps/web/templates/web/llm_settings.html:158
+msgid "Setup guide"
+msgstr "Інструкція з налаштування"
+
+#: apps/web/templates/web/google_calendar_settings.html:104
+msgid "For you (company owner)"
+msgstr "Для вас (власник компанії)"
+
+#: apps/web/templates/web/google_calendar_settings.html:106
+msgid "Sign in to Idea Factory with the account that owns your companies."
+msgstr ""
+"Увійдіть в Idea Factory з облікового запису, якому належать ваші компанії."
+
+#: apps/web/templates/web/google_calendar_settings.html:107
+msgid ""
+"Open <strong>Google Calendar</strong> in the top navigation (this page)."
+msgstr ""
+"Відкрийте <strong>Google Calendar</strong> у верхній навігації (ця сторінка)."
+
+#: apps/web/templates/web/google_calendar_settings.html:108
+msgid ""
+"Click <strong>Connect Google Calendar</strong> and approve access (you may "
+"need to reconnect after a scope update)."
+msgstr ""
+"Натисніть <strong>Підключити Google Calendar</strong> і підтвердьте доступ "
+"(після оновлення дозволів може знадобитися повторне підключення)."
+
+#: apps/web/templates/web/google_calendar_settings.html:109
+#, python-format
+msgid ""
+"A separate <strong>%(portal_calendar_name)s</strong> calendar is created in "
+"Google — events do not go on your primary calendar."
+msgstr ""
+"У Google створюється окремий календар <strong>%(portal_calendar_name)s</"
+"strong> — події не потрапляють в основний календар."
+
+#: apps/web/templates/web/google_calendar_settings.html:110
+msgid ""
+"Enable sync and set reminders (for example <code class=\"bg-slate-100 px-1 "
+"rounded\">60,1440</code>)."
+msgstr ""
+"Увімкніть синхронізацію та задайте нагадування (наприклад, <code class=\"bg-"
+"slate-100 px-1 rounded\">60,1440</code>)."
+
+#: apps/web/templates/web/google_calendar_settings.html:111
+msgid ""
+"Use <strong>Sync existing events</strong> to push actions scheduled before "
+"you connected."
+msgstr ""
+"Скористайтеся <strong>Синхронізувати наявні події</strong>, щоб передати "
+"дії, заплановані до підключення."
+
+#: apps/web/templates/web/google_calendar_settings.html:114
+msgid "For administrators (one-time server setup)"
+msgstr "Для адміністраторів (одноразове налаштування сервера)"
+
+#: apps/web/templates/web/google_calendar_settings.html:116
+msgid ""
+"Open <a href=\"https://console.cloud.google.com/\" class=\"text-indigo-600 "
+"hover:text-indigo-800\" target=\"_blank\" rel=\"noopener noreferrer\">Google "
+"Cloud Console</a>."
+msgstr ""
+"Відкрийте <a href=\"https://console.cloud.google.com/\" class=\"text-"
+"indigo-600 hover:text-indigo-800\" target=\"_blank\" rel=\"noopener "
+"noreferrer\">Google Cloud Console</a>."
+
+#: apps/web/templates/web/google_calendar_settings.html:117
+msgid ""
+"Enable <strong>Google Calendar API</strong> and create an OAuth <strong>Web "
+"application</strong> client."
+msgstr ""
+"Увімкніть <strong>Google Calendar API</strong> і створіть клієнт OAuth типу "
+"<strong>Вебзастосунок</strong>."
+
+#: apps/web/templates/web/google_calendar_settings.html:118
+msgid ""
+"Redirect URI: <code class=\"bg-slate-100 px-1 rounded\">https://YOUR_HOST/"
+"settings/google-calendar/callback/</code>"
+msgstr ""
+"URI перенаправлення: <code class=\"bg-slate-100 px-1 rounded\">https://"
+"YOUR_HOST/settings/google-calendar/callback/</code>"
+
+#: apps/web/templates/web/google_calendar_settings.html:119
+msgid ""
+"Optional in <code class=\"bg-slate-100 px-1 rounded\">.env</code>: <code "
+"class=\"bg-slate-100 px-1 rounded\">GOOGLE_CALENDAR_PORTAL_NAME=Idea "
+"Factory</code> (calendar display name)."
+msgstr ""
+"За бажанням у <code class=\"bg-slate-100 px-1 rounded\">.env</code>: <code "
+"class=\"bg-slate-100 px-1 rounded\">GOOGLE_CALENDAR_PORTAL_NAME=Idea "
+"Factory</code> (відображувана назва календаря)."
+
+#: apps/web/templates/web/google_calendar_settings.html:120
+msgid "Add test users if the OAuth app is in testing mode."
+msgstr ""
+"Додайте тестових користувачів, якщо застосунок OAuth у тестовому режимі."
+
+#: apps/web/templates/web/google_calendar_settings.html:124
+msgid ""
+"Full documentation: <code class=\"bg-slate-100 px-1 rounded\">idea_factory/"
+"docs/google_calendar_integration.md</code>"
+msgstr ""
+"Повна документація: <code class=\"bg-slate-100 px-1 rounded\">idea_factory/"
+"docs/google_calendar_integration.md</code>"
+
+#: apps/web/templates/web/google_calendar_settings.html:136
+#, python-brace-format
+msgid ""
+"Disconnect Google Calendar? Synced events on your {name} calendar will be "
+"removed from Google."
+msgstr ""
+"Відключити Google Calendar? Синхронізовані події з календаря {name} буде "
+"видалено з Google."
+
+#: apps/web/templates/web/google_calendar_settings.html:137
+msgid ""
+"Disconnect Google Calendar? Synced events will stay on your Google Calendar "
+"but will no longer update."
+msgstr ""
+"Відключити Google Calendar? Синхронізовані події залишаться у вашому Google "
+"Calendar, але більше не оновлюватимуться."
+
+#: apps/web/templates/web/home.html:5
+msgid "Idea Factory - Home"
+msgstr "Idea Factory - Головна"
+
+#: apps/web/templates/web/home.html:8
+msgid "How Idea Factory works"
+msgstr "Як працює Idea Factory"
+
+#: apps/web/templates/web/home.html:9
+msgid ""
+"Submit a business idea as a request. AI agents analyze it and produce a "
+"summary. When status is Succeeded, accept the idea to create a company with "
+"CPA, Directors, Marketer, and other agents."
+msgstr ""
+"Подайте бізнес-ідею як запит. ШІ-агенти аналізують її та формують підсумок. "
+"Коли статус стає «Успішно», прийміть ідею, щоб створити компанію з CPA, "
+"директорами, маркетологом та іншими агентами."
+
+#: apps/web/templates/web/home.html:13 apps/web/templates/web/home.html:17
+msgid "Your next action"
+msgstr "Ваша наступна дія"
+
+#: apps/web/templates/web/home.html:14
+msgid ""
+"Create a new request with a clear problem, target customer, and constraints. "
+"After the pipeline succeeds, open the idea and click Start Developing to "
+"spawn your company."
+msgstr ""
+"Створіть новий запит із чіткою проблемою, цільовим клієнтом і обмеженнями. "
+"Після успішного конвеєра відкрийте ідею й натисніть «Почати розробку», щоб "
+"створити компанію."
+
+#: apps/web/templates/web/home.html:18
+msgid ""
+"Open an idea from the list below to review agent output. When development is "
+"ready, open the linked company to chat with agents and run director "
+"discussions."
+msgstr ""
+"Відкрийте ідею зі списку нижче, щоб переглянути результати агентів. Коли "
+"розробка готова, відкрийте пов’язану компанію, щоб спілкуватися з агентами "
+"та проводити обговорення директорів."
+
+#: apps/web/templates/web/home.html:23
+msgid "Idea Requests"
+msgstr "Запити на ідеї"
+
+#: apps/web/templates/web/home.html:26
+msgid "+ New Request"
+msgstr "+ Новий запит"
+
+#: apps/web/templates/web/home.html:33
+msgid "Service LLM:"
+msgstr "Сервісний LLM:"
+
+#: apps/web/templates/web/home.html:37
+msgid "Configure service LLM"
+msgstr "Налаштувати сервісний LLM"
+
+#: apps/web/templates/web/home.html:43 apps/web/templates/web/new_idea.html:19
+msgid "Provider configuration error"
+msgstr "Помилка конфігурації постачальника"
+
+#: apps/web/templates/web/home.html:45
+msgid "Open LLM settings"
+msgstr "Відкрити налаштування LLM"
+
+#: apps/web/templates/web/home.html:59
+#: apps/web/templates/web/llm_settings.html:77
+msgid "Provider"
+msgstr "Постачальник"
+
+#: apps/web/templates/web/home.html:88
+msgid "View"
+msgstr "Переглянути"
+
+#: apps/web/templates/web/home.html:94
+msgid "No idea requests yet."
+msgstr "Запитів на ідеї ще немає."
+
+#: apps/web/templates/web/home.html:94
+msgid "Create one"
+msgstr "Створити"
+
+#: apps/web/templates/web/idea_detail.html:5
+#, python-format
+msgid "%(title)s - Idea Factory"
+msgstr "%(title)s - Idea Factory"
+
+#: apps/web/templates/web/idea_detail.html:9
+msgid "Pipeline running"
+msgstr "Конвеєр виконується"
+
+#: apps/web/templates/web/idea_detail.html:10
+msgid ""
+"AI agents are analyzing your request. This page refreshes automatically. Use "
+"Stop if you need to cancel. When status becomes Succeeded, you can start "
+"developing a company."
+msgstr ""
+"ШІ-агенти аналізують ваш запит. Сторінка оновлюється автоматично. "
+"Скористайтеся «Зупинити», якщо потрібно скасувати. Коли статус стане "
+"«Успішно», можна почати розробку компанії."
+
+#: apps/web/templates/web/idea_detail.html:13
+msgid "Ready for the next step"
+msgstr "Готово до наступного кроку"
+
+#: apps/web/templates/web/idea_detail.html:14
+msgid ""
+"Review the final summary and agent runs below. When satisfied, click Start "
+"Developing to generate your company agent fleet (CPA, Directors, Marketer, "
+"and more)."
+msgstr ""
+"Перегляньте підсумковий звіт і запуски агентів нижче. Якщо результат вас "
+"влаштовує, натисніть «Почати розробку», щоб сформувати флот агентів компанії "
+"(CPA, директори, маркетолог та інші)."
+
+#: apps/web/templates/web/idea_detail.html:17
+msgid "Generating agent fleet"
+msgstr "Формування флоту агентів"
+
+#: apps/web/templates/web/idea_detail.html:18
+msgid ""
+"Your company is being set up. This page refreshes when the fleet is ready. "
+"Then open the company to chat with agents and start director discussions."
+msgstr ""
+"Компанію налаштовують. Сторінка оновиться, коли флот буде готовий. Потім "
+"відкрийте компанію, щоб спілкуватися з агентами та почати обговорення "
+"директорів."
+
+#: apps/web/templates/web/idea_detail.html:21
+msgid "Company is ready"
+msgstr "Компанія готова"
+
+#: apps/web/templates/web/idea_detail.html:22
+msgid ""
+"Click Open Company to chat with agents, run director discussions, and manage "
+"actions on the calendar."
+msgstr ""
+"Натисніть «Відкрити компанію», щоб спілкуватися з агентами, проводити "
+"обговорення директорів і керувати діями в календарі."
+
+#: apps/web/templates/web/idea_detail.html:25
+msgid "Pipeline failed"
+msgstr "Конвеєр завершився з помилкою"
+
+#: apps/web/templates/web/idea_detail.html:26
+msgid ""
+"Check agent runs below for errors. Use Rerun failed steps or Rerun from "
+"scratch after fixing provider settings or your prompt."
+msgstr ""
+"Перевірте запуски агентів нижче на наявність помилок. Після виправлення "
+"налаштувань постачальника або промпта скористайтеся «Повторити невдалі "
+"кроки» або «Повторити з нуля»."
+
+#: apps/web/templates/web/idea_detail.html:29
+msgid "Review this request"
+msgstr "Перегляньте цей запит"
+
+#: apps/web/templates/web/idea_detail.html:30
+msgid ""
+"Expand agent runs to inspect outputs. Download JSON for offline review, or "
+"rerun the pipeline if you added PDFs or changed settings."
+msgstr ""
+"Розгорніть запуски агентів, щоб переглянути результати. Завантажте JSON для "
+"офлайн-перегляду або повторіть конвеєр, якщо ви додали PDF чи змінили "
+"налаштування."
+
+#: apps/web/templates/web/idea_detail.html:61
+msgid "Start Developing - Generate agent fleet"
+msgstr "Почати розробку - сформувати флот агентів"
+
+#: apps/web/templates/web/idea_detail.html:68
+msgid "Open Company"
+msgstr "Відкрити компанію"
+
+#: apps/web/templates/web/idea_detail.html:74
+msgid "Stop pipeline"
+msgstr "Зупинити конвеєр"
+
+#: apps/web/templates/web/idea_detail.html:75
+msgid "Stop"
+msgstr "Зупинити"
+
+#: apps/web/templates/web/idea_detail.html:83
+msgid "Rerun failed steps"
+msgstr "Повторити невдалі кроки"
+
+#: apps/web/templates/web/idea_detail.html:90
+msgid "Rerun entire pipeline from scratch"
+msgstr "Повторити весь конвеєр з нуля"
+
+#: apps/web/templates/web/idea_detail.html:91
+msgid "Rerun from scratch"
+msgstr "Повторити з нуля"
+
+#: apps/web/templates/web/idea_detail.html:96
+msgid "Download JSON"
+msgstr "Завантажити JSON"
+
+#: apps/web/templates/web/idea_detail.html:106
+msgid "Some attachments were not saved"
+msgstr "Деякі вкладення не збережено"
+
+#: apps/web/templates/web/idea_detail.html:116
+msgid "Request"
+msgstr "Запит"
+
+#: apps/web/templates/web/idea_detail.html:122
+msgid "PDF context documents"
+msgstr "Контекстні документи PDF"
+
+#: apps/web/templates/web/idea_detail.html:129
+msgid "text extracted"
+msgstr "текст витягнуто"
+
+#: apps/web/templates/web/idea_detail.html:131
+msgid "no text extracted"
+msgstr "текст не витягнуто"
+
+#: apps/web/templates/web/idea_detail.html:141
+msgid "Add PDF documents"
+msgstr "Додати документи PDF"
+
+#: apps/web/templates/web/idea_detail.html:142
+msgid ""
+"Upload more context PDFs. Rerun the pipeline from scratch to include new "
+"documents in agent analysis."
+msgstr ""
+"Завантажте додаткові контекстні PDF. Повторіть конвеєр з нуля, щоб нові "
+"документи потрапили в аналіз агентів."
+
+#: apps/web/templates/web/idea_detail.html:146
+msgid "PDF documents"
+msgstr "Документи PDF"
+
+#: apps/web/templates/web/idea_detail.html:151
+msgid "Upload PDFs"
+msgstr "Завантажити PDF"
+
+#: apps/web/templates/web/idea_detail.html:159
+msgid "Final Summary"
+msgstr "Підсумковий звіт"
+
+#: apps/web/templates/web/idea_detail.html:165
+msgid "Agent Runs"
+msgstr "Запуски агентів"
+
+#: apps/web/templates/web/idea_detail.html:175
+msgid "Quality Check"
+msgstr "Перевірка якості"
+
+#: apps/web/templates/web/idea_detail.html:177
+msgid "Prompt Improvement"
+msgstr "Покращення промпта"
+
+#: apps/web/templates/web/idea_detail.html:180
+#, python-format
+msgid "Confidence: %(confidence)s"
+msgstr "Впевненість: %(confidence)s"
+
+#: apps/web/templates/web/idea_detail.html:182
+#, python-format
+msgid "Cycles: %(cycles)s"
+msgstr "Цикли: %(cycles)s"
+
+#: apps/web/templates/web/idea_detail.html:184
+#, python-format
+msgid "%(duration)sms"
+msgstr "%(duration)s мс"
+
+#: apps/web/templates/web/idea_detail.html:203
+msgid "No structured output."
+msgstr "Структурованого результату немає."
+
+#: apps/web/templates/web/idea_detail.html:208
+msgid "No agent runs yet. Pipeline may still be running."
+msgstr "Запусків агентів ще немає. Можливо, конвеєр ще виконується."
+
+#: apps/web/templates/web/idea_detail.html:212
+msgid ""
+"Running… Evaluating and improving responses. Page refreshes automatically."
+msgstr ""
+"Виконується… Оцінюємо й покращуємо відповіді. Сторінка оновлюється "
+"автоматично."
+
+#: apps/web/templates/web/idea_detail.html:215
+msgid ""
+"Generating agent fleet (CPA, Directors, Marketer…)… Page refreshes when "
+"ready."
+msgstr ""
+"Формування флоту агентів (CPA, директори, маркетолог…)… Сторінка оновиться, "
+"коли все буде готово."
+
+#: apps/web/templates/web/idea_detail.html:220
+#: apps/web/templates/web/idea_detail.html:227
+msgid "Save as Conclusion"
+msgstr "Зберегти як висновок"
+
+#: apps/web/templates/web/idea_detail.html:221
+msgid "Persist the current result as a saved conclusion."
+msgstr "Зберегти поточний результат як висновок."
+
+#: apps/web/templates/web/idea_detail.html:268
+#: apps/web/templates/web/includes/assistant_proposed_actions.html:34
+msgid "Running…"
+msgstr "Виконується…"
+
+#: apps/web/templates/web/idea_detail.html:269
+msgid "Running:"
+msgstr "Виконується:"
+
+#: apps/web/templates/web/idea_detail.html:270
+msgid "Generating agent fleet…"
+msgstr "Формування флоту агентів…"
+
+#: apps/web/templates/web/includes/assistant_proposed_actions.html:20
+#, python-format
+msgid "Approve %(title)s"
+msgstr "Затвердити %(title)s"
+
+#: apps/web/templates/web/includes/assistant_proposed_actions.html:26
+#, python-format
+msgid "Reject %(title)s"
+msgstr "Відхилити %(title)s"
+
+#: apps/web/templates/web/includes/company_attention.html:3
+#: apps/web/templates/web/includes/company_attention.html:4
+msgid "Needs your attention"
+msgstr "Потребує вашої уваги"
+
+#: apps/web/templates/web/includes/company_header.html:4
+msgid "All companies"
+msgstr "Усі компанії"
+
+#: apps/web/templates/web/includes/company_header.html:6
+msgid "Idea:"
+msgstr "Ідея:"
+
+#: apps/web/templates/web/includes/company_header.html:19
+msgid "Company lifecycle phase from readiness checks"
+msgstr "Фаза життєвого циклу компанії за перевірками готовності"
+
+#: apps/web/templates/web/includes/company_header.html:20
+msgid "Phase:"
+msgstr "Фаза:"
+
+#: apps/web/templates/web/includes/company_header.html:31
+#: apps/web/templates/web/includes/company_header.html:45
+msgid "Self-Run"
+msgstr "Автономний"
+
+#: apps/web/templates/web/includes/company_header.html:33
+#: apps/web/templates/web/includes/company_header.html:45
+msgid "Manual"
+msgstr "Ручний"
+
+#: apps/web/templates/web/includes/company_header.html:37
+msgid "Company controls"
+msgstr "Керування компанією"
+
+#: apps/web/templates/web/includes/company_header.html:43
+msgid "Toggle autonomous mode"
+msgstr "Перемкнути автономний режим"
+
+#: apps/web/templates/web/includes/company_header.html:44
+msgid "Self-Run: agents select, schedule, execute. Click for manual approval."
+msgstr ""
+"Автономний: агенти вибирають, планують і виконують. Натисніть для ручного "
+"затвердження."
+
+#: apps/web/templates/web/includes/company_header.html:44
+msgid "Manual: you approve actions. Click for self-run."
+msgstr "Ручний: дії затверджуєте ви. Натисніть для автономного режиму."
+
+#: apps/web/templates/web/includes/company_header.html:52
+msgid "Schedule selected actions"
+msgstr "Запланувати вибрані дії"
+
+#: apps/web/templates/web/includes/company_header.html:53
+#, python-format
+msgid "Schedule (%(n)s)"
+msgstr "Запланувати (%(n)s)"
+
+#: apps/web/templates/web/includes/company_header.html:57
+msgid "New discussion"
+msgstr "Нове обговорення"
+
+#: apps/web/templates/web/includes/company_header.html:60
+#: apps/web/templates/web/includes/company_header.html:61
+msgid "Regenerate agents"
+msgstr "Переформувати агентів"
+
+#: apps/web/templates/web/includes/company_metrics.html:2
+msgid "Company progress metrics"
+msgstr "Метрики прогресу компанії"
+
+#: apps/web/templates/web/includes/company_metrics.html:6
+#, python-format
+msgid "Overall progress (by task %%)"
+msgstr "Загальний прогрес (за %% виконання завдань)"
+
+#: apps/web/templates/web/includes/company_metrics.html:10
+msgid "Weighted progress"
+msgstr "Зважений прогрес"
+
+#: apps/web/templates/web/includes/company_metrics.html:16
+msgid "Share of tasks fully done"
+msgstr "Частка повністю виконаних завдань"
+
+#: apps/web/templates/web/includes/company_metrics.html:19
+msgid "tasks done"
+msgstr "завдань виконано"
+
+#: apps/web/templates/web/includes/company_metrics.html:23
+msgid "Task pipeline"
+msgstr "Конвеєр завдань"
+
+#: apps/web/templates/web/includes/company_metrics.html:24
+msgid "runnable"
+msgstr "можна запустити"
+
+#: apps/web/templates/web/includes/company_metrics.html:26
+msgid "in progress"
+msgstr "в роботі"
+
+#: apps/web/templates/web/includes/company_metrics.html:28
+msgid "ready for agent run"
+msgstr "готово до запуску агентом"
+
+#: apps/web/templates/web/includes/company_metrics.html:32
+msgid "Readiness"
+msgstr "Готовність"
+
+#: apps/web/templates/web/includes/company_metrics.html:35
+msgid "Phase"
+msgstr "Фаза"
+
+#: apps/web/templates/web/includes/company_metrics.html:36
+msgid "pass"
+msgstr "пройдено"
+
+#: apps/web/templates/web/includes/company_metrics.html:37
+msgid "warn"
+msgstr "увага"
+
+#: apps/web/templates/web/includes/company_metrics.html:38
+msgid "fail"
+msgstr "не пройдено"
+
+#: apps/web/templates/web/includes/company_nav.html:2
+msgid "Company workspace"
+msgstr "Робочий простір компанії"
+
+#: apps/web/templates/web/includes/company_nav.html:7
+msgid "Overview"
+msgstr "Огляд"
+
+#: apps/web/templates/web/includes/company_nav.html:12
+msgid "Tasks"
+msgstr "Завдання"
+
+#: apps/web/templates/web/includes/company_nav.html:23
+msgid "Direction"
+msgstr "Напрям"
+
+#: apps/web/templates/web/includes/company_nav.html:24
+msgid "Draft direction"
+msgstr "Чернетка напряму"
+
+#: apps/web/templates/web/includes/company_nav.html:24
+msgid "Direction not set"
+msgstr "Напрям не задано"
+
+#: apps/web/templates/web/includes/company_nav.html:30
+msgid "Overdue actions"
+msgstr "Прострочені дії"
+
+#: apps/web/templates/web/includes/guide_hint.html:3
+msgid "Guidance"
+msgstr "Підказки"
+
+#: apps/web/templates/web/includes/guide_hint.html:11
+msgid "Suggested next steps"
+msgstr "Запропоновані наступні кроки"
+
+#: apps/web/templates/web/includes/guide_hint.html:20
+msgid "Example questions you can ask"
+msgstr "Приклади запитань, які можна поставити"
+
+#: apps/web/templates/web/llm_settings.html:10
+msgid "Idea requests"
+msgstr "Запити на ідеї"
+
+#: apps/web/templates/web/llm_settings.html:13
+msgid ""
+"Service-wide defaults for idea pipelines, agents, and the company "
+"Assistant.\n"
+"            API keys stay in <code class=\"bg-slate-100 px-1 rounded text-xs"
+"\">.env</code>\n"
+"            (<code class=\"bg-slate-100 px-1 rounded text-xs"
+"\">OPENAI_API_KEY</code> for OpenAI)."
+msgstr ""
+"Загальні налаштування сервісу для конвеєрів ідей, агентів і асистента "
+"компанії.\n"
+"            Ключі API зберігаються в <code class=\"bg-slate-100 px-1 rounded "
+"text-xs\">.env</code>\n"
+"            (<code class=\"bg-slate-100 px-1 rounded text-xs"
+"\">OPENAI_API_KEY</code> для OpenAI)."
+
+#: apps/web/templates/web/llm_settings.html:19
+msgid "Two configuration layers"
+msgstr "Два рівні конфігурації"
+
+#: apps/web/templates/web/llm_settings.html:20
+msgid ""
+"Service default powers new idea requests and most agent work. Company "
+"Assistant can use the same settings or its own provider and model — useful "
+"when you want a faster local model for chat and a stronger model for "
+"pipelines."
+msgstr ""
+"Налаштування сервісу за замовчуванням обслуговують нові запити на ідеї та "
+"більшість роботи агентів. Асистент компанії може використовувати ті самі "
+"параметри або власного постачальника й модель — це зручно, коли для чату "
+"потрібна швидша локальна модель, а для конвеєрів — потужніша."
+
+#: apps/web/templates/web/llm_settings.html:23
+msgid "Active configuration"
+msgstr "Активна конфігурація"
+
+#: apps/web/templates/web/llm_settings.html:26
+#: apps/web/templates/web/llm_settings.html:74
+msgid "Service default (ideas & pipeline)"
+msgstr "Сервіс за замовчуванням (ідеї та конвеєр)"
+
+#: apps/web/templates/web/llm_settings.html:32
+msgid "host"
+msgstr "хост"
+
+#: apps/web/templates/web/llm_settings.html:41
+msgid "Company Assistant (active)"
+msgstr "Асистент компанії (активний)"
+
+#: apps/web/templates/web/llm_settings.html:46
+msgid ""
+"Used on every company Assistant tab. Configure in the Assistant section "
+"below."
+msgstr ""
+"Використовується на вкладці асистента кожної компанії. Налаштуйте в розділі "
+"асистента нижче."
+
+#: apps/web/templates/web/llm_settings.html:54
+msgid "OpenAI API key:"
+msgstr "Ключ API OpenAI:"
+
+#: apps/web/templates/web/llm_settings.html:56
+msgid "set in .env"
+msgstr "задано в .env"
+
+#: apps/web/templates/web/llm_settings.html:58
+msgid "missing — add OPENAI_API_KEY to .env and restart the server"
+msgstr "відсутній — додайте OPENAI_API_KEY до .env і перезапустіть сервер"
+
+#: apps/web/templates/web/llm_settings.html:83
+msgid "Ollama"
+msgstr "Ollama"
+
+#: apps/web/templates/web/llm_settings.html:85
+msgid "Host URL"
+msgstr "URL хоста"
+
+#: apps/web/templates/web/llm_settings.html:109
+msgid "Optimize OpenAI model and cost by workload"
+msgstr "Оптимізувати модель OpenAI і вартість за типом навантаження"
+
+#: apps/web/templates/web/llm_settings.html:118
+msgid ""
+"Optional overrides for the read-only Assistant on each company. Per-idea "
+"provider overrides still apply to individual requests."
+msgstr ""
+"Необов’язкові перевизначення для асистента лише для читання в кожній "
+"компанії. Перевизначення постачальника для окремої ідеї й далі "
+"застосовуються до окремих запитів."
+
+#: apps/web/templates/web/llm_settings.html:120
+msgid "Assistant provider"
+msgstr "Постачальник асистента"
+
+#: apps/web/templates/web/llm_settings.html:126
+msgid "Assistant Ollama model"
+msgstr "Модель Ollama асистента"
+
+#: apps/web/templates/web/llm_settings.html:132
+msgid "Assistant OpenAI model"
+msgstr "Модель OpenAI асистента"
+
+#: apps/web/templates/web/llm_settings.html:141
+msgid ""
+"Connection tests use the <strong>saved</strong> configuration (save first if "
+"you changed values above)."
+msgstr ""
+"Перевірки з’єднання використовують <strong>збережену</strong> конфігурацію "
+"(спочатку збережіть, якщо ви змінили значення вище)."
+
+#: apps/web/templates/web/llm_settings.html:144
+msgid "Save settings"
+msgstr "Зберегти налаштування"
+
+#: apps/web/templates/web/llm_settings.html:146
+msgid "Test service connection"
+msgstr "Перевірити з’єднання сервісу"
+
+#: apps/web/templates/web/llm_settings.html:149
+msgid "Test Assistant LLM"
+msgstr "Перевірити LLM асистента"
+
+#: apps/web/templates/web/llm_settings.html:162
+msgid ""
+"Install and run <a href=\"https://ollama.com/\" class=\"text-indigo-600 "
+"hover:text-indigo-800\" target=\"_blank\" rel=\"noopener noreferrer"
+"\">Ollama</a> on the host the app can reach."
+msgstr ""
+"Установіть і запустіть <a href=\"https://ollama.com/\" class=\"text-"
+"indigo-600 hover:text-indigo-800\" target=\"_blank\" rel=\"noopener "
+"noreferrer\">Ollama</a> на хості, до якого має доступ застосунок."
+
+#: apps/web/templates/web/llm_settings.html:163
+msgid ""
+"Pull a model (e.g. <code class=\"bg-slate-100 px-1 rounded text-xs\">ollama "
+"pull llama3.2</code>) and select it above."
+msgstr ""
+"Завантажте модель (наприклад, <code class=\"bg-slate-100 px-1 rounded text-xs"
+"\">ollama pull llama3.2</code>) і виберіть її вище."
+
+#: apps/web/templates/web/llm_settings.html:164
+msgid ""
+"Set host URL to your Ollama API (default <code class=\"bg-slate-100 px-1 "
+"rounded text-xs\">http://localhost:11434</code>)."
+msgstr ""
+"Задайте URL хоста для API Ollama (за замовчуванням <code class=\"bg-"
+"slate-100 px-1 rounded text-xs\">http://localhost:11434</code>)."
+
+#: apps/web/templates/web/llm_settings.html:165
+msgid "Click <strong>Test service connection</strong> after saving."
+msgstr ""
+"Після збереження натисніть <strong>Перевірити з’єднання сервісу</strong>."
+
+#: apps/web/templates/web/llm_settings.html:168
+msgid "OpenAI (cloud)"
+msgstr "OpenAI (хмара)"
+
+#: apps/web/templates/web/llm_settings.html:170
+msgid ""
+"Add <code class=\"bg-slate-100 px-1 rounded text-xs\">OPENAI_API_KEY</code> "
+"to <code class=\"bg-slate-100 px-1 rounded text-xs\">.env</code> and restart "
+"the Django process."
+msgstr ""
+"Додайте <code class=\"bg-slate-100 px-1 rounded text-xs\">OPENAI_API_KEY</"
+"code> до <code class=\"bg-slate-100 px-1 rounded text-xs\">.env</code> і "
+"перезапустіть процес Django."
+
+#: apps/web/templates/web/llm_settings.html:171
+msgid ""
+"Choose a model, save, then run <strong>Test service connection</strong>."
+msgstr ""
+"Виберіть модель, збережіть, а потім запустіть <strong>Перевірити з’єднання "
+"сервісу</strong>."
+
+#: apps/web/templates/web/llm_settings.html:172
+msgid ""
+"Individual idea requests can still override provider in the request form."
+msgstr ""
+"Окремі запити на ідеї й далі можуть перевизначати постачальника у формі "
+"запиту."
+
+#: apps/web/templates/web/llm_settings.html:176
+msgid ""
+"CLI check: <code class=\"bg-slate-100 px-1 rounded text-xs\">python manage."
+"py check_assistant_llm</code>"
+msgstr ""
+"Перевірка з CLI: <code class=\"bg-slate-100 px-1 rounded text-xs\">python "
+"manage.py check_assistant_llm</code>"
+
+#: apps/web/templates/web/llm_settings.html:189
+msgid "Testing…"
+msgstr "Перевірка…"
+
+#: apps/web/templates/web/llm_settings.html:190
+msgid "Request failed:"
+msgstr "Запит не вдався:"
+
+#: apps/web/templates/web/login.html:4
+msgid "Login - Idea Factory"
+msgstr "Вхід - Idea Factory"
+
+#: apps/web/templates/web/login.html:8 apps/web/templates/web/login.html:30
+#: tests/test_i18n.py:119
+msgid "Sign in"
+msgstr "Увійти"
+
+#: apps/web/templates/web/login.html:9
+msgid ""
+"Sign in with the username and default password from your administrator. You "
+"will be asked to set a new password on first login."
+msgstr ""
+"Увійдіть з іменем користувача та паролем за замовчуванням від "
+"адміністратора. Під час першого входу вас попросять задати новий пароль."
+
+#: apps/web/templates/web/login.html:20
+#: apps/web/templates/web/user_list.html:22
+msgid "Username"
+msgstr "Ім’я користувача"
+
+#: apps/web/templates/web/login.html:25
+msgid "Password"
+msgstr "Пароль"
+
+#: apps/web/templates/web/login.html:34
+msgid "Staff admin?"
+msgstr "Адміністратор персоналу?"
+
+#: apps/web/templates/web/login.html:34
+msgid "Django admin"
+msgstr "Адмін-панель Django"
+
+#: apps/web/templates/web/my_tasks.html:4
+msgid "My Tasks - Idea Factory"
+msgstr "Мої завдання - Idea Factory"
+
+#: apps/web/templates/web/my_tasks.html:10
+msgid "Work assigned to you as a human team member across your companies."
+msgstr "Робота, призначена вам як члену команди людей у ваших компаніях."
+
+#: apps/web/templates/web/my_tasks.html:16
+msgid "Your roles"
+msgstr "Ваші ролі"
+
+#: apps/web/templates/web/my_tasks.html:39
+msgid "Filter"
+msgstr "Фільтр"
+
+#: apps/web/templates/web/my_tasks.html:41
+msgid "Clear"
+msgstr "Очистити"
+
+#: apps/web/templates/web/my_tasks.html:50
+msgid "Task"
+msgstr "Завдання"
+
+#: apps/web/templates/web/my_tasks.html:53
+msgid "Progress"
+msgstr "Прогрес"
+
+#: apps/web/templates/web/my_tasks.html:83
+msgid "No tasks assigned to you yet."
+msgstr "Вам ще не призначено завдань."
+
+#: apps/web/templates/web/my_tasks.html:86
+msgid "You have access to"
+msgstr "Ви маєте доступ до"
+
+#: apps/web/templates/web/my_tasks.html:87
+#, python-format
+msgid "%(n)s company"
+msgid_plural "%(n)s companies"
+msgstr[0] "%(n)s компанії"
+msgstr[1] "%(n)s компаній"
+msgstr[2] "%(n)s компаній"
+msgstr[3] "%(n)s компанії"
+
+#: apps/web/templates/web/new_idea.html:5
+msgid "New Idea Request - Idea Factory"
+msgstr "Новий запит на ідею - Idea Factory"
+
+#: apps/web/templates/web/new_idea.html:9
+msgid "New Idea Request"
+msgstr "Новий запит на ідею"
+
+#: apps/web/templates/web/new_idea.html:12
+msgid "What to write in your request"
+msgstr "Що написати в запиті"
+
+#: apps/web/templates/web/new_idea.html:13
+msgid ""
+"Describe the business problem, who the customer is, constraints (budget, "
+"timeline, geography), and what success looks like. The more specific you "
+"are, the better agent analysis will be."
+msgstr ""
+"Опишіть бізнес-проблему, хто є клієнтом, обмеження (бюджет, строки, "
+"географія) і як виглядає успіх. Що конкретніше формулювання, то кращим буде "
+"аналіз агентів."
+
+#: apps/web/templates/web/new_idea.html:14
+msgid "Example prompts to adapt"
+msgstr "Приклади промптів, які можна адаптувати"
+
+#: apps/web/templates/web/new_idea.html:34
+msgid "e.g. SaaS for local bakeries"
+msgstr "наприклад: SaaS для місцевих пекарень"
+
+#: apps/web/templates/web/new_idea.html:39
+msgid "Prompt"
+msgstr "Промпт"
+
+#: apps/web/templates/web/new_idea.html:41
+msgid ""
+"Problem, target customer, constraints (budget, timeline), and what success "
+"looks like…"
+msgstr ""
+"Проблема, цільовий клієнт, обмеження (бюджет, строки) і як виглядає успіх…"
+
+#: apps/web/templates/web/new_idea.html:43
+msgid ""
+"Required. Include who it is for, what problem you solve, and any limits "
+"agents should respect."
+msgstr ""
+"Обов’язково. Вкажіть, для кого це, яку проблему ви розв’язуєте та які "
+"обмеження мають враховувати агенти."
+
+#: apps/web/templates/web/new_idea.html:46
+msgid "PDF documents (optional)"
+msgstr "Документи PDF (необов’язково)"
+
+#: apps/web/templates/web/new_idea.html:47
+msgid ""
+"Attach up to 5 PDFs (10 MB each). Text is extracted and included as context "
+"for agents."
+msgstr ""
+"Додайте до 5 PDF (по 10 МБ кожен). Текст витягується й додається як контекст "
+"для агентів."
+
+#: apps/web/templates/web/new_idea.html:52
+msgid "LLM Provider"
+msgstr "Постачальник LLM"
+
+#: apps/web/templates/web/new_idea.html:62
+msgid "Ollama (tool-capable)"
+msgstr "Ollama (з підтримкою інструментів)"
+
+#: apps/web/templates/web/new_idea.html:63
+msgid "Use default (gpt-oss:20b)"
+msgstr "Використати типову (gpt-oss:20b)"
+
+#: apps/web/templates/web/new_idea.html:69
+msgid "Use default (gpt-4o-mini)"
+msgstr "Використати типову (gpt-4o-mini)"
+
+#: apps/web/templates/web/new_idea.html:103
+msgid "Run Now"
+msgstr "Запустити зараз"
+
+#: apps/web/templates/web/start_agent_panel.html:5
+msgid "Ask agents"
+msgstr "Запитати агентів"
+
+#: apps/web/templates/web/start_agent_panel.html:13
+msgid ""
+"Select two or more specialists. They discuss your question in turn and "
+"produce a combined recommendation."
+msgstr ""
+"Виберіть двох або більше спеціалістів. Вони по черзі обговорюють ваше "
+"запитання й формують спільну рекомендацію."
+
+#: apps/web/templates/web/start_agent_panel.html:17
+msgid "Panel discussion"
+msgstr "Панельне обговорення"
+
+#: apps/web/templates/web/start_agent_panel.html:18
+msgid ""
+"Pick agents with different perspectives — for example CPA and Product "
+"Manager on pricing, or Marketer and Developer on launch scope. Each agent "
+"sees prior contributions before speaking."
+msgstr ""
+"Виберіть агентів із різними поглядами — наприклад, CPA і продакт-менеджера "
+"щодо ціноутворення або маркетолога й розробника щодо обсягу запуску. Кожен "
+"агент бачить попередні внески, перш ніж говорити."
+
+#: apps/web/templates/web/start_agent_panel.html:19
+msgid "Example questions"
+msgstr "Приклади запитань"
+
+#: apps/web/templates/web/start_agent_panel.html:25
+msgid "Your question"
+msgstr "Ваше запитання"
+
+#: apps/web/templates/web/start_agent_panel.html:28
+msgid "e.g. Should we launch a freemium tier before paid marketing spend?"
+msgstr ""
+"наприклад: Чи варто запускати безкоштовний тариф до витрат на платний "
+"маркетинг?"
+
+#: apps/web/templates/web/start_agent_panel.html:31
+#, python-format
+msgid "Select agents (minimum %(min_panel_agents)s)"
+msgstr "Виберіть агентів (мінімум %(min_panel_agents)s)"
+
+#: apps/web/templates/web/start_agent_panel.html:38
+#, python-format
+msgid "Include %(name)s"
+msgstr "Додати %(name)s"
+
+#: apps/web/templates/web/start_agent_panel.html:51
+msgid "Start panel discussion"
+msgstr "Почати панельне обговорення"
+
+#: apps/web/templates/web/start_agent_panel.html:54
+#, python-format
+msgid "Need at least %(min_panel_agents)s agents in the fleet to run a panel."
+msgstr ""
+"Щоб запустити панель, у флоті потрібно щонайменше %(min_panel_agents)s "
+"агентів."
+
+#: apps/web/templates/web/start_discussion.html:5
+#: apps/web/templates/web/start_discussion.html:29
+msgid "Start Discussion"
+msgstr "Почати обговорення"
+
+#: apps/web/templates/web/start_discussion.html:12
+msgid "Start director discussion"
+msgstr "Почати обговорення директорів"
+
+#: apps/web/templates/web/start_discussion.html:16
+msgid "Choose a discussion topic"
+msgstr "Виберіть тему обговорення"
+
+#: apps/web/templates/web/start_discussion.html:17
+msgid ""
+"Pick a focused question or decision for directors to debate. Add as much "
+"context as you need — background, constraints, or clarifications. Directors "
+"will post messages and propose actionable items you can select afterward."
+msgstr ""
+"Виберіть конкретне запитання або рішення для дискусії директорів. Додайте "
+"стільки контексту, скільки потрібно — передісторію, обмеження чи уточнення. "
+"Директори публікуватимуть повідомлення й пропонуватимуть дії, які ви зможете "
+"вибрати потім."
+
+#: apps/web/templates/web/start_discussion.html:18
+msgid "Example topics"
+msgstr "Приклади тем"
+
+#: apps/web/templates/web/start_discussion.html:24
+msgid "Topic and context"
+msgstr "Тема та контекст"
+
+#: apps/web/templates/web/start_discussion.html:27
+msgid ""
+"e.g. Next steps for Q3 launch — we have $50k budget, team of 3, and need to "
+"decide paid vs organic marketing focus."
+msgstr ""
+"наприклад: Наступні кроки для запуску в III кварталі — бюджет $50 тис., "
+"команда з 3 осіб, потрібно вирішити, чи зосередитися на платному чи "
+"органічному маркетингу."
+
+#: apps/web/templates/web/start_discussion.html:27
+msgid "Next steps"
+msgstr "Наступні кроки"
+
+#: apps/web/templates/web/user_form.html:4
+#: apps/web/templates/web/user_form.html:9
+msgid "New user"
+msgstr "Новий користувач"
+
+#: apps/web/templates/web/user_form.html:4
+#: apps/web/templates/web/user_form.html:9
+#, python-format
+msgid "Edit %(username)s"
+msgstr "Редагувати %(username)s"
+
+#: apps/web/templates/web/user_form.html:8
+msgid "← Users"
+msgstr "← Користувачі"
+
+#: apps/web/templates/web/user_form.html:33
+msgid "Create user"
+msgstr "Створити користувача"
+
+#: apps/web/templates/web/user_list.html:4
+msgid "Users - Idea Factory"
+msgstr "Користувачі - Idea Factory"
+
+#: apps/web/templates/web/user_list.html:10
+msgid ""
+"Create accounts, link them to existing company humans, and control idea/"
+"company permissions."
+msgstr ""
+"Створюйте облікові записи, пов’язуйте їх із наявними людьми компаній і "
+"керуйте дозволами на ідеї та компанії."
+
+#: apps/web/templates/web/user_list.html:13
+msgid "+ New user"
+msgstr "+ Новий користувач"
+
+#: apps/web/templates/web/user_list.html:24
+msgid "Permissions"
+msgstr "Дозволи"
+
+#: apps/web/templates/web/user_list.html:32
+msgid "(admin)"
+msgstr "(адмін)"
+
+#: apps/web/templates/web/user_list.html:35
+msgid "Ideas"
+msgstr "Ідеї"
+
+#: apps/web/templates/web/user_list.html:40
+msgid "Linked:"
+msgstr "Пов’язано:"
+
+#: apps/web/templates/web/user_list.html:44
+msgid "Inactive"
+msgstr "Неактивний"
+
+#: apps/web/templates/web/user_list.html:45
+msgid "Password change required"
+msgstr "Потрібна зміна пароля"
+
+#: apps/web/templates/web/user_list.html:49
+msgid "Edit"
+msgstr "Редагувати"
+
+#: apps/web/templates/web/user_list.html:54
+msgid "No users yet."
+msgstr "Користувачів ще немає."
+
+#: apps/web/templatetags/web_extras.py:14
+msgid "What is our estimated burn rate and runway for the next 6 months?"
+msgstr ""
+"Які в нас орієнтовні щомісячні витрати та запас коштів на наступні 6 місяців?"
+
+#: apps/web/templatetags/web_extras.py:15
+msgid "Which budget line items should we cut or defer first?"
+msgstr "Які статті бюджету варто скоротити або відкласти першими?"
+
+#: apps/web/templatetags/web_extras.py:16
+msgid "Summarize financial risks from the current development plan."
+msgstr "Підсумуй фінансові ризики поточного плану розробки."
+
+#: apps/web/templatetags/web_extras.py:19
+msgid "What are the top three strategic priorities for this quarter?"
+msgstr "Які три головні стратегічні пріоритети цього кварталу?"
+
+#: apps/web/templatetags/web_extras.py:20
+msgid "What go/no-go criteria should we use before scaling?"
+msgstr "Які критерії go/no-go варто використати перед масштабуванням?"
+
+#: apps/web/templatetags/web_extras.py:21
+msgid "Which director-level risks are not yet covered by an action?"
+msgstr "Які ризики рівня директорів ще не покриті жодною дією?"
+
+#: apps/web/templatetags/web_extras.py:24
+msgid "Draft a one-paragraph positioning statement for our target customer."
+msgstr ""
+"Склади одноабзацне формулювання позиціонування для нашого цільового клієнта."
+
+#: apps/web/templatetags/web_extras.py:25
+msgid "What channels should we test first with a limited budget?"
+msgstr "Які канали варто протестувати першими за обмеженого бюджету?"
+
+#: apps/web/templatetags/web_extras.py:26
+msgid "What messaging should we A/B test in the next launch?"
+msgstr "Які меседжі варто перевірити A/B-тестом у наступному запуску?"
+
+#: apps/web/templatetags/web_extras.py:29
+msgid "What is the critical path for an MVP in the next 4 weeks?"
+msgstr "Який критичний шлях для MVP на наступні 4 тижні?"
+
+#: apps/web/templatetags/web_extras.py:30
+msgid "Which technical debts block launch and how should we sequence fixes?"
+msgstr "Який технічний борг блокує запуск і в якій послідовності його усувати?"
+
+#: apps/web/templatetags/web_extras.py:31
+msgid "What should we automate first in CI/CD?"
+msgstr "Що варто автоматизувати першим у CI/CD?"
+
+#: apps/web/templatetags/web_extras.py:34
+msgid "What is the smallest viable feature set for a first release?"
+msgstr "Який найменший життєздатний набір функцій для першого релізу?"
+
+#: apps/web/templatetags/web_extras.py:35
+msgid "Which user jobs are underserved by competitors?"
+msgstr "Які задачі користувачів конкуренти закривають недостатньо?"
+
+#: apps/web/templatetags/web_extras.py:36
+msgid "What metrics should define product-market fit for us?"
+msgstr "Які метрики мають визначати для нас відповідність продукту ринку?"
+
+#: apps/web/templatetags/web_extras.py:39
+msgid "Break the next milestone into weekly deliverables with owners."
+msgstr "Розбий наступну віху на щотижневі результати з відповідальними."
+
+#: apps/web/templatetags/web_extras.py:40
+msgid "What dependencies could delay the roadmap?"
+msgstr "Які залежності можуть затримати дорожню карту?"
+
+#: apps/web/templatetags/web_extras.py:41
+msgid "Suggest a 30/60/90-day plan from our current readiness score."
+msgstr ""
+"Запропонуй план на 30/60/90 днів на основі нашої поточної оцінки готовності."
+
+#: apps/web/templatetags/web_extras.py:44
+msgid "What should be in our release checklist before going live?"
+msgstr "Що має бути в чеклісті релізу перед запуском у роботу?"
+
+#: apps/web/templatetags/web_extras.py:45
+msgid "Which flows need regression tests first?"
+msgstr "Які сценарії потребують регресійних тестів першими?"
+
+#: apps/web/templatetags/web_extras.py:46
+msgid "What quality risks should block launch?"
+msgstr "Які ризики якості мають блокувати запуск?"
+
+#: apps/web/templatetags/web_extras.py:49
+msgid "What operational processes should we document before scale?"
+msgstr "Які операційні процеси варто задокументувати до масштабування?"
+
+#: apps/web/templatetags/web_extras.py:50
+msgid "Which vendor or tooling gaps create the most downtime risk?"
+msgstr ""
+"Які прогалини в постачальниках або інструментах створюють найбільший ризик "
+"простою?"
+
+#: apps/web/templatetags/web_extras.py:51
+msgid "What weekly ops cadence do you recommend?"
+msgstr "Який щотижневий операційний ритм ти рекомендуєш?"
+
+#: apps/web/templatetags/web_extras.py:54
+msgid "What should I decide this week as owner and main investor?"
+msgstr "Що мені варто вирішити цього тижня як власнику й основному інвестору?"
+
+#: apps/web/templatetags/web_extras.py:55
+msgid "Where are we off-track versus the original idea?"
+msgstr "Де ми відхилилися від початкової ідеї?"
+
+#: apps/web/templatetags/web_extras.py:56
+msgid "What is the single highest-leverage action right now?"
+msgstr "Яка зараз одна дія з найбільшим ефектом?"
+
+#: apps/web/templatetags/web_extras.py:59
+msgid "Summarize status across agents and open discussions."
+msgstr "Підсумуй статус агентів і відкритих обговорень."
+
+#: apps/web/templatetags/web_extras.py:60
+msgid "What needs my approval today?"
+msgstr "Що сьогодні потребує мого затвердження?"
+
+#: apps/web/templatetags/web_extras.py:61
+msgid "Draft a short investor update from current company state."
+msgstr ""
+"Склади коротке оновлення для інвесторів на основі поточного стану компанії."
+
+#: apps/web/templatetags/web_extras.py:66
+msgid "What should we prioritize this week?"
+msgstr "Що варто зробити пріоритетом цього тижня?"
+
+#: apps/web/templatetags/web_extras.py:67
+msgid "Summarize current status, risks, and recommended next steps."
+msgstr "Підсумуй поточний статус, ризики та рекомендовані наступні кроки."
+
+#: apps/web/templatetags/web_extras.py:68
+msgid "What open items need my decision as owner?"
+msgstr "Які відкриті питання потребують мого рішення як власника?"
+
+#: apps/web/templatetags/web_extras.py:72
+msgid ""
+"Open the Assistant tab for a read-only summary of company state, plans, and "
+"recommendations (with links to tasks and pages)."
+msgstr ""
+"Відкрийте вкладку асистента для підсумку стану компанії, планів і "
+"рекомендацій лише для читання (з посиланнями на завдання та сторінки)."
+
+#: apps/web/templatetags/web_extras.py:73
+msgid ""
+"Chat with an agent (CPA, Product, Marketer, etc.) using Ask — ask about "
+"status, risks, or priorities."
+msgstr ""
+"Поспілкуйтеся з агентом (CPA, продукт, маркетолог тощо) через «Запитати» — "
+"про статус, ризики чи пріоритети."
+
+#: apps/web/templatetags/web_extras.py:74
+msgid ""
+"Ask multiple agents together (e.g. CPA + Product Manager) to debate a "
+"question and get a combined recommendation."
+msgstr ""
+"Запитайте кількох агентів разом (наприклад, CPA + продакт-менеджер), щоб "
+"вони обговорили питання й дали спільну рекомендацію."
+
+#: apps/web/templatetags/web_extras.py:75
+msgid ""
+"Start a director discussion (e.g. “Next steps”, “Launch plan”) and wait for "
+"action proposals."
+msgstr ""
+"Почніть обговорення директорів (наприклад, «Наступні кроки», «План запуску») "
+"і дочекайтеся пропозицій дій."
+
+#: apps/web/templatetags/web_extras.py:76
+msgid ""
+"Select actions you agree with, then click Schedule selected to add them to "
+"the calendar."
+msgstr ""
+"Виберіть дії, з якими згодні, а потім натисніть «Запланувати вибрані», щоб "
+"додати їх до календаря."
+
+#: apps/web/templatetags/web_extras.py:77
+msgid ""
+"Open Calendar to mark items in progress or done and add completion notes."
+msgstr ""
+"Відкрийте календар, щоб позначити пункти як такі, що в роботі або виконані, "
+"і додати нотатки про виконання."
+
+#: apps/web/templatetags/web_extras.py:81
+msgid "Do I have any tasks assigned to me?"
+msgstr "Чи є в мене призначені завдання?"
+
+#: apps/web/templatetags/web_extras.py:82
+msgid "Fix the development plan readiness failure"
+msgstr "Усунь невдалу перевірку готовності плану розробки"
+
+#: apps/web/templatetags/web_extras.py:83
+msgid "What is going on in this company right now?"
+msgstr "Що зараз відбувається в цій компанії?"
+
+#: apps/web/templatetags/web_extras.py:84
+msgid "Summarize open tasks, blockers, and what needs my attention."
+msgstr "Підсумуй відкриті завдання, блокери та те, що потребує моєї уваги."
+
+#: apps/web/templatetags/web_extras.py:85
+msgid "What did the last planning session decide and what is still open?"
+msgstr "Що вирішила остання сесія планування і що досі відкрите?"
+
+#: apps/web/templatetags/web_extras.py:86
+msgid ""
+"Explain director recommendations and which actions are awaiting my decision."
+msgstr "Поясни рекомендації директорів і які дії очікують мого рішення."
+
+#: apps/web/templatetags/web_extras.py:87
+msgid "What is on the calendar this week and what is overdue?"
+msgstr "Що є в календарі цього тижня і що прострочено?"
+
+#: apps/web/templatetags/web_extras.py:91
+msgid ""
+"Agents may auto-select and schedule actions — review the calendar regularly."
+msgstr ""
+"Агенти можуть автоматично вибирати й планувати дії — регулярно переглядайте "
+"календар."
+
+#: apps/web/templatetags/web_extras.py:92
+msgid "Start discussions or chat with agents anytime to steer strategy."
+msgstr ""
+"Починайте обговорення або спілкуйтеся з агентами будь-коли, щоб спрямовувати "
+"стратегію."
+
+#: apps/web/templatetags/web_extras.py:93
+msgid "Toggle to Manual mode if you want to approve every action yourself."
+msgstr ""
+"Перемкніться на ручний режим, якщо хочете самостійно затверджувати кожну дію."
+
+#: apps/web/templatetags/web_extras.py:94
+msgid ""
+"Use Regenerate Agents only when the fleet should reflect a major company "
+"change."
+msgstr ""
+"Використовуйте «Переформувати агентів» лише тоді, коли флот має відображати "
+"суттєву зміну в компанії."
+
+#: apps/web/templatetags/web_extras.py:98
+msgid ""
+"B2B SaaS for independent bakeries: inventory, online orders, and delivery "
+"routing under $200/mo."
+msgstr ""
+"B2B SaaS для незалежних пекарень: облік запасів, онлайн-замовлення та "
+"маршрутизація доставки до $200 на місяць."
+
+#: apps/web/templatetags/web_extras.py:99
+msgid ""
+"Mobile app for pet owners in urban areas: vet booking, reminders, and "
+"insurance comparison."
+msgstr ""
+"Мобільний застосунок для власників тварин у містах: запис до ветеринара, "
+"нагадування та порівняння страхування."
+
+#: apps/web/templatetags/web_extras.py:100
+msgid ""
+"Internal tool for a 50-person sales team: lead scoring from CRM data with "
+"GDPR constraints in EU."
+msgstr ""
+"Внутрішній інструмент для відділу продажів із 50 осіб: оцінка лідів за "
+"даними CRM з обмеженнями GDPR в ЄС."
+
+#: apps/web/templatetags/web_extras.py:104
+msgid "Next steps for the next 30 days"
+msgstr "Наступні кроки на найближчі 30 днів"
+
+#: apps/web/templatetags/web_extras.py:105
+msgid "Marketing launch plan and budget"
+msgstr "План маркетингового запуску та бюджет"
+
+#: apps/web/templatetags/web_extras.py:106
+msgid "Budget review and runway"
+msgstr "Перегляд бюджету та запасу коштів"
+
+#: apps/web/templatetags/web_extras.py:107
+msgid "Product MVP scope and timeline"
+msgstr "Обсяг і строки MVP продукту"
+
+#: apps/web/templatetags/web_extras.py:108
+msgid "Hiring and team structure"
+msgstr "Найм і структура команди"
+
+#: apps/web/templatetags/web_extras.py:112
+msgid "Should we launch a freemium tier before paid marketing spend?"
+msgstr "Чи варто запускати безкоштовний тариф до витрат на платний маркетинг?"
+
+#: apps/web/templatetags/web_extras.py:113
+msgid "What is the minimum viable feature set for our first release?"
+msgstr "Який мінімальний життєздатний набір функцій для нашого першого релізу?"
+
+#: apps/web/templatetags/web_extras.py:114
+msgid ""
+"How should we allocate budget between development and marketing this quarter?"
+msgstr "Як розподілити бюджет між розробкою та маркетингом цього кварталу?"
+
+#: apps/web/templatetags/web_extras.py:115
+msgid "Which risks should block launch vs. which can we accept?"
+msgstr "Які ризики мають блокувати запуск, а які можна прийняти?"
+
+#: apps/web/templatetags/web_extras.py:116
+msgid "What pricing model fits our target customer and runway?"
+msgstr ""
+"Яка модель ціноутворення підходить нашому цільовому клієнту та запасу коштів?"
+
+#: apps/web/templatetags/web_extras.py:222
+msgid "Discovery"
+msgstr "Дослідження"
+
+#: apps/web/templatetags/web_extras.py:223
+msgid "Optimization"
+msgstr "Оптимізація"
+
+#: apps/web/templatetags/web_extras.py:224
+msgid "Validation"
+msgstr "Валідація"
+
+#: apps/web/templatetags/web_extras.py:225
+msgid "Production"
+msgstr "Продакшн"
+
+#: apps/web/user_views.py:47
+#, python-format
+msgid ""
+"Created user “%(username)s”. They must change their password on first login."
+msgstr ""
+"Створено користувача «%(username)s». Під час першого входу потрібно змінити "
+"пароль."
+
+#: apps/web/user_views.py:67
+#, python-format
+msgid "Updated user “%(username)s”."
+msgstr "Оновлено користувача «%(username)s»."
+
+#: apps/web/views.py:104
+msgid "You do not have permission to create idea requests."
+msgstr "У вас немає дозволу створювати запити на ідеї."
+
+#: apps/web/views.py:117
+msgid "Prompt is required."
+msgstr "Промпт обов’язковий."
+
+#: apps/web/views.py:126
+#, python-format
+msgid "Provider error: %(error)s"
+msgstr "Помилка постачальника: %(error)s"
+
+#: apps/web/views.py:306
+msgid "You do not have permission to create companies."
+msgstr "У вас немає дозволу створювати компанії."
+
+#: apps/web/views.py:349
+msgid "No summary."
+msgstr "Немає підсумку."
+
+#: apps/web/views.py:461
+msgid "Company must be active to run the autonomous loop."
+msgstr "Щоб запускати автономний цикл, компанія має бути активною."
+
+#: apps/web/views.py:465
+msgid "No selected actions waiting to be scheduled."
+msgstr "Немає вибраних дій, що очікують планування."
+
+#: apps/web/views.py:474
+msgid "Autonomous loop failed. Check LLM settings and server logs."
+msgstr ""
+"Автономний цикл завершився з помилкою. Перевірте налаштування LLM і журнали "
+"сервера."
+
+#: apps/web/views.py:480
+#, python-format
+msgid "Scheduled %(count)s action(s) on the calendar."
+msgstr "Заплановано дій у календарі: %(count)s."
+
+#: apps/web/views.py:485
+#, python-format
+msgid "Executed %(count)s action(s) due today."
+msgstr "Виконано дій зі строком на сьогодні: %(count)s."
+
+#: apps/web/views.py:489
+msgid "Started a follow-up director discussion."
+msgstr "Розпочато повторне обговорення директорів."
+
+#: apps/web/views.py:491
+msgid "Started a new \"Next steps\" discussion."
+msgstr "Розпочато нове обговорення «Наступні кроки»."
+
+#: apps/web/views.py:495
+msgid ""
+"Loop finished but no calendar entries were added. Verify OpenAI/Ollama "
+"settings under LLM Settings."
+msgstr ""
+"Цикл завершено, але записів у календар не додано. Перевірте налаштування "
+"OpenAI/Ollama в розділі налаштувань LLM."
+
+#: apps/web/views.py:597 apps/web/views.py:600
+msgid "Please wait for the agent to finish responding."
+msgstr "Зачекайте, доки агент завершить відповідь."
+
+#: apps/web/views.py:650
+msgid "Unable to connect to AI. Check provider configuration."
+msgstr "Не вдалося підключитися до ШІ. Перевірте налаштування постачальника."
+
+#: apps/web/views.py:677
+#, python-format
+msgid "Error: %(error)s"
+msgstr "Помилка: %(error)s"
+
+#: apps/web/views.py:823
+msgid ""
+"This action cannot be rejected — it may already be completed on the calendar."
+msgstr "Цю дію не можна відхилити — можливо, її вже виконано в календарі."
+
+#: apps/web/views.py:920
+msgid "Only the company owner can optimize the schedule."
+msgstr "Оптимізувати розклад може лише власник компанії."
+
+#: apps/web/views.py:925
+msgid "Schedule optimization failed."
+msgstr "Не вдалося оптимізувати розклад."
+
+#: apps/web/views.py:927
+msgid "No task dates were changed."
+msgstr "Дати завдань не змінено."
+
+#: apps/web/views.py:931
+#, python-format
+msgid "%(summary)s (%(count)s task(s) updated.)"
+msgstr "%(summary)s (оновлено завдань: %(count)s.)"

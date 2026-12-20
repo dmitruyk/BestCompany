@@ -6,9 +6,11 @@ from django.http import HttpRequest, HttpResponse
 from django.shortcuts import redirect, render
 from django.urls import reverse
 from django.views.decorators.http import require_http_methods
+from django.utils.translation import gettext as _
 
 from apps.core.access import user_is_team_member_only
 from apps.core.forms import AppLoginForm, ForcePasswordChangeForm
+from apps.core.i18n import language_from_request, persist_user_language
 
 
 def _redirect_after_login(user) -> str:
@@ -29,7 +31,8 @@ def app_login(request: HttpRequest) -> HttpResponse:
     if request.method == "POST" and form.is_valid():
         user = form.get_user()
         login(request, user)
-        messages.success(request, f"Welcome, {user.username}.")
+        persist_user_language(user, language_from_request(request))
+        messages.success(request, _("Welcome, %(username)s.") % {"username": user.username})
         return redirect(_redirect_after_login(user))
 
     return render(request, "web/login.html", {"form": form})
@@ -39,7 +42,7 @@ def app_login(request: HttpRequest) -> HttpResponse:
 def app_logout(request: HttpRequest) -> HttpResponse:
     """Log out."""
     logout(request)
-    messages.info(request, "You have been logged out.")
+    messages.info(request, _("You have been logged out."))
     return redirect("app_login")
 
 
@@ -58,7 +61,7 @@ def force_password_change(request: HttpRequest) -> HttpResponse:
         profile.must_change_password = False
         profile.save(update_fields=["must_change_password", "updated_at"])
         login(request, request.user)
-        messages.success(request, "Password updated. You can now use Idea Factory.")
+        messages.success(request, _("Password updated. You can now use Idea Factory."))
         return redirect(_redirect_after_login(request.user))
 
     return render(

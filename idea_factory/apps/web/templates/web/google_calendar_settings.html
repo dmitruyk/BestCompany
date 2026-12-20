@@ -1,42 +1,45 @@
 {% extends "base.html" %}
+{% load i18n %}
 {% load web_extras %}
 
-{% block title %}Google Calendar - Idea Factory{% endblock %}
+{% block title %}{% trans "Google Calendar" %} - {% trans "Idea Factory" %}{% endblock %}
 
 {% block content %}
 <div class="max-w-2xl">
-    <h1 class="text-2xl font-bold text-slate-900 mb-2">Google Calendar</h1>
+    <h1 class="text-2xl font-bold text-slate-900 mb-2">{% trans "Google Calendar" %}</h1>
     <p class="text-sm text-slate-500 mb-6">
-        Synced items go to a dedicated <strong>{{ portal_calendar_name }}</strong> calendar in your Google
-        account (not your primary calendar), as all-day events with popup reminders.
+        {% blocktrans with portal_calendar_name=portal_calendar_name %}Synced items go to a dedicated <strong>{{ portal_calendar_name }}</strong> calendar in your Google
+        account (not your primary calendar), as all-day events with popup reminders.{% endblocktrans %}
     </p>
 
-    {% guide_hint title="What gets synced" body="Calendar actions and open planning tasks with due dates sync to your dedicated Idea Factory calendar when sync is enabled. Analyze & optimize schedule updates Google events automatically." %}
+    {% trans "What gets synced" as guide_sync_title %}
+    {% trans "Calendar actions and open planning tasks with due dates sync to your dedicated Idea Factory calendar when sync is enabled. Analyze & optimize schedule updates Google events automatically." as guide_sync_body %}
+    {% guide_hint title=guide_sync_title body=guide_sync_body %}
 
     {% if not configured %}
     <div class="mb-6 p-4 rounded-lg bg-amber-50 border border-amber-200 text-amber-900 text-sm" role="alert">
-        <p class="font-semibold">Server not configured</p>
-        <p class="mt-1">An administrator must add Google OAuth credentials to the server <code class="text-xs bg-amber-100 px-1 rounded">.env</code> file. See the setup guide below.</p>
+        <p class="font-semibold">{% trans "Server not configured" %}</p>
+        <p class="mt-1">{% blocktrans %}An administrator must add Google OAuth credentials to the server <code class="text-xs bg-amber-100 px-1 rounded">.env</code> file. See the setup guide below.{% endblocktrans %}</p>
     </div>
     {% elif connected %}
     <div class="mb-6 p-4 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm" role="status">
-        <p class="font-semibold">Connected</p>
+        <p class="font-semibold">{% trans "Connected" %}</p>
         {% if connected_at %}
-        <p class="mt-1">Linked on {{ connected_at|date:"M j, Y" }} at {{ connected_at|time:"g:i A" }}.</p>
+        <p class="mt-1">{% blocktrans with connected_date=connected_at|date:"M j, Y" connected_time=connected_at|time:"g:i A" %}Linked on {{ connected_date }} at {{ connected_time }}.{% endblocktrans %}</p>
         {% endif %}
-        <p class="mt-1">Target calendar: <code class="text-xs bg-emerald-100 px-1 rounded">{{ calendar_id_display }}</code></p>
+        <p class="mt-1">{% trans "Target calendar:" %} <code class="text-xs bg-emerald-100 px-1 rounded">{{ calendar_id_display }}</code></p>
     </div>
     {% else %}
     <div class="mb-6 p-4 rounded-lg bg-slate-100 border border-slate-200 text-slate-700 text-sm" role="status">
-        <p class="font-semibold">Not connected</p>
-        <p class="mt-1">Connect your Google account to create the {{ portal_calendar_name }} calendar and start syncing.</p>
+        <p class="font-semibold">{% trans "Not connected" %}</p>
+        <p class="mt-1">{% blocktrans with portal_calendar_name=portal_calendar_name %}Connect your Google account to create the {{ portal_calendar_name }} calendar and start syncing.{% endblocktrans %}</p>
     </div>
     {% endif %}
 
     <div class="flex flex-wrap gap-3 mb-8">
         {% if configured and not connected %}
         <a href="{% url 'google_calendar_connect' %}" class="btn-primary">
-            Connect Google Calendar
+            {% trans "Connect Google Calendar" %}
         </a>
         {% endif %}
         {% if connected %}
@@ -44,16 +47,16 @@
             {% csrf_token %}
             <button type="submit" class="btn-secondary"
                 {% if not sync_enabled %}disabled aria-disabled="true"{% endif %}
-                aria-label="Sync all existing company calendar actions to Google Calendar"
-                title="{% if not sync_enabled %}Enable sync first{% else %}Create or update Google events on your {{ portal_calendar_name }} calendar{% endif %}">
-                Sync existing events
+                aria-label="{% trans 'Sync all existing company calendar actions to Google Calendar' %}"
+                title="{% if not sync_enabled %}{% trans 'Enable sync first' %}{% else %}{% blocktrans with portal_calendar_name=portal_calendar_name %}Create or update Google events on your {{ portal_calendar_name }} calendar{% endblocktrans %}{% endif %}">
+                {% trans "Sync existing events" %}
             </button>
         </form>
         <form method="post" action="{% url 'google_calendar_disconnect' %}" class="inline" id="google-calendar-disconnect-form">
             {% csrf_token %}
             <button type="submit" class="btn-secondary text-red-700 border-red-200 hover:bg-red-50"
-                aria-label="Disconnect Google Calendar">
-                Disconnect
+                aria-label="{% trans 'Disconnect Google Calendar' %}">
+                {% trans "Disconnect" %}
             </button>
         </form>
         {% endif %}
@@ -67,8 +70,8 @@
             <label class="flex items-start gap-3 cursor-pointer">
                 {{ form.google_calendar_sync_enabled }}
                 <span>
-                    <span class="block text-sm font-medium text-slate-800">Enable sync</span>
-                    <span class="block text-xs text-slate-500 mt-0.5">Turn off to pause syncing without disconnecting Google.</span>
+                    <span class="block text-sm font-medium text-slate-800">{% trans "Enable sync" %}</span>
+                    <span class="block text-xs text-slate-500 mt-0.5">{% trans "Turn off to pause syncing without disconnecting Google." %}</span>
                 </span>
             </label>
         </div>
@@ -76,49 +79,49 @@
             <label class="flex items-start gap-3 cursor-pointer">
                 {{ form.google_calendar_remove_events_on_disconnect }}
                 <span>
-                    <span class="block text-sm font-medium text-slate-800">Remove synced events on disconnect</span>
-                    <span class="block text-xs text-slate-500 mt-0.5">When checked, disconnect deletes Idea Factory events from your {{ portal_calendar_name }} calendar (recommended).</span>
+                    <span class="block text-sm font-medium text-slate-800">{% trans "Remove synced events on disconnect" %}</span>
+                    <span class="block text-xs text-slate-500 mt-0.5">{% blocktrans with portal_calendar_name=portal_calendar_name %}When checked, disconnect deletes Idea Factory events from your {{ portal_calendar_name }} calendar (recommended).{% endblocktrans %}</span>
                 </span>
             </label>
         </div>
         <div>
-            <label for="id_google_calendar_id" class="block text-sm font-medium text-slate-700 mb-1">Calendar ID (advanced)</label>
+            <label for="id_google_calendar_id" class="block text-sm font-medium text-slate-700 mb-1">{% trans "Calendar ID (advanced)" %}</label>
             {{ form.google_calendar_id }}
-            <p class="text-xs text-slate-500 mt-1">Leave empty to use the auto-created <strong>{{ portal_calendar_name }}</strong> calendar. Only set this if you want a different Google calendar.</p>
+            <p class="text-xs text-slate-500 mt-1">{% blocktrans with portal_calendar_name=portal_calendar_name %}Leave empty to use the auto-created <strong>{{ portal_calendar_name }}</strong> calendar. Only set this if you want a different Google calendar.{% endblocktrans %}</p>
         </div>
         <div>
-            <label for="id_google_calendar_reminder_minutes" class="block text-sm font-medium text-slate-700 mb-1">Reminders (minutes before)</label>
+            <label for="id_google_calendar_reminder_minutes" class="block text-sm font-medium text-slate-700 mb-1">{% trans "Reminders (minutes before)" %}</label>
             {{ form.google_calendar_reminder_minutes }}
             <p class="text-xs text-slate-500 mt-1">{{ form.google_calendar_reminder_minutes.help_text }}</p>
         </div>
-        <button type="submit" class="btn-primary">Save preferences</button>
+        <button type="submit" class="btn-primary">{% trans "Save preferences" %}</button>
     </form>
     {% endif %}
 
     <section class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 text-sm text-slate-700" aria-labelledby="setup-guide-heading">
-        <h2 id="setup-guide-heading" class="text-lg font-semibold text-slate-900 mb-4">Setup guide</h2>
+        <h2 id="setup-guide-heading" class="text-lg font-semibold text-slate-900 mb-4">{% trans "Setup guide" %}</h2>
 
-        <h3 class="font-semibold text-slate-800 mt-4 mb-2">For you (company owner)</h3>
+        <h3 class="font-semibold text-slate-800 mt-4 mb-2">{% trans "For you (company owner)" %}</h3>
         <ol class="list-decimal list-inside space-y-2">
-            <li>Sign in to Idea Factory with the account that owns your companies.</li>
-            <li>Open <strong>Google Calendar</strong> in the top navigation (this page).</li>
-            <li>Click <strong>Connect Google Calendar</strong> and approve access (you may need to reconnect after a scope update).</li>
-            <li>A separate <strong>{{ portal_calendar_name }}</strong> calendar is created in Google — events do not go on your primary calendar.</li>
-            <li>Enable sync and set reminders (for example <code class="bg-slate-100 px-1 rounded">60,1440</code>).</li>
-            <li>Use <strong>Sync existing events</strong> to push actions scheduled before you connected.</li>
+            <li>{% trans "Sign in to Idea Factory with the account that owns your companies." %}</li>
+            <li>{% blocktrans %}Open <strong>Google Calendar</strong> in the top navigation (this page).{% endblocktrans %}</li>
+            <li>{% blocktrans %}Click <strong>Connect Google Calendar</strong> and approve access (you may need to reconnect after a scope update).{% endblocktrans %}</li>
+            <li>{% blocktrans with portal_calendar_name=portal_calendar_name %}A separate <strong>{{ portal_calendar_name }}</strong> calendar is created in Google — events do not go on your primary calendar.{% endblocktrans %}</li>
+            <li>{% blocktrans %}Enable sync and set reminders (for example <code class="bg-slate-100 px-1 rounded">60,1440</code>).{% endblocktrans %}</li>
+            <li>{% blocktrans %}Use <strong>Sync existing events</strong> to push actions scheduled before you connected.{% endblocktrans %}</li>
         </ol>
 
-        <h3 class="font-semibold text-slate-800 mt-6 mb-2">For administrators (one-time server setup)</h3>
+        <h3 class="font-semibold text-slate-800 mt-6 mb-2">{% trans "For administrators (one-time server setup)" %}</h3>
         <ol class="list-decimal list-inside space-y-2">
-            <li>Open <a href="https://console.cloud.google.com/" class="text-indigo-600 hover:text-indigo-800" target="_blank" rel="noopener noreferrer">Google Cloud Console</a>.</li>
-            <li>Enable <strong>Google Calendar API</strong> and create an OAuth <strong>Web application</strong> client.</li>
-            <li>Redirect URI: <code class="bg-slate-100 px-1 rounded">https://YOUR_HOST/settings/google-calendar/callback/</code></li>
-            <li>Optional in <code class="bg-slate-100 px-1 rounded">.env</code>: <code class="bg-slate-100 px-1 rounded">GOOGLE_CALENDAR_PORTAL_NAME=Idea Factory</code> (calendar display name).</li>
-            <li>Add test users if the OAuth app is in testing mode.</li>
+            <li>{% blocktrans %}Open <a href="https://console.cloud.google.com/" class="text-indigo-600 hover:text-indigo-800" target="_blank" rel="noopener noreferrer">Google Cloud Console</a>.{% endblocktrans %}</li>
+            <li>{% blocktrans %}Enable <strong>Google Calendar API</strong> and create an OAuth <strong>Web application</strong> client.{% endblocktrans %}</li>
+            <li>{% blocktrans %}Redirect URI: <code class="bg-slate-100 px-1 rounded">https://YOUR_HOST/settings/google-calendar/callback/</code>{% endblocktrans %}</li>
+            <li>{% blocktrans %}Optional in <code class="bg-slate-100 px-1 rounded">.env</code>: <code class="bg-slate-100 px-1 rounded">GOOGLE_CALENDAR_PORTAL_NAME=Idea Factory</code> (calendar display name).{% endblocktrans %}</li>
+            <li>{% trans "Add test users if the OAuth app is in testing mode." %}</li>
         </ol>
 
         <p class="mt-4 text-xs text-slate-500">
-            Full documentation: <code class="bg-slate-100 px-1 rounded">idea_factory/docs/google_calendar_integration.md</code>
+            {% blocktrans %}Full documentation: <code class="bg-slate-100 px-1 rounded">idea_factory/docs/google_calendar_integration.md</code>{% endblocktrans %}
         </p>
     </section>
 </div>
@@ -130,10 +133,12 @@
     if (!form) return;
     var removeOnDisconnect = {{ remove_events_on_disconnect|yesno:"true,false" }};
     var portalName = "{{ portal_calendar_name|escapejs }}";
+    const i18nDisconnectRemove = '{% trans "Disconnect Google Calendar? Synced events on your {name} calendar will be removed from Google."|escapejs %}';
+    const i18nDisconnectKeep = '{% trans "Disconnect Google Calendar? Synced events will stay on your Google Calendar but will no longer update."|escapejs %}';
     form.addEventListener('submit', function (e) {
         var msg = removeOnDisconnect
-            ? "Disconnect Google Calendar? Synced events on your " + portalName + " calendar will be removed from Google."
-            : "Disconnect Google Calendar? Synced events will stay on your Google Calendar but will no longer update.";
+            ? i18nDisconnectRemove.replace('{name}', portalName)
+            : i18nDisconnectKeep;
         if (!window.confirm(msg)) {
             e.preventDefault();
         }

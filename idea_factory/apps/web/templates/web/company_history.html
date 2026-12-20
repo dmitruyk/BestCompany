@@ -1,6 +1,7 @@
 {% extends "base.html" %}
+{% load i18n %}
 
-{% block title %}History - {{ company.name }}{% endblock %}
+{% block title %}{% blocktrans with name=company.name %}History - {{ name }}{% endblocktrans %}{% endblock %}
 
 {% block content %}
 {% include "web/includes/company_header.html" %}
@@ -8,16 +9,16 @@
 {% include "web/includes/company_metrics.html" %}
 
 <header class="mb-6">
-    <h2 class="text-lg font-semibold text-slate-900">Company history</h2>
-    <p class="text-sm text-slate-600 mt-1">Audit log of direction, planning, tasks, and escalations.</p>
+    <h2 class="text-lg font-semibold text-slate-900">{% trans "Company history" %}</h2>
+    <p class="text-sm text-slate-600 mt-1">{% trans "Audit log of direction, planning, tasks, and escalations." %}</p>
 </header>
 
 <details class="mb-6 bg-slate-50 border border-slate-200 rounded-lg p-4 text-sm">
-    <summary class="font-medium text-slate-800 cursor-pointer">Planning context preview (high-level)</summary>
+    <summary class="font-medium text-slate-800 cursor-pointer">{% trans "Planning context preview (high-level)" %}</summary>
     <pre class="mt-2 text-xs text-slate-600 whitespace-pre-wrap overflow-x-auto">{{ context_preview }}</pre>
 </details>
 
-<ol class="relative border-l border-slate-200 ml-3 space-y-6" aria-label="Company timeline">
+<ol class="relative border-l border-slate-200 ml-3 space-y-6" aria-label="{% trans 'Company timeline' %}">
     {% for entry in entries %}
     <li class="ml-6">
         <span class="absolute -left-1.5 flex h-3 w-3 rounded-full bg-indigo-400 ring-4 ring-white" aria-hidden="true"></span>
@@ -25,11 +26,11 @@
         <p class="font-medium text-slate-900 text-sm mt-0.5">{{ entry.get_entry_type_display }}: {{ entry.title }}</p>
         {% if entry.summary %}<p class="text-sm text-slate-600 mt-0.5">{{ entry.summary|truncatewords:40 }}</p>{% endif %}
         {% if entry.related_task %}
-        <a href="{% url 'company_task_detail' company_pk=company.pk task_pk=entry.related_task.pk %}" class="text-xs text-indigo-600 hover:underline">View task</a>
+        <a href="{% url 'company_task_detail' company_pk=company.pk task_pk=entry.related_task.pk %}" class="text-xs text-indigo-600 hover:underline">{% trans "View task" %}</a>
         {% endif %}
     </li>
     {% empty %}
-    <li class="ml-6 text-slate-500 text-sm">No history yet.</li>
+    <li class="ml-6 text-slate-500 text-sm">{% trans "No history yet." %}</li>
     {% endfor %}
 </ol>
 {% endblock %}

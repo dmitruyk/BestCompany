@@ -1,7 +1,8 @@
 {% extends "base.html" %}
+{% load i18n %}
 {% load web_extras %}
 
-{% block title %}Assistant - {{ company.name }}{% endblock %}
+{% block title %}{% trans "Assistant" %} - {{ company.name }}{% endblock %}
 
 {% block content %}
 {% include "web/includes/company_header.html" %}
@@ -9,30 +10,32 @@
 {% include "web/includes/company_metrics.html" %}
 
 <div class="mb-4 p-3 rounded-lg border text-sm {% if assistant_llm_error %}bg-amber-50 border-amber-200 text-amber-900{% else %}bg-slate-50 border-slate-200 text-slate-700{% endif %}">
-    <span class="font-medium">Assistant LLM:</span>
+    <span class="font-medium">{% trans "Assistant LLM:" %}</span>
     {{ assistant_llm.provider }} / {{ assistant_llm.model_id_for_provider }}
     {% if assistant_llm_error %} — {{ assistant_llm_error }}{% endif %}
     {% if show_llm_settings_link %}
-    · <a href="{% url 'llm_settings' %}" class="text-indigo-600 hover:underline font-medium">Change in LLM settings</a>
+    · <a href="{% url 'llm_settings' %}" class="text-indigo-600 hover:underline font-medium">{% trans "Change in LLM settings" %}</a>
     {% endif %}
 </div>
 
 <div class="mb-4 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
     <div>
-        <h2 class="text-xl font-bold text-slate-900">Company Assistant</h2>
-        <p class="text-sm text-slate-600">Ask about status, plans, tasks, and recommendations. When you ask to fix a readiness issue, the assistant can suggest actions you approve before they run.</p>
+        <h2 class="text-xl font-bold text-slate-900">{% trans "Company Assistant" %}</h2>
+        <p class="text-sm text-slate-600">{% trans "Ask about status, plans, tasks, and recommendations. When you ask to fix a readiness issue, the assistant can suggest actions you approve before they run." %}</p>
     </div>
     <form method="post" action="{% url 'company_assistant_new' company_pk=company.pk %}" class="shrink-0">
         {% csrf_token %}
-        <button type="submit" class="btn-primary text-sm">New conversation</button>
+        <button type="submit" class="btn-primary text-sm">{% trans "New conversation" %}</button>
     </form>
 </div>
 
+{% trans "Untitled chat" as untitled_chat %}
+{% trans "chat" as default_chat_label %}
 <div class="flex flex-col lg:flex-row gap-4 min-h-[420px]">
     <aside class="lg:w-56 shrink-0 bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden flex flex-col max-h-[70vh]"
-        aria-label="Conversations">
+        aria-label="{% trans 'Conversations' %}">
         <div class="px-3 py-2 border-b border-slate-200 bg-slate-50">
-            <p class="text-xs font-semibold text-slate-700 uppercase tracking-wide">Conversations</p>
+            <p class="text-xs font-semibold text-slate-700 uppercase tracking-wide">{% trans "Conversations" %}</p>
         </div>
         <ul class="flex-1 overflow-y-auto divide-y divide-slate-100 text-sm">
             {% for conv in conversations %}
@@ -40,43 +43,45 @@
                 <a href="{% url 'company_assistant' company_pk=company.pk %}?conversation={{ conv.pk }}"
                     class="block px-3 py-2.5 pr-10 hover:bg-slate-50 {% if conv.pk == conversation.pk %}text-indigo-800 font-medium{% else %}text-slate-700{% endif %}"
                     {% if conv.pk == conversation.pk %}aria-current="true"{% endif %}>
-                    <span class="line-clamp-2">{{ conv.title|default:"Untitled chat" }}</span>
+                    <span class="line-clamp-2">{{ conv.title|default:untitled_chat }}</span>
                     <span class="text-xs text-slate-500 mt-0.5 block">{{ conv.updated_at|date:"M j, H:i" }}</span>
                 </a>
                 <form method="post" action="{% url 'company_assistant_delete' company_pk=company.pk conversation_pk=conv.pk %}"
                     class="absolute right-1 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 focus-within:opacity-100"
-                    onsubmit="return confirm('Delete this conversation and all its messages?');">
+                    onsubmit="return confirm('{% trans 'Delete this conversation and all its messages?'|escapejs %}');">
                     {% csrf_token %}
                     <button type="submit" class="p-1.5 rounded text-slate-400 hover:text-red-600 hover:bg-red-50"
-                        aria-label="Delete conversation {{ conv.title|default:'chat' }}">
+                        aria-label="{% blocktrans with title=conv.title|default:default_chat_label %}Delete conversation {{ title }}{% endblocktrans %}">
                         <span aria-hidden="true">×</span>
                     </button>
                 </form>
             </li>
             {% empty %}
-            <li class="px-3 py-4 text-slate-500 text-xs">No conversations yet.</li>
+            <li class="px-3 py-4 text-slate-500 text-xs">{% trans "No conversations yet." %}</li>
             {% endfor %}
         </ul>
     </aside>
 
     <div class="flex-1 min-w-0 flex flex-col">
         {% company_assistant_examples as assistant_examples %}
-        {% guide_hint title="What to ask" body="Follow-up questions work in this thread — the assistant sees earlier turns in this conversation." examples=assistant_examples fill_input_id="assistant-content" %}
+        {% trans "What to ask" as guide_ask_title %}
+        {% trans "Follow-up questions work in this thread — the assistant sees earlier turns in this conversation." as guide_ask_body %}
+        {% guide_hint title=guide_ask_title body=guide_ask_body examples=assistant_examples fill_input_id="assistant-content" %}
 
-        <div class="bg-white rounded-xl shadow-sm border border-slate-200 flex flex-col flex-1 max-h-[70vh]" role="region" aria-label="Company assistant conversation">
+        <div class="bg-white rounded-xl shadow-sm border border-slate-200 flex flex-col flex-1 max-h-[70vh]" role="region" aria-label="{% trans 'Company assistant conversation' %}">
             <div class="flex-1 overflow-y-auto p-6 space-y-4" id="assistant-messages">
                 {% for msg in chat_messages %}
                 <div class="assistant-exchange space-y-2" data-message-id="{{ msg.id }}">
                     <div class="flex justify-end">
                         <div class="max-w-[85%] rounded-lg bg-indigo-100 text-indigo-900 px-4 py-2">
-                            <p class="text-sm font-medium text-indigo-800 mb-1">You</p>
+                            <p class="text-sm font-medium text-indigo-800 mb-1">{% trans "You" %}</p>
                             <p class="whitespace-pre-wrap text-sm">{{ msg.user_content }}</p>
                         </div>
                     </div>
                     {% if msg.assistant_response %}
                     <div class="flex justify-start assistant-reply">
                         <div class="max-w-[90%] rounded-lg bg-slate-100 text-slate-800 px-4 py-2">
-                            <p class="text-sm font-medium text-slate-700 mb-1">Assistant</p>
+                            <p class="text-sm font-medium text-slate-700 mb-1">{% trans "Assistant" %}</p>
                             <div class="text-sm assistant-response-body">{{ msg.assistant_response|assistant_response_html }}</div>
                             {% include "web/includes/assistant_proposed_actions.html" with actions=msg.proposed_actions.all can_manage=can_manage_company %}
                         </div>
@@ -84,19 +89,19 @@
                     {% else %}
                     <div class="flex justify-start assistant-pending" aria-live="polite">
                         <div class="max-w-[85%] rounded-lg bg-slate-50 text-slate-600 px-4 py-2 border border-slate-200">
-                            <p class="text-sm font-medium text-slate-700 mb-1">Assistant</p>
-                            <p class="text-sm text-slate-500 animate-pulse">Thinking…</p>
+                            <p class="text-sm font-medium text-slate-700 mb-1">{% trans "Assistant" %}</p>
+                            <p class="text-sm text-slate-500 animate-pulse">{% trans "Thinking…" %}</p>
                         </div>
                     </div>
                     {% endif %}
                 </div>
                 {% empty %}
-                <p class="text-slate-600 text-center py-6" id="assistant-empty">No messages in this conversation yet. Ask a question below.</p>
+                <p class="text-slate-600 text-center py-6" id="assistant-empty">{% trans "No messages in this conversation yet. Ask a question below." %}</p>
                 {% endfor %}
             </div>
             <div class="border-t border-slate-200 p-4 shrink-0">
                 <p class="text-xs text-slate-500 mb-2" id="assistant-input-hint">
-                    {% if chat_pending %}Waiting for a response…{% else %}Follow-ups in this thread include prior Q&amp;A.{% endif %}
+                    {% if chat_pending %}{% trans "Waiting for a response…" %}{% else %}{% trans "Follow-ups in this thread include prior Q&A." %}{% endif %}
                 </p>
                 <p class="text-xs text-red-600 mb-2 hidden" id="assistant-error" role="alert"></p>
                 <form method="post" action="{% url 'company_assistant_send' company_pk=company.pk %}" id="assistant-form">
@@ -105,11 +110,11 @@
                     <div class="flex gap-2">
                         <input type="text" name="content" id="assistant-content" required maxlength="2000"
                             class="form-control flex-1 min-w-0"
-                            placeholder="e.g. Do I have any tasks? Then ask follow-ups here."
+                            placeholder="{% trans 'e.g. Do I have any tasks? Then ask follow-ups here.' %}"
                             aria-describedby="assistant-input-hint"
-                            aria-label="Your question to the company assistant"
+                            aria-label="{% trans 'Your question to the company assistant' %}"
                             {% if chat_pending %}disabled{% endif %}>
-                        <button type="submit" class="btn-primary shrink-0" id="assistant-send-btn" {% if chat_pending %}disabled{% endif %}>Ask</button>
+                        <button type="submit" class="btn-primary shrink-0" id="assistant-send-btn" {% if chat_pending %}disabled{% endif %}>{% trans "Ask" %}</button>
                     </div>
                 </form>
             </div>
@@ -132,6 +137,23 @@
     const hintEl = document.getElementById('assistant-input-hint');
     const errorEl = document.getElementById('assistant-error');
     const csrfToken = document.querySelector('[name=csrfmiddlewaretoken]').value;
+    const i18nYou = '{% trans "You"|escapejs %}';
+    const i18nAssistant = '{% trans "Assistant"|escapejs %}';
+    const i18nThinking = '{% trans "Thinking…"|escapejs %}';
+    const i18nWaiting = '{% trans "Waiting for a response…"|escapejs %}';
+    const i18nFollowups = '{% trans "Follow-ups in this thread include prior Q&A."|escapejs %}';
+    const i18nApprove = '{% trans "Approve"|escapejs %}';
+    const i18nReject = '{% trans "Reject"|escapejs %}';
+    const i18nOwnerOnly = '{% trans "Only the company owner can approve actions."|escapejs %}';
+    const i18nFailed = '{% trans "Failed"|escapejs %}';
+    const i18nFailedDot = '{% trans "Failed."|escapejs %}';
+    const i18nRejected = '{% trans "Rejected."|escapejs %}';
+    const i18nSuggestedActions = '{% trans "Suggested actions"|escapejs %}';
+    const i18nDone = '{% trans "Done."|escapejs %}';
+    const i18nApproveFailed = '{% trans "Approve failed"|escapejs %}';
+    const i18nRejectFailed = '{% trans "Reject failed"|escapejs %}';
+    const i18nSendFailed = '{% trans "Send failed"|escapejs %}';
+    const i18nCouldNotSend = '{% trans "Could not send message."|escapejs %}';
 
     if (!form || !input) return;
 
@@ -149,8 +171,8 @@
         input.disabled = waiting;
         sendBtn.disabled = waiting;
         hintEl.textContent = waiting
-            ? 'Waiting for a response…'
-            : 'Follow-ups in this thread include prior Q&A.';
+            ? i18nWaiting
+            : i18nFollowups;
     }
 
     function showError(msg) {
@@ -173,14 +195,14 @@
         wrap.innerHTML =
             '<div class="flex justify-end">' +
                 '<div class="max-w-[85%] rounded-lg bg-indigo-100 text-indigo-900 px-4 py-2">' +
-                    '<p class="text-sm font-medium text-indigo-800 mb-1">You</p>' +
+                    '<p class="text-sm font-medium text-indigo-800 mb-1">' + i18nYou + '</p>' +
                     '<p class="whitespace-pre-wrap text-sm assistant-user-text"></p>' +
                 '</div>' +
             '</div>' +
             '<div class="flex justify-start assistant-pending" aria-live="polite">' +
                 '<div class="max-w-[85%] rounded-lg bg-slate-50 text-slate-600 px-4 py-2 border border-slate-200">' +
-                    '<p class="text-sm font-medium text-slate-700 mb-1">Assistant</p>' +
-                    '<p class="text-sm text-slate-500 animate-pulse">Thinking…</p>' +
+                    '<p class="text-sm font-medium text-slate-700 mb-1">' + i18nAssistant + '</p>' +
+                    '<p class="text-sm text-slate-500 animate-pulse">' + i18nThinking + '</p>' +
                 '</div>' +
             '</div>';
         wrap.querySelector('.assistant-user-text').textContent = userContent;
@@ -205,19 +227,19 @@
         if (action.status === 'pending') {
             inner += '<div class="mt-3 flex flex-wrap gap-2 assistant-action-buttons">';
             if (canManage) {
-                inner += '<button type="button" class="assistant-action-approve btn-primary text-xs py-1.5 px-3">Approve</button>';
-                inner += '<button type="button" class="assistant-action-reject btn-secondary text-xs py-1.5 px-3">Reject</button>';
+                inner += '<button type="button" class="assistant-action-approve btn-primary text-xs py-1.5 px-3">' + i18nApprove + '</button>';
+                inner += '<button type="button" class="assistant-action-reject btn-secondary text-xs py-1.5 px-3">' + i18nReject + '</button>';
             } else {
-                inner += '<p class="text-xs text-slate-500">Only the company owner can approve actions.</p>';
+                inner += '<p class="text-xs text-slate-500">' + i18nOwnerOnly + '</p>';
             }
             inner += '</div>';
         } else if (action.status === 'completed' && action.result_message) {
             inner += '<div class="text-xs text-green-800 mt-2 assistant-action-result">' +
                 escapeHtml(action.result_message) + '</div>';
         } else if (action.status === 'failed') {
-            inner += '<p class="text-xs text-red-700 mt-2">' + escapeHtml(action.result_message || 'Failed') + '</p>';
+            inner += '<p class="text-xs text-red-700 mt-2">' + escapeHtml(action.result_message || i18nFailed) + '</p>';
         } else if (action.status === 'rejected') {
-            inner += '<p class="text-xs text-slate-500 mt-2">Rejected.</p>';
+            inner += '<p class="text-xs text-slate-500 mt-2">' + i18nRejected + '</p>';
         }
         card.innerHTML = inner;
         return card;
@@ -230,8 +252,8 @@
         if (!wrap) {
             wrap = document.createElement('div');
             wrap.className = 'assistant-proposed-actions mt-3 space-y-2';
-            wrap.setAttribute('aria-label', 'Suggested actions');
-            wrap.innerHTML = '<p class="text-xs font-semibold text-slate-600 uppercase tracking-wide">Suggested actions</p>';
+            wrap.setAttribute('aria-label', i18nSuggestedActions);
+            wrap.innerHTML = '<p class="text-xs font-semibold text-slate-600 uppercase tracking-wide">' + i18nSuggestedActions + '</p>';
             reply.appendChild(wrap);
         }
         wrap.querySelectorAll('.assistant-action-card').forEach(function (el) { el.remove(); });
@@ -254,18 +276,18 @@
             if (action.result_message_html) {
                 resultEl.innerHTML = action.result_message_html;
             } else {
-                resultEl.textContent = action.result_message || 'Done.';
+                resultEl.textContent = action.result_message || i18nDone;
             }
             card.appendChild(resultEl);
         } else if (action.status === 'failed') {
             const p = document.createElement('p');
             p.className = 'text-xs text-red-700 mt-2';
-            p.textContent = action.result_message || 'Failed.';
+            p.textContent = action.result_message || i18nFailedDot;
             card.appendChild(p);
         } else if (action.status === 'rejected') {
             const p = document.createElement('p');
             p.className = 'text-xs text-slate-500 mt-2';
-            p.textContent = 'Rejected.';
+            p.textContent = i18nRejected;
             card.appendChild(p);
         }
     }
@@ -287,7 +309,7 @@
                 })
                     .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, data: d }; }); })
                     .then(function (res) {
-                        if (!res.ok) throw new Error(res.data.error || 'Approve failed');
+                        if (!res.ok) throw new Error(res.data.error || i18nApproveFailed);
                         updateActionCard(card, res.data.action);
                         showError('');
                     })
@@ -312,7 +334,7 @@
                 })
                     .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, data: d }; }); })
                     .then(function (res) {
-                        if (!res.ok) throw new Error(res.data.error || 'Reject failed');
+                        if (!res.ok) throw new Error(res.data.error || i18nRejectFailed);
                         updateActionCard(card, res.data.action);
                     })
                     .catch(function (err) { showError(err.message); });
@@ -327,7 +349,7 @@
         reply.className = 'flex justify-start assistant-reply';
         reply.innerHTML =
             '<div class="max-w-[90%] rounded-lg bg-slate-100 text-slate-800 px-4 py-3">' +
-                '<p class="text-sm font-medium text-slate-700 mb-1">Assistant</p>' +
+                '<p class="text-sm font-medium text-slate-700 mb-1">' + i18nAssistant + '</p>' +
                 '<div class="text-sm assistant-response-body"></div>' +
             '</div>';
         const body = reply.querySelector('.assistant-response-body');
@@ -381,7 +403,7 @@
         })
             .then(function (r) {
                 return r.json().then(function (data) {
-                    if (!r.ok) throw new Error(data.error || 'Send failed');
+                    if (!r.ok) throw new Error(data.error || i18nSendFailed);
                     return data;
                 });
             })
@@ -392,7 +414,7 @@
             })
             .catch(function (err) {
                 setWaiting(false);
-                showError(err.message || 'Could not send message.');
+                showError(err.message || i18nCouldNotSend);
             });
     });
 

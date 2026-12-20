@@ -127,3 +127,21 @@ The **Assistant** tab (`CompanyAssistantMessage`) answers owner/team questions. 
 - `LLM_PROVIDER=openai`: Uses OPENAI_API_KEY, OPENAI_MODEL
 
 Provider can be overridden per request via the form dropdown.
+
+## Languages
+
+The web UI is available in English and Ukrainian.
+
+- Source strings stay in English and are marked with Django gettext (`{% trans %}`, `gettext`).
+- Ukrainian copy lives in `locale/uk/LC_MESSAGES/django.po` and is compiled to `django.mo`.
+- The header **EN / UK** switcher posts to `set_language`, stores the choice in the `django_language` cookie, and saves it on `UserProfile.preferred_language` for signed-in users.
+- User-entered titles, prompts, and previously generated agent text stay in the language they were written. New assistant, agent chat, panel, planning, task, and report replies follow the owner's selected language.
+- Metric identifiers such as `weighted_progress_percent` stay unchanged.
+
+Update translations after UI copy changes:
+
+```bash
+python manage.py makemessages -l uk
+# edit locale/uk/LC_MESSAGES/django.po
+python manage.py compilemessages -l uk
+```

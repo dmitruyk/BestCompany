@@ -1,18 +1,22 @@
 {% extends "base.html" %}
+{% load i18n %}
 {% load web_extras %}
 
-{% block title %}New Idea Request - Idea Factory{% endblock %}
+{% block title %}{% trans "New Idea Request - Idea Factory" %}{% endblock %}
 
 {% block content %}
 <div class="max-w-2xl">
-    <h1 class="text-2xl font-bold text-slate-900 mb-6">New Idea Request</h1>
+    <h1 class="text-2xl font-bold text-slate-900 mb-6">{% trans "New Idea Request" %}</h1>
 
     {% new_idea_examples as idea_examples %}
-    {% guide_hint title="What to write in your request" body="Describe the business problem, who the customer is, constraints (budget, timeline, geography), and what success looks like. The more specific you are, the better agent analysis will be." examples=idea_examples examples_label="Example prompts to adapt" %}
+    {% trans "What to write in your request" as guide_title %}
+    {% trans "Describe the business problem, who the customer is, constraints (budget, timeline, geography), and what success looks like. The more specific you are, the better agent analysis will be." as guide_body %}
+    {% trans "Example prompts to adapt" as guide_examples_label %}
+    {% guide_hint title=guide_title body=guide_body examples=idea_examples examples_label=guide_examples_label %}
 
     {% if provider_error %}
     <div class="mb-6 p-4 rounded-lg bg-amber-50 border border-amber-200 text-amber-800">
-        <p class="font-medium">Provider configuration error</p>
+        <p class="font-medium">{% trans "Provider configuration error" %}</p>
         <p class="text-sm mt-1">{{ provider_error }}</p>
     </div>
     {% endif %}
@@ -26,26 +30,26 @@
     <form method="post" action="{% url 'new_idea' %}" enctype="multipart/form-data" class="space-y-6 bg-white rounded-xl shadow-sm border border-slate-200 p-6">
         {% csrf_token %}
         <div>
-            <label for="title" class="block text-sm font-medium text-slate-700 mb-1">Title</label>
-            <input type="text" name="title" id="title" maxlength="255" placeholder="e.g. SaaS for local bakeries"
+            <label for="title" class="block text-sm font-medium text-slate-700 mb-1">{% trans "Title" %}</label>
+            <input type="text" name="title" id="title" maxlength="255" placeholder="{% trans 'e.g. SaaS for local bakeries' %}"
                 class="form-control"
                 value="{{ request.POST.title|default:'' }}">
         </div>
         <div>
-            <label for="prompt" class="block text-sm font-medium text-slate-700 mb-1">Prompt <span class="text-red-500">*</span></label>
+            <label for="prompt" class="block text-sm font-medium text-slate-700 mb-1">{% trans "Prompt" %} <span class="text-red-500">*</span></label>
             <textarea name="prompt" id="prompt" rows="6" required
-                placeholder="Problem, target customer, constraints (budget, timeline), and what success looks like…"
+                placeholder="{% trans 'Problem, target customer, constraints (budget, timeline), and what success looks like…' %}"
                 class="form-control">{{ request.POST.prompt|default:'' }}</textarea>
-            <p class="text-xs text-slate-500 mt-1">Required. Include who it is for, what problem you solve, and any limits agents should respect.</p>
+            <p class="text-xs text-slate-500 mt-1">{% trans "Required. Include who it is for, what problem you solve, and any limits agents should respect." %}</p>
         </div>
         <div>
-            <label for="pdf_documents" class="block text-sm font-medium text-slate-700 mb-1">PDF documents (optional)</label>
-            <p class="text-xs text-slate-500 mb-2">Attach up to 5 PDFs (10 MB each). Text is extracted and included as context for agents.</p>
+            <label for="pdf_documents" class="block text-sm font-medium text-slate-700 mb-1">{% trans "PDF documents (optional)" %}</label>
+            <p class="text-xs text-slate-500 mb-2">{% trans "Attach up to 5 PDFs (10 MB each). Text is extracted and included as context for agents." %}</p>
             <input type="file" name="pdf_documents" id="pdf_documents" accept="application/pdf,.pdf" multiple
                 class="block w-full text-sm text-slate-600 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-medium file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100">
         </div>
         <div>
-            <label for="provider" class="block text-sm font-medium text-slate-700 mb-1">LLM Provider</label>
+            <label for="provider" class="block text-sm font-medium text-slate-700 mb-1">{% trans "LLM Provider" %}</label>
             <select name="provider" id="provider" class="form-control">
                 {% for value, label in providers %}
                 <option value="{{ value }}" {% if request.POST.provider == value or not request.POST.provider and default_provider == value %}selected{% endif %}>{{ label }}</option>
@@ -53,16 +57,16 @@
             </select>
         </div>
         <div>
-            <label for="model_id" class="block text-sm font-medium text-slate-700 mb-1">Model</label>
+            <label for="model_id" class="block text-sm font-medium text-slate-700 mb-1">{% trans "Model" %}</label>
             <select name="model_id" id="model_id" class="form-control">
-                <optgroup label="Ollama (tool-capable)">
-                    <option value="" data-provider="ollama">Use default (gpt-oss:20b)</option>
+                <optgroup label="{% trans 'Ollama (tool-capable)' %}">
+                    <option value="" data-provider="ollama">{% trans "Use default (gpt-oss:20b)" %}</option>
                     {% for value, label in ollama_models %}
                     <option value="{{ value }}" data-provider="ollama" {% if request.POST.model_id == value %}selected{% endif %}>{{ label }}</option>
                     {% endfor %}
                 </optgroup>
-                <optgroup label="OpenAI">
-                    <option value="" data-provider="openai">Use default (gpt-4o-mini)</option>
+                <optgroup label="{% trans 'OpenAI' %}">
+                    <option value="" data-provider="openai">{% trans "Use default (gpt-4o-mini)" %}</option>
                     {% for value, label in openai_models %}
                     <option value="{{ value }}" data-provider="openai" {% if request.POST.model_id == value %}selected{% endif %}>{{ label }}</option>
                     {% endfor %}
@@ -96,10 +100,10 @@
         </script>
         <div class="flex gap-4">
             <button type="submit" class="inline-flex items-center px-4 py-2 rounded-lg bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700 disabled:opacity-50" {% if provider_error %}disabled{% endif %}>
-                Run Now
+                {% trans "Run Now" %}
             </button>
             <a href="{% url 'home' %}" class="inline-flex items-center px-4 py-2 rounded-lg border border-slate-300 text-slate-700 text-sm font-medium hover:bg-slate-50">
-                Cancel
+                {% trans "Cancel" %}
             </a>
         </div>
     </form>

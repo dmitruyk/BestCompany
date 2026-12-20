@@ -1,35 +1,42 @@
 {% extends "base.html" %}
+{% load i18n %}
 {% load web_extras %}
 
-{% block title %}Calendar - {{ company.name }}{% endblock %}
+{% block title %}{% trans "Calendar" %} - {{ company.name }}{% endblock %}
 
 {% block content %}
-{% guide_hint title="How to use the calendar" body="Tap or click a day to see scheduled actions. Use + Add Action for manual tasks. Colored chips show status: planned (amber), in progress (blue), done (green). Today is highlighted with a ring. Selected director actions appear here after you schedule them." %}
-{% guide_hint title="Google Calendar sync" body="Open Google Calendar in the top menu to connect your account. Scheduled actions sync as all-day events with reminders (for example 1 hour and 1 day before)." %}
-{% guide_hint title="Optimize schedule" body="Use Analyze & optimize schedule to redistribute open task due dates (violet chips). Moved tasks update your Google Calendar when sync is enabled. Calendar actions (amber/blue/green) keep their dates unless linked to a moved task." %}
+{% trans "How to use the calendar" as guide_calendar_title %}
+{% trans "Tap or click a day to see scheduled actions. Use + Add Action for manual tasks. Colored chips show status: planned (amber), in progress (blue), done (green). Today is highlighted with a ring. Selected director actions appear here after you schedule them." as guide_calendar_body %}
+{% guide_hint title=guide_calendar_title body=guide_calendar_body %}
+{% trans "Google Calendar sync" as guide_gcal_title %}
+{% trans "Open Google Calendar in the top menu to connect your account. Scheduled actions sync as all-day events with reminders (for example 1 hour and 1 day before)." as guide_gcal_body %}
+{% guide_hint title=guide_gcal_title body=guide_gcal_body %}
+{% trans "Optimize schedule" as guide_optimize_title %}
+{% trans "Use Analyze & optimize schedule to redistribute open task due dates (violet chips). Moved tasks update your Google Calendar when sync is enabled. Calendar actions (amber/blue/green) keep their dates unless linked to a moved task." as guide_optimize_body %}
+{% guide_hint title=guide_optimize_title body=guide_optimize_body %}
 
 {% include "web/includes/company_header.html" %}
 {% include "web/includes/company_nav.html" %}
 {% if counts.calendar_overdue > 0 %}
 <p class="mb-4 text-sm font-medium text-red-800 bg-red-50 border border-red-200 rounded-lg px-3 py-2" role="alert">
-    {{ counts.calendar_overdue }} overdue action{{ counts.calendar_overdue|pluralize }} — open the day view and update status or defer.
+    {% blocktrans count n=counts.calendar_overdue %}{{ n }} overdue action — open the day view and update status or defer.{% plural %}{{ n }} overdue actions — open the day view and update status or defer.{% endblocktrans %}
 </p>
 {% endif %}
 
 <header class="mb-4 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
     <div class="min-w-0">
-        <h2 class="text-lg font-semibold text-slate-900">Calendar</h2>
+        <h2 class="text-lg font-semibold text-slate-900">{% trans "Calendar" %}</h2>
         <p class="mt-1 text-sm text-slate-600">
-            <time datetime="{{ today|date:'Y-m-d' }}">Today: {{ today|date:"l, F j, Y" }}</time>
+            <time datetime="{{ today|date:'Y-m-d' }}">{% trans "Today:" %} {{ today|date:"l, F j, Y" }}</time>
         </p>
     </div>
-    <nav class="flex flex-wrap items-center gap-2 shrink-0" aria-label="Calendar navigation">
+    <nav class="flex flex-wrap items-center gap-2 shrink-0" aria-label="{% trans 'Calendar navigation' %}">
         {% if has_prev %}
         <a href="{% url 'company_calendar' company_pk=company.pk %}?year={{ prev_year }}&month={{ prev_month }}"
             class="btn-secondary min-w-[2.75rem] px-3"
-            aria-label="Previous month">←</a>
+            aria-label="{% trans 'Previous month' %}">←</a>
         {% else %}
-        <span class="btn-secondary min-w-[2.75rem] px-3 opacity-40 pointer-events-none" aria-disabled="true" aria-label="No earlier months">←</span>
+        <span class="btn-secondary min-w-[2.75rem] px-3 opacity-40 pointer-events-none" aria-disabled="true" aria-label="{% trans 'No earlier months' %}">←</span>
         {% endif %}
         <span class="px-3 py-2 text-sm font-semibold text-slate-800 tabular-nums min-w-[9rem] text-center" aria-live="polite">
             <span class="hidden sm:inline">{{ month_name }}</span>
@@ -38,11 +45,11 @@
         </span>
         <a href="{% url 'company_calendar' company_pk=company.pk %}?year={{ next_year }}&month={{ next_month }}"
             class="btn-secondary min-w-[2.75rem] px-3"
-            aria-label="Next month">→</a>
+            aria-label="{% trans 'Next month' %}">→</a>
         {% if can_go_today and not is_current_month %}
         <a href="{% url 'company_calendar' company_pk=company.pk %}?year={{ today.year }}&month={{ today.month }}"
             class="btn-secondary"
-            aria-label="Go to current month">Today</a>
+            aria-label="{% trans 'Go to current month' %}">{% trans "Today" %}</a>
         {% endif %}
         {% if can_manage_company %}
         <form method="post" action="{% url 'company_calendar_optimize' company_pk=company.pk %}" class="w-full sm:w-auto">
@@ -51,60 +58,60 @@
             <input type="hidden" name="month" value="{{ month }}">
             <button type="submit" class="btn-secondary w-full sm:w-auto"
                 {% if schedulable_task_count < 2 %}disabled{% endif %}
-                aria-label="Analyze and optimize task schedule"
-                title="{% if schedulable_task_count < 2 %}Need at least two open tasks with due dates{% else %}Use AI to close gaps between task due dates{% endif %}">
-                Analyze &amp; optimize schedule
+                aria-label="{% trans 'Analyze and optimize task schedule' %}"
+                title="{% if schedulable_task_count < 2 %}{% trans 'Need at least two open tasks with due dates' %}{% else %}{% trans 'Use AI to close gaps between task due dates' %}{% endif %}">
+                {% trans "Analyze & optimize schedule" %}
             </button>
         </form>
         {% endif %}
         <a href="{% url 'calendar_action_add' company_pk=company.pk %}"
             class="btn-primary w-full sm:w-auto">
-            + Add Action
+            {% trans "+ Add Action" %}
         </a>
     </nav>
 </header>
 
-<div class="mb-4 flex flex-wrap gap-x-4 gap-y-2 text-xs text-slate-600" role="list" aria-label="Action status legend">
+<div class="mb-4 flex flex-wrap gap-x-4 gap-y-2 text-xs text-slate-600" role="list" aria-label="{% trans 'Action status legend' %}">
     <span class="inline-flex items-center gap-1.5" role="listitem">
-        <span class="h-2.5 w-2.5 rounded-full bg-amber-400" aria-hidden="true"></span> Planned
+        <span class="h-2.5 w-2.5 rounded-full bg-amber-400" aria-hidden="true"></span> {% trans "Planned" %}
     </span>
     <span class="inline-flex items-center gap-1.5" role="listitem">
-        <span class="h-2.5 w-2.5 rounded-full bg-blue-500" aria-hidden="true"></span> In progress
+        <span class="h-2.5 w-2.5 rounded-full bg-blue-500" aria-hidden="true"></span> {% trans "In progress" %}
     </span>
     <span class="inline-flex items-center gap-1.5" role="listitem">
-        <span class="h-2.5 w-2.5 rounded-full bg-green-500" aria-hidden="true"></span> Done
+        <span class="h-2.5 w-2.5 rounded-full bg-green-500" aria-hidden="true"></span> {% trans "Done" %}
     </span>
     <span class="inline-flex items-center gap-1.5" role="listitem">
-        <span class="h-6 w-6 rounded-full ring-2 ring-indigo-600 ring-inset inline-flex items-center justify-center text-[10px] font-bold text-indigo-700" aria-hidden="true">•</span> Current day
+        <span class="h-6 w-6 rounded-full ring-2 ring-indigo-600 ring-inset inline-flex items-center justify-center text-[10px] font-bold text-indigo-700" aria-hidden="true">•</span> {% trans "Current day" %}
     </span>
     <span class="inline-flex items-center gap-1.5" role="listitem">
-        <span class="h-2.5 w-2.5 rounded-full bg-violet-400" aria-hidden="true"></span> Task due (AI/human)
+        <span class="h-2.5 w-2.5 rounded-full bg-violet-400" aria-hidden="true"></span> {% trans "Task due (AI/human)" %}
     </span>
 </div>
 
 <section class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden"
-    aria-label="{{ month_name }} {{ year }} calendar">
+    aria-label="{% blocktrans with month_name=month_name year=year %}{{ month_name }} {{ year }} calendar{% endblocktrans %}">
     <div class="grid grid-cols-7 bg-slate-50 border-b border-slate-200" role="row">
         <div class="py-2 text-center text-[10px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wide" role="columnheader" scope="col">
-            <span class="md:hidden">M</span><span class="hidden md:inline">Mon</span>
+            <span class="md:hidden">{% trans "M" %}</span><span class="hidden md:inline">{% trans "Mon" %}</span>
         </div>
         <div class="py-2 text-center text-[10px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wide" role="columnheader" scope="col">
-            <span class="md:hidden">Tu</span><span class="hidden md:inline">Tue</span>
+            <span class="md:hidden">{% trans "Tu" %}</span><span class="hidden md:inline">{% trans "Tue" %}</span>
         </div>
         <div class="py-2 text-center text-[10px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wide" role="columnheader" scope="col">
-            <span class="md:hidden">W</span><span class="hidden md:inline">Wed</span>
+            <span class="md:hidden">{% trans "W" %}</span><span class="hidden md:inline">{% trans "Wed" %}</span>
         </div>
         <div class="py-2 text-center text-[10px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wide" role="columnheader" scope="col">
-            <span class="md:hidden">Th</span><span class="hidden md:inline">Thu</span>
+            <span class="md:hidden">{% trans "Th" %}</span><span class="hidden md:inline">{% trans "Thu" %}</span>
         </div>
         <div class="py-2 text-center text-[10px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wide" role="columnheader" scope="col">
-            <span class="md:hidden">F</span><span class="hidden md:inline">Fri</span>
+            <span class="md:hidden">{% trans "F" %}</span><span class="hidden md:inline">{% trans "Fri" %}</span>
         </div>
         <div class="py-2 text-center text-[10px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wide" role="columnheader" scope="col">
-            <span class="md:hidden">Sa</span><span class="hidden md:inline">Sat</span>
+            <span class="md:hidden">{% trans "Sa" %}</span><span class="hidden md:inline">{% trans "Sat" %}</span>
         </div>
         <div class="py-2 text-center text-[10px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wide" role="columnheader" scope="col">
-            <span class="md:hidden">Su</span><span class="hidden md:inline">Sun</span>
+            <span class="md:hidden">{% trans "Su" %}</span><span class="hidden md:inline">{% trans "Sun" %}</span>
         </div>
     </div>
 
@@ -120,7 +127,7 @@
                 <a href="{% url 'company_calendar_date' company_pk=company.pk year=d.year month=d.month day=d.day %}"
                     class="flex flex-col h-full min-h-[3.25rem] sm:min-h-[4.75rem] md:min-h-[6rem] p-1.5 sm:p-2 rounded-lg transition-colors hover:bg-indigo-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-1 {% if is_today %}ring-2 ring-indigo-600 ring-inset{% endif %}"
                     {% if is_today %}aria-current="date"{% endif %}
-                    aria-label="{{ d|date:'l, F j, Y' }}{% if entries %}, {{ entries|length }} action{{ entries|length|pluralize }}{% endif %}">
+                    aria-label="{% if entries %}{% blocktrans count n=entries|length with day_label=d|date:'l, F j, Y' %}{{ day_label }}, {{ n }} action{% plural %}{{ day_label }}, {{ n }} actions{% endblocktrans %}{% else %}{{ d|date:'l, F j, Y' }}{% endif %}">
                     <span class="text-xs sm:text-sm font-semibold tabular-nums self-start
                         {% if is_today %}inline-flex h-6 w-6 sm:h-7 sm:w-7 items-center justify-center rounded-full bg-indigo-600 text-white
                         {% elif d.month != month %}text-slate-400
@@ -149,7 +156,7 @@
                         </span>
                         {% endfor %}
                         {% for task in day_tasks|slice:":2" %}
-                        <span class="block text-xs truncate rounded px-1 py-0.5 bg-violet-100 text-violet-800" title="Planning task">
+                        <span class="block text-xs truncate rounded px-1 py-0.5 bg-violet-100 text-violet-800" title="{% trans 'Planning task' %}">
                             {% if task.assignee_type == 'human' or task.assigned_human %}👤{% else %}🤖{% endif %} {{ task.title }}
                         </span>
                         {% endfor %}

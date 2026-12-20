@@ -3,6 +3,8 @@ import os
 
 from django.conf import settings
 from django.db import models
+from django.utils.translation import gettext_lazy as _
+
 
 class UserProfile(models.Model):
     """Extended settings for Django auth users."""
@@ -15,6 +17,11 @@ class UserProfile(models.Model):
     must_change_password = models.BooleanField(
         default=False,
         help_text="When True, user must set a new password before using the app.",
+    )
+    preferred_language = models.CharField(
+        max_length=8,
+        default="en",
+        help_text="UI language: en (English) or uk (Ukrainian).",
     )
     can_create_ideas = models.BooleanField(
         default=True,
@@ -62,8 +69,8 @@ class ServiceLLMConfig(models.Model):
     """
 
     class Provider(models.TextChoices):
-        OLLAMA = "ollama", "Ollama (local)"
-        OPENAI = "openai", "OpenAI"
+        OLLAMA = "ollama", _("Ollama (local)")
+        OPENAI = "openai", _("OpenAI")
 
     id = models.PositiveSmallIntegerField(primary_key=True, default=1, editable=False)
     default_provider = models.CharField(
@@ -147,5 +154,5 @@ class ServiceLLMConfig(models.Model):
             "ollama_model_id": os.environ.get("OLLAMA_MODEL_ID", "gpt-oss:20b"),
             "openai_model_id": os.environ.get("OPENAI_MODEL", "gpt-4o-mini"),
         }
-        obj, _ = cls.objects.get_or_create(id=1, defaults=defaults)
+        obj, _created = cls.objects.get_or_create(id=1, defaults=defaults)
         return obj

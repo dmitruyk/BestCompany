@@ -1,16 +1,17 @@
 {% extends "base.html" %}
+{% load i18n %}
 
-{% block title %}New report - {{ company.name }}{% endblock %}
+{% block title %}{% trans "New report" %} - {{ company.name }}{% endblock %}
 
 {% block content %}
 {% include "web/includes/company_header.html" %}
 {% include "web/includes/company_nav.html" %}
 
-<p class="mb-4"><a href="{% url 'company_reports' company_pk=company.pk %}" class="link-back">← Reports</a></p>
+<p class="mb-4"><a href="{% url 'company_reports' company_pk=company.pk %}" class="link-back">← {% trans "Reports" %}</a></p>
 
 <section class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm max-w-3xl">
-    <h2 class="text-lg font-semibold text-slate-900 mb-2">Request an analytics report</h2>
-    <p class="text-sm text-slate-600 mb-4">Upload data, search the internet, or do both. The finished report is saved in company history and object storage.</p>
+    <h2 class="text-lg font-semibold text-slate-900 mb-2">{% trans "Request an analytics report" %}</h2>
+    <p class="text-sm text-slate-600 mb-4">{% trans "Upload data, search the internet, or do both. The finished report is saved in company history and object storage." %}</p>
 
     <form method="post" enctype="multipart/form-data" class="space-y-4">
         {% csrf_token %}
@@ -18,33 +19,33 @@
         <input type="hidden" name="previous_report" value="{{ previous_report }}" />
         {% endif %}
         <div>
-            <label for="title" class="block text-sm font-medium text-slate-700 mb-1">Title</label>
+            <label for="title" class="block text-sm font-medium text-slate-700 mb-1">{% trans "Title" %}</label>
             <input id="title" name="title" type="text" maxlength="255" class="form-control"
-                placeholder="Optional short title" />
+                placeholder="{% trans 'Optional short title' %}" />
         </div>
         <div>
-            <label for="direction" class="block text-sm font-medium text-slate-700 mb-1">Direction or question</label>
+            <label for="direction" class="block text-sm font-medium text-slate-700 mb-1">{% trans "Direction or question" %}</label>
             <textarea id="direction" name="direction" required maxlength="4000" rows="5" class="form-control"
-                placeholder="e.g. Compare CRM pricing for 20-person sales teams in North America"></textarea>
+                placeholder="{% trans 'e.g. Compare CRM pricing for 20-person sales teams in North America' %}"></textarea>
         </div>
         <div>
-            <label for="input_notes" class="block text-sm font-medium text-slate-700 mb-1">Notes for the analyst</label>
+            <label for="input_notes" class="block text-sm font-medium text-slate-700 mb-1">{% trans "Notes for the analyst" %}</label>
             <textarea id="input_notes" name="input_notes" maxlength="4000" rows="3" class="form-control"
-                placeholder="Audience, constraints, or columns to focus on"></textarea>
+                placeholder="{% trans 'Audience, constraints, or columns to focus on' %}"></textarea>
         </div>
         <div>
-            <label for="files" class="block text-sm font-medium text-slate-700 mb-1">Data files</label>
+            <label for="files" class="block text-sm font-medium text-slate-700 mb-1">{% trans "Data files" %}</label>
             <input id="files" name="files" type="file" multiple class="form-control"
                 accept=".pdf,.txt,.md,.csv,.json,.png,.jpg,.jpeg,.webp,.docx,.xlsx"
                 aria-describedby="files-help" />
-            <p id="files-help" class="text-xs text-slate-500 mt-1">Up to 8 files, 10 MB each. PDF, CSV, JSON, text, and images.</p>
+            <p id="files-help" class="text-xs text-slate-500 mt-1">{% trans "Up to 8 files, 10 MB each. PDF, CSV, JSON, text, and images." %}</p>
         </div>
         <div class="flex items-start gap-2">
             <input id="search_web" name="search_web" type="checkbox" class="mt-1" checked
                 {% if not web_search_available %}disabled{% endif %} />
-            <label for="search_web" class="text-sm text-slate-700">Search the internet for current sources</label>
+            <label for="search_web" class="text-sm text-slate-700">{% trans "Search the internet for current sources" %}</label>
         </div>
-        <button type="submit" class="btn-primary">Generate report</button>
+        <button type="submit" class="btn-primary">{% trans "Generate report" %}</button>
     </form>
 </section>
 {% endblock %}

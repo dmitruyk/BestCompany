@@ -67,6 +67,24 @@ def test_is_ollama_model_openai_returns_false(monkeypatch: pytest.MonkeyPatch) -
 
 
 @pytest.mark.django_db
+def test_openai_model_params_for_gpt6_luna(monkeypatch: pytest.MonkeyPatch) -> None:
+    """GPT-6 Luna rejects max_tokens, so the client must send max_completion_tokens."""
+    monkeypatch.setenv("OPENAI_API_KEY", "sk-fake")
+    captured: dict = {}
+
+    class FakeOpenAIModel:
+        def __init__(self, **kwargs):
+            captured.update(kwargs)
+
+    monkeypatch.setattr("strands.models.openai.OpenAIModel", FakeOpenAIModel)
+    from apps.agents.providers import _get_openai_model
+
+    _get_openai_model("gpt-6-luna")
+    assert captured["model_id"] == "gpt-6-luna"
+    assert captured["params"] == {"max_completion_tokens": 4096}
+
+
+@pytest.mark.django_db
 def test_get_openai_model_raises_without_key(monkeypatch: pytest.MonkeyPatch) -> None:
     """OpenAI model raises when OPENAI_API_KEY is missing."""
     from apps.core.models import ServiceLLMConfig

@@ -21,7 +21,8 @@ from .agents import (
     run_prompt_generator,
 )
 from .confidence import adjust_confidence, count_unknown_assumptions
-from .providers import get_model_for_idea, validate_provider_config
+from .llm_errors import is_openai_quota_exhausted, user_facing_pipeline_error
+from .providers import get_model_for_idea, get_ollama_fallback_model, validate_provider_config
 from .schemas import (
     CritiqueOutput,
     EstimateOutput,
@@ -127,6 +128,25 @@ def _run_steps(
         if v is not None
     }
     agents_involved = list(agent_outputs.keys())
+    quota_fallback_used = False
+
+    def _call_with_quota_fallback(run_callable: Callable[..., tuple[Any, dict]], *args):
+        nonlocal provider_model, quota_fallback_used
+        try:
+            return run_callable(provider_model, *args)
+        except Exception as exc:
+            if quota_fallback_used or not is_openai_quota_exhausted(exc):
+                raise
+            fallback_model = get_ollama_fallback_model(idea_request)
+            if fallback_model is None:
+                raise
+            logger.warning(
+                "OpenAI quota exhausted for idea %s; falling back to Ollama",
+                idea_request.pk,
+            )
+            provider_model = fallback_model
+            quota_fallback_used = True
+            return run_callable(provider_model, *args)
 
     for i in range(start_index, len(PIPELINE_STEPS)):
         try:
@@ -154,8 +174,8 @@ def _run_steps(
                 return
 
             try:
-                out, metrics = run_fn(
-                    provider_model, request_prompt, context, improvement_hint
+                out, metrics = _call_with_quota_fallback(
+                    run_fn, request_prompt, context, improvement_hint
                 )
             except IntegrityError as e:
                 logger.exception("IntegrityError (idea may have been deleted): %s", e)
@@ -173,10 +193,10 @@ def _run_steps(
                         f"{agent_name} (retry {retry_count})" if retry_count else agent_name,
                         role,
                         None,
-                        {"error": str(e)},
+                        {"error": user_facing_pipeline_error(e)},
                         context,
                         failed=True,
-                        error=str(e),
+                        error=user_facing_pipeline_error(e),
                     )
                 except IntegrityError:
                     return
@@ -204,12 +224,31 @@ def _run_steps(
                 logger.info("Pipeline stopped before evaluator: idea %s", idea_request.pk)
                 return
 
-            eval_out, eval_metrics = run_evaluator(
-                provider_model,
-                agent_name,
-                json.dumps(out.model_dump(), indent=2) if out and hasattr(out, "model_dump") else "{}",
-                request_prompt[:600],
-            )
+            try:
+                eval_out, eval_metrics = _call_with_quota_fallback(
+                    run_evaluator,
+                    agent_name,
+                    json.dumps(out.model_dump(), indent=2) if out and hasattr(out, "model_dump") else "{}",
+                    request_prompt[:600],
+                )
+            except Exception as e:
+                logger.exception("Evaluator error: %s", e)
+                try:
+                    _save_agent_run(
+                        idea_request,
+                        f"Evaluator ({agent_name})",
+                        AgentRun.Role.EVALUATOR,
+                        None,
+                        {"error": user_facing_pipeline_error(e)},
+                        context,
+                        failed=True,
+                        error=user_facing_pipeline_error(e),
+                    )
+                except IntegrityError:
+                    return
+                idea_request.status = IdeaRequest.Status.FAILED
+                idea_request.save(update_fields=["status", "updated_at"])
+                return
             _save_agent_run(
                 idea_request,
                 f"Evaluator ({agent_name})",
@@ -231,14 +270,33 @@ def _run_steps(
                 logger.info("Pipeline stopped before prompt generator: idea %s", idea_request.pk)
                 return
 
-            pg_out, pg_metrics = run_prompt_generator(
-                provider_model,
-                agent_name,
-                json.dumps(out.model_dump(), indent=2) if out and hasattr(out, "model_dump") else "{}",
-                eval_out.feedback if eval_out else "Quality below threshold",
-                eval_out.improvement_suggestions if eval_out else [],
-                request_prompt,
-            )
+            try:
+                pg_out, pg_metrics = _call_with_quota_fallback(
+                    run_prompt_generator,
+                    agent_name,
+                    json.dumps(out.model_dump(), indent=2) if out and hasattr(out, "model_dump") else "{}",
+                    eval_out.feedback if eval_out else "Quality below threshold",
+                    eval_out.improvement_suggestions if eval_out else [],
+                    request_prompt,
+                )
+            except Exception as e:
+                logger.exception("Prompt Generator error: %s", e)
+                try:
+                    _save_agent_run(
+                        idea_request,
+                        f"Prompt Generator ({agent_name})",
+                        AgentRun.Role.PROMPT_GENERATOR,
+                        None,
+                        {"error": user_facing_pipeline_error(e)},
+                        context,
+                        failed=True,
+                        error=user_facing_pipeline_error(e),
+                    )
+                except IntegrityError:
+                    return
+                idea_request.status = IdeaRequest.Status.FAILED
+                idea_request.save(update_fields=["status", "updated_at"])
+                return
             _save_agent_run(
                 idea_request,
                 f"Prompt Generator ({agent_name})",

@@ -1,6 +1,24 @@
-"""Middleware for access control."""
+"""Middleware for access control and UI language."""
 from django.shortcuts import redirect
 from django.urls import reverse
+from django.utils import translation
+
+from apps.core.i18n import language_from_request, normalize_language_code
+
+
+class UserLanguageMiddleware:
+    """Activate the user's saved language when no language cookie is set yet."""
+
+    def __init__(self, get_response):
+        self.get_response = get_response
+
+    def __call__(self, request):
+        language = language_from_request(request)
+        translation.activate(language)
+        request.LANGUAGE_CODE = translation.get_language()
+        response = self.get_response(request)
+        response.headers.setdefault("Content-Language", normalize_language_code(language))
+        return response
 
 
 class MustChangePasswordMiddleware:
@@ -18,6 +36,7 @@ class MustChangePasswordMiddleware:
         "/favicon.ico",
         "/favicon.svg",
         "/apple-touch-icon.png",
+        "/i18n/",
     )
 
     def __init__(self, get_response):

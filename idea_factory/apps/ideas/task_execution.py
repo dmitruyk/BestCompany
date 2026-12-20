@@ -34,14 +34,18 @@ class TaskExecutionResult:
 
 def explain_task_skip(task: CompanyTask) -> str:
     """Human-readable reason why automatic execution will not pick this task."""
+    from django.utils.translation import gettext as _
+
     if task.status != CompanyTask.Status.TODO:
-        return f"status is {task.get_status_display()} (need To Do)"
+        return _("status is %(status)s (need To Do)") % {
+            "status": task.get_status_display()
+        }
     if task.assignee_type == CompanyTask.AssigneeType.HUMAN:
-        return "assigned to human (only AI agent tasks run automatically)"
+        return _("assigned to human (only AI agent tasks run automatically)")
     if not task.assigned_agent_id:
-        return "no AI agent assigned"
+        return _("no AI agent assigned")
     if task.is_blocked_by_dependencies:
-        return "blocked by unfinished dependencies"
+        return _("blocked by unfinished dependencies")
     return "eligible"
 
 
@@ -261,6 +265,10 @@ this without a human (legal, payment, external account, physical world), set nee
                 "\n\nYou are executing an assigned company task. Be specific and actionable "
                 "in result_summary. Do not invent URLs or credentials."
             )
+            from apps.core.i18n import activate_user_language, response_language_instruction
+
+            language_code = activate_user_language(locked.company.owner)
+            system += "\n\n" + response_language_instruction(language_code)
 
             try:
                 from apps.agents.providers import get_model_for_idea as _get_exec_model

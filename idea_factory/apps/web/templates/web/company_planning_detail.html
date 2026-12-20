@@ -1,23 +1,24 @@
 {% extends "base.html" %}
+{% load i18n %}
 
-{% block title %}Planning session - {{ company.name }}{% endblock %}
+{% block title %}{% blocktrans with name=company.name %}Planning session - {{ name }}{% endblocktrans %}{% endblock %}
 
 {% block content %}
 {% include "web/includes/company_header.html" %}
 {% include "web/includes/company_nav.html" %}
 
 <header class="mb-6">
-    <a href="{% url 'company_planning' company_pk=company.pk %}" class="text-sm text-indigo-600 hover:underline">← Planning sessions</a>
-    <h2 class="text-xl font-bold text-slate-900 mt-1">Planning session</h2>
+    <a href="{% url 'company_planning' company_pk=company.pk %}" class="text-sm text-indigo-600 hover:underline">← {% trans "Planning sessions" %}</a>
+    <h2 class="text-xl font-bold text-slate-900 mt-1">{% trans "Planning session" %}</h2>
     <p class="text-sm text-slate-600 mt-1">
-        {{ session.get_trigger_display }} · week {{ session.week_start|date:"M j, Y" }}
+        {{ session.get_trigger_display }} · {% trans "week" %} {{ session.week_start|date:"M j, Y" }}
         · <span id="session-status">{{ session.get_status_display }}</span>
     </p>
 </header>
 
 {% if session.status == 'IN_PROGRESS' or session.status == 'DRAFT' %}
 <div id="planning-poll" class="mb-4 text-sm text-blue-700 bg-blue-50 border border-blue-200 rounded-lg p-3" role="status" aria-live="polite">
-    Planning in progress… this page will refresh when complete.
+    {% trans "Planning in progress… this page will refresh when complete." %}
 </div>
 <script>
 (function () {
@@ -40,15 +41,15 @@
 
 {% if session.summary %}
 <section class="mb-6 bg-white rounded-xl border border-slate-200 p-6">
-    <h2 class="text-lg font-semibold text-slate-900 mb-2">Summary</h2>
+    <h2 class="text-lg font-semibold text-slate-900 mb-2">{% trans "Summary" %}</h2>
     <p class="text-sm text-slate-700 whitespace-pre-line">{{ session.summary }}</p>
 </section>
 {% endif %}
 
 <section>
     <div class="flex justify-between items-center mb-3">
-        <h2 class="text-lg font-semibold text-slate-900">Tasks ({{ tasks|length }})</h2>
-        <a href="{% url 'company_tasks' company_pk=company.pk %}" class="text-sm text-indigo-600 hover:underline">Open task board →</a>
+        <h2 class="text-lg font-semibold text-slate-900">{% blocktrans with n=tasks|length %}Tasks ({{ n }}){% endblocktrans %}</h2>
+        <a href="{% url 'company_tasks' company_pk=company.pk %}" class="text-sm text-indigo-600 hover:underline">{% trans "Open task board →" %}</a>
     </div>
     <div class="space-y-2">
         {% for task in tasks %}
@@ -56,13 +57,13 @@
             <a href="{% url 'company_task_detail' company_pk=company.pk task_pk=task.pk %}" class="font-medium text-slate-900 hover:text-indigo-700">{{ task.title }}</a>
             <span class="text-slate-500 ml-2">{{ task.get_status_display }}</span>
             {% if task.dependencies.all %}
-            <p class="text-xs text-slate-500 mt-1">Depends: {% for dep in task.dependencies.all %}{{ dep.depends_on.title }}{% if not forloop.last %}, {% endif %}{% endfor %}</p>
+            <p class="text-xs text-slate-500 mt-1">{% trans "Depends:" %} {% for dep in task.dependencies.all %}{{ dep.depends_on.title }}{% if not forloop.last %}, {% endif %}{% endfor %}</p>
             {% endif %}
-            {% if task.assigned_agent %}<p class="text-xs text-slate-500">{{ task.assigned_agent.name }}</p>{% elif task.assigned_human %}<p class="text-xs text-slate-500">{{ task.assigned_human.name }} (human)</p>{% endif %}
+            {% if task.assigned_agent %}<p class="text-xs text-slate-500">{{ task.assigned_agent.name }}</p>{% elif task.assigned_human %}<p class="text-xs text-slate-500">{{ task.assigned_human.name }} ({% trans "human" %})</p>{% endif %}
         </div>
         {% empty %}
         {% if session.status == 'COMPLETED' %}
-        <p class="text-slate-500">No tasks were generated.</p>
+        <p class="text-slate-500">{% trans "No tasks were generated." %}</p>
         {% endif %}
         {% endfor %}
     </div>

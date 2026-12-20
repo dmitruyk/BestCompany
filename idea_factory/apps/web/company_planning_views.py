@@ -9,6 +9,7 @@ from io import BytesIO
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from django.views.decorators.http import require_http_methods, require_POST
+from django.utils.translation import gettext as _
 
 from apps.core.access import (
     get_company_for_user,
@@ -102,15 +103,15 @@ def company_market_investigation_start(
     """Spawn parallel web-research tasks and a synthesis task for market investigation."""
     company = get_company_for_user(request.user, company_pk)
     if not user_can_manage_company(request.user, company):
-        messages.error(request, "You do not have permission to start market investigations.")
+        messages.error(request, _("You do not have permission to start market investigations."))
         return redirect("company_tasks", company_pk=company_pk)
     if company.status != Company.Status.ACTIVE:
-        messages.error(request, "Company must be active to start investigations.")
+        messages.error(request, _("Company must be active to start investigations."))
         return redirect("company_tasks", company_pk=company_pk)
 
     topic = request.POST.get("topic", "").strip()
     if not topic:
-        messages.error(request, "Enter a market or competitor topic to investigate.")
+        messages.error(request, _("Enter a market or competitor topic to investigate."))
         return redirect("company_tasks", company_pk=company_pk)
 
     try:
@@ -120,7 +121,7 @@ def company_market_investigation_start(
         return redirect("company_tasks", company_pk=company_pk)
     except Exception:
         logger.exception("Market investigation failed for company %s", company.pk)
-        messages.error(request, "Could not create market investigation tasks.")
+        messages.error(request, _("Could not create market investigation tasks."))
         return redirect("company_tasks", company_pk=company_pk)
 
     messages.success(request, investigation_status_message(company, group_id))
@@ -133,16 +134,18 @@ def company_tasks_run_now(request: HttpRequest, company_pk: str) -> HttpResponse
     """Run eligible agent tasks immediately (same logic as the background ticker)."""
     company = get_company_for_user(request.user, company_pk)
     if company.status != Company.Status.ACTIVE:
-        messages.error(request, "Company must be active to run tasks.")
+        messages.error(request, _("Company must be active to run tasks."))
         return redirect("company_tasks", company_pk=company_pk)
 
     runnable = get_runnable_tasks(company, limit=10)
     if not runnable:
         messages.warning(
             request,
-            "No agent tasks are ready. Tasks must be To Do, assigned to an AI agent, "
-            "and not blocked by dependencies. "
-            "Human-assigned tasks must be completed manually.",
+            _(
+                "No agent tasks are ready. Tasks must be To Do, assigned to an AI agent, "
+                "and not blocked by dependencies. "
+                "Human-assigned tasks must be completed manually."
+            ),
         )
         return redirect("company_tasks", company_pk=company_pk)
 
@@ -155,21 +158,32 @@ def company_tasks_run_now(request: HttpRequest, company_pk: str) -> HttpResponse
         logger.exception("Manual task execution failed for company %s", company.pk)
         messages.error(
             request,
-            "Task execution failed. Check LLM settings and server logs.",
+            _("Task execution failed. Check LLM settings and server logs."),
         )
         return redirect("company_tasks", company_pk=company_pk)
 
     parts: list[str] = []
     if result.tasks_completed:
-        parts.append(f"Completed {result.tasks_completed} task(s).")
+        parts.append(
+            _("Completed %(count)s task(s).") % {"count": result.tasks_completed}
+        )
     if result.tasks_partial:
-        parts.append(f"{result.tasks_partial} task(s) in progress with partial results.")
+        parts.append(
+            _("%(count)s task(s) in progress with partial results.")
+            % {"count": result.tasks_partial}
+        )
     if result.tasks_escalated:
-        parts.append(f"Escalated {result.tasks_escalated} task(s) to human.")
+        parts.append(
+            _("Escalated %(count)s task(s) to human.")
+            % {"count": result.tasks_escalated}
+        )
     if result.tasks_failed:
-        parts.append(f"{result.tasks_failed} task(s) failed (reverted to To Do).")
+        parts.append(
+            _("%(count)s task(s) failed (reverted to To Do).")
+            % {"count": result.tasks_failed}
+        )
     if not parts:
-        parts.append("No tasks were executed.")
+        parts.append(_("No tasks were executed."))
     messages.success(request, " ".join(parts))
     return redirect("company_tasks", company_pk=company_pk)
 
@@ -195,7 +209,7 @@ def company_task_detail(
 
     if request.method == "POST":
         if not user_can_update_task(request.user, task):
-            messages.error(request, "You cannot update this task.")
+            messages.error(request, _("You cannot update this task."))
             return redirect("company_task_detail", company_pk=company_pk, task_pk=task_pk)
         _apply_task_update(
             request,
@@ -304,7 +318,7 @@ def _apply_task_update(
             summary=f"{task.get_status_display()} · {task.progress_percent}%",
             related_task=task,
         )
-    messages.success(request, "Task updated.")
+    messages.success(request, _("Task updated."))
 
 
 @login_required
@@ -337,7 +351,10 @@ def company_task_escalate(
         summary="Escalated to human — agent could not complete.",
         related_task=task,
     )
-    messages.warning(request, f"Task «{task.title}» escalated to human.")
+    messages.warning(
+        request,
+        _("Task «%(title)s» escalated to human.") % {"title": task.title},
+    )
     return redirect("company_task_detail", company_pk=company_pk, task_pk=task_pk)
 
 
@@ -356,7 +373,7 @@ def company_planning(request: HttpRequest, company_pk: str) -> HttpResponse:
 def company_planning_start(request: HttpRequest, company_pk: str) -> HttpResponse:
     company = get_company_for_user(request.user, company_pk)
     if company.status != Company.Status.ACTIVE:
-        messages.error(request, "Company must be active to run planning.")
+        messages.error(request, _("Company must be active to run planning."))
         return redirect("company_planning", company_pk=company_pk)
 
     session = start_planning_session(
@@ -365,7 +382,7 @@ def company_planning_start(request: HttpRequest, company_pk: str) -> HttpRespons
         user=request.user,
     )
     spawn_planning_process(str(session.pk))
-    messages.success(request, "Planning session started. Refresh when complete.")
+    messages.success(request, _("Planning session started. Refresh when complete."))
     return redirect("company_planning_detail", company_pk=company_pk, session_pk=session.pk)
 
 
@@ -426,7 +443,7 @@ def company_direction(request: HttpRequest, company_pk: str) -> HttpResponse:
                 "Direction verified with founders",
                 summary=direction.statement[:500],
             )
-            messages.success(request, "Direction marked as founder-verified.")
+            messages.success(request, _("Direction marked as founder-verified."))
         elif statement:
             if direction:
                 direction.is_active = False
@@ -442,7 +459,7 @@ def company_direction(request: HttpRequest, company_pk: str) -> HttpResponse:
                 "Strategic direction set",
                 summary=statement[:500],
             )
-            messages.success(request, "Strategic direction saved.")
+            messages.success(request, _("Strategic direction saved."))
         return redirect("company_direction", company_pk=company_pk)
 
     directions = company.strategic_directions.all()[:10]
@@ -481,7 +498,7 @@ def company_task_delete(
 ) -> HttpResponse:
     company = get_company_for_user(request.user, company_pk)
     if not user_can_manage_company(request.user, company):
-        messages.error(request, "You cannot delete this task.")
+        messages.error(request, _("You cannot delete this task."))
         return redirect("company_task_detail", company_pk=company_pk, task_pk=task_pk)
     task = get_object_or_404(CompanyTask, pk=task_pk, company=company)
     task.soft_delete(request.user)
@@ -492,7 +509,10 @@ def company_task_delete(
         summary="Task soft-deleted; still visible to admins.",
         related_task=task,
     )
-    messages.success(request, f"Task «{task.title}» deleted.")
+    messages.success(
+        request,
+        _("Task «%(title)s» deleted.") % {"title": task.title},
+    )
     return redirect("company_tasks", company_pk=company_pk)
 
 
@@ -503,7 +523,7 @@ def company_task_restore(
 ) -> HttpResponse:
     company = get_company_for_user(request.user, company_pk)
     if not is_app_admin(request.user):
-        messages.error(request, "Only admins can restore deleted tasks.")
+        messages.error(request, _("Only admins can restore deleted tasks."))
         return redirect("company_tasks", company_pk=company_pk)
     task = get_object_or_404(CompanyTask.all_objects, pk=task_pk, company=company)
     task.restore()
@@ -514,7 +534,10 @@ def company_task_restore(
         summary="Task restored by admin.",
         related_task=task,
     )
-    messages.success(request, f"Task «{task.title}» restored.")
+    messages.success(
+        request,
+        _("Task «%(title)s» restored.") % {"title": task.title},
+    )
     return redirect("company_task_detail", company_pk=company_pk, task_pk=task_pk)
 
 
@@ -528,16 +551,16 @@ def company_task_file_upload(
     company = get_company_for_user(request.user, company_pk)
     task = _task_for_user(request, company, task_pk)
     if task.is_deleted:
-        messages.error(request, "Restore the task before adding files.")
+        messages.error(request, _("Restore the task before adding files."))
         return redirect("company_task_detail", company_pk=company_pk, task_pk=task_pk)
     if not user_can_update_task(request.user, task) and not user_can_manage_company(
         request.user, company
     ):
-        messages.error(request, "You cannot add files to this task.")
+        messages.error(request, _("You cannot add files to this task."))
         return redirect("company_task_detail", company_pk=company_pk, task_pk=task_pk)
     uploaded = request.FILES.get("file")
     if not uploaded:
-        messages.error(request, "Choose a file to upload.")
+        messages.error(request, _("Choose a file to upload."))
         return redirect("company_task_detail", company_pk=company_pk, task_pk=task_pk)
     stored, err = save_user_task_file(
         company=company, task=task, uploaded=uploaded, user=request.user
@@ -545,7 +568,10 @@ def company_task_file_upload(
     if err:
         messages.error(request, err)
     else:
-        messages.success(request, f"Saved {stored.original_filename}.")
+        messages.success(
+            request,
+            _("Saved %(filename)s.") % {"filename": stored.original_filename},
+        )
     return redirect("company_task_detail", company_pk=company_pk, task_pk=task_pk)
 
 
@@ -584,11 +610,14 @@ def company_task_file_delete(
     company = get_company_for_user(request.user, company_pk)
     task = _task_for_user(request, company, task_pk)
     if not user_can_manage_company(request.user, company):
-        messages.error(request, "You cannot delete this file.")
+        messages.error(request, _("You cannot delete this file."))
         return redirect("company_task_detail", company_pk=company_pk, task_pk=task_pk)
     stored = get_object_or_404(CompanyStoredFile, pk=file_pk, company=company, task=task)
     soft_delete_stored_file(stored, request.user)
-    messages.success(request, f"Deleted {stored.original_filename}.")
+    messages.success(
+        request,
+        _("Deleted %(filename)s.") % {"filename": stored.original_filename},
+    )
     return redirect("company_task_detail", company_pk=company_pk, task_pk=task_pk)
 
 
@@ -599,13 +628,16 @@ def company_task_file_restore(
 ) -> HttpResponse:
     company = get_company_for_user(request.user, company_pk)
     if not is_app_admin(request.user):
-        messages.error(request, "Only admins can restore deleted files.")
+        messages.error(request, _("Only admins can restore deleted files."))
         return redirect("company_task_detail", company_pk=company_pk, task_pk=task_pk)
     task = _task_for_user(request, company, task_pk)
     stored = get_object_or_404(
         CompanyStoredFile.all_objects, pk=file_pk, company=company, task=task
     )
     stored.restore()
-    messages.success(request, f"Restored {stored.original_filename}.")
+    messages.success(
+        request,
+        _("Restored %(filename)s.") % {"filename": stored.original_filename},
+    )
     return redirect("company_task_detail", company_pk=company_pk, task_pk=task_pk)
     return render(request, "web/company_history.html", ctx)

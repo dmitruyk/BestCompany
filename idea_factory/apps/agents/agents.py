@@ -8,6 +8,7 @@ from typing import Any, Optional
 from strands import Agent
 from strands.models.model import Model
 
+from .llm_errors import is_openai_quota_exhausted
 from .providers import is_ollama_model
 from .schemas import (
     CritiqueOutput,
@@ -230,6 +231,8 @@ If web_search is unavailable, use fetch_url_summary on known industry URLs. If w
         )
         return out, m
     except Exception as e:
+        if is_openai_quota_exhausted(e):
+            raise
         logger.exception("InternetExplorer failed: %s", e)
         fallback = InternetExplorerOutput(
             sources_checked=[],
@@ -373,6 +376,8 @@ Assess quality. Output EvaluatorOutput schema."""
             model, f"Evaluator ({agent_being_evaluated})", system, user, EvaluatorOutput
         )
     except Exception as e:
+        if is_openai_quota_exhausted(e):
+            raise
         logger.exception("Evaluator failed: %s", e)
         # Default to acceptable on evaluator failure so we don't block pipeline
         fallback = EvaluatorOutput(
@@ -414,6 +419,8 @@ Produce improved_instructions for the retry. Output PromptGeneratorOutput schema
             PromptGeneratorOutput,
         )
     except Exception as e:
+        if is_openai_quota_exhausted(e):
+            raise
         logger.exception("PromptGenerator failed: %s", e)
         fallback = PromptGeneratorOutput(
             improved_instructions=f"Please improve based on: {evaluator_feedback}",

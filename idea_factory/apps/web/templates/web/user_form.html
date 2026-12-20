@@ -1,11 +1,12 @@
 {% extends "base.html" %}
+{% load i18n %}
 
-{% block title %}{% if is_create %}New user{% else %}Edit {{ edit_user.username }}{% endif %} - Idea Factory{% endblock %}
+{% block title %}{% if is_create %}{% trans "New user" %}{% else %}{% blocktrans with username=edit_user.username %}Edit {{ username }}{% endblocktrans %}{% endif %} - {% trans "Idea Factory" %}{% endblock %}
 
 {% block content %}
 <div class="mb-4">
-    <a href="{% url 'user_list' %}" class="text-sm text-indigo-600 hover:text-indigo-800">← Users</a>
-    <h1 class="text-2xl font-bold text-slate-900 mt-1">{% if is_create %}New user{% else %}Edit {{ edit_user.username }}{% endif %}</h1>
+    <a href="{% url 'user_list' %}" class="text-sm text-indigo-600 hover:text-indigo-800">{% trans "← Users" %}</a>
+    <h1 class="text-2xl font-bold text-slate-900 mt-1">{% if is_create %}{% trans "New user" %}{% else %}{% blocktrans with username=edit_user.username %}Edit {{ username }}{% endblocktrans %}{% endif %}</h1>
 </div>
 
 <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 max-w-lg">
@@ -29,7 +30,7 @@
         </div>
         {% endfor %}
         <button type="submit" class="inline-flex items-center px-4 py-2 rounded-lg bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700">
-            {% if is_create %}Create user{% else %}Save changes{% endif %}
+            {% if is_create %}{% trans "Create user" %}{% else %}{% trans "Save changes" %}{% endif %}
         </button>
     </form>
 </div>

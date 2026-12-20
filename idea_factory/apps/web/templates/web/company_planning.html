@@ -1,10 +1,13 @@
 {% extends "base.html" %}
+{% load i18n %}
 {% load web_extras %}
 
-{% block title %}Planning - {{ company.name }}{% endblock %}
+{% block title %}{% blocktrans with name=company.name %}Planning - {{ name }}{% endblocktrans %}{% endblock %}
 
 {% block content %}
-{% guide_hint title="Weekly planning" body="Run planning each Monday or anytime you need new task scope. The planner uses direction, pipeline KPIs, completed results, and open work summaries. Review tasks on the Tasks tab and run agent work when ready." %}
+{% trans "Weekly planning" as hint_title %}
+{% trans "Run planning each Monday or anytime you need new task scope. The planner uses direction, pipeline KPIs, completed results, and open work summaries. Review tasks on the Tasks tab and run agent work when ready." as hint_body %}
+{% guide_hint title=hint_title body=hint_body %}
 
 {% include "web/includes/company_header.html" %}
 {% include "web/includes/company_nav.html" %}
@@ -12,31 +15,31 @@
 
 <header class="mb-6 flex flex-col gap-4 sm:flex-row sm:justify-between sm:items-start">
     <div>
-        <h2 class="text-lg font-semibold text-slate-900">Planning sessions</h2>
-        <p class="text-sm text-slate-600 mt-1">Week of {{ week_start|date:"l, F j, Y" }}</p>
+        <h2 class="text-lg font-semibold text-slate-900">{% trans "Planning sessions" %}</h2>
+        <p class="text-sm text-slate-600 mt-1">{% blocktrans with week=week_start|date:"l, F j, Y" %}Week of {{ week }}{% endblocktrans %}</p>
     </div>
     <form method="post" action="{% url 'company_planning_start' company_pk=company.pk %}">
         {% csrf_token %}
-        <button type="submit" class="btn-primary" {% if company.status != 'ACTIVE' %}disabled{% endif %}>Start planning now</button>
+        <button type="submit" class="btn-primary" {% if company.status != 'ACTIVE' %}disabled{% endif %}>{% trans "Start planning now" %}</button>
     </form>
 </header>
 
 {% if direction %}
 <div class="mb-6 p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm">
-    <span class="font-medium text-slate-800">Active direction</span>
-    {% if direction.founder_verified %}<span class="text-emerald-700">(verified)</span>{% else %}<span class="text-amber-700">(draft)</span>{% endif %}
+    <span class="font-medium text-slate-800">{% trans "Active direction" %}</span>
+    {% if direction.founder_verified %}<span class="text-emerald-700">({% trans "verified" %})</span>{% else %}<span class="text-amber-700">({% trans "draft" %})</span>{% endif %}
     <p class="text-slate-600 mt-1">{{ direction.statement|truncatewords:50 }}</p>
-    <a href="{% url 'company_direction' company_pk=company.pk %}" class="text-indigo-600 text-xs hover:underline mt-2 inline-block">Edit direction</a>
+    <a href="{% url 'company_direction' company_pk=company.pk %}" class="text-indigo-600 text-xs hover:underline mt-2 inline-block">{% trans "Edit direction" %}</a>
 </div>
 {% else %}
 <p class="mb-6 text-sm text-amber-800 bg-amber-50 border border-amber-200 rounded-lg p-3">
-    <a href="{% url 'company_direction' company_pk=company.pk %}" class="font-medium underline">Set strategic direction</a> with founders before planning.
+    <a href="{% url 'company_direction' company_pk=company.pk %}" class="font-medium underline">{% trans "Set strategic direction" %}</a> {% trans "with founders before planning." %}
 </p>
 {% endif %}
 
 {% if dev_plan.kpis %}
 <div class="mb-6 p-4 rounded-xl border border-indigo-100 bg-indigo-50/30 text-sm">
-    <p class="font-medium text-slate-800">KPIs guiding this plan</p>
+    <p class="font-medium text-slate-800">{% trans "KPIs guiding this plan" %}</p>
     <ul class="mt-2 list-disc list-inside text-slate-700">
         {% for k in dev_plan.kpis %}
         <li>{{ k }}</li>
@@ -60,9 +63,9 @@
         {% if session.summary %}<p class="text-sm text-slate-600 mt-1 line-clamp-2">{{ session.summary|truncatewords:30 }}</p>{% endif %}
     </a>
     {% empty %}
-    <p class="text-slate-500 p-6 bg-white rounded-xl border border-slate-200">No planning sessions yet.</p>
+    <p class="text-slate-500 p-6 bg-white rounded-xl border border-slate-200">{% trans "No planning sessions yet." %}</p>
     {% endfor %}
 </div>
 
-<p class="mt-6 text-xs text-slate-500">Automated via <code class="bg-slate-100 px-1 rounded">idea-factory-ticker</code> (Mondays) or <code class="bg-slate-100 px-1 rounded">make ticker-once</code>.</p>
+<p class="mt-6 text-xs text-slate-500">{% trans "Automated via" %} <code class="bg-slate-100 px-1 rounded">idea-factory-ticker</code> {% trans "(Mondays) or" %} <code class="bg-slate-100 px-1 rounded">make ticker-once</code>.</p>
 {% endblock %}

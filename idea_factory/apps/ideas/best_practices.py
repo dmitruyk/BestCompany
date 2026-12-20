@@ -8,6 +8,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Literal
 
+from django.utils.translation import gettext as _
+
 from apps.ideas.development_plan import get_development_plan_summary
 from apps.ideas.models import (
     ActionProposal,
@@ -67,13 +69,13 @@ def _check(
 ) -> PracticeCheck:
     if ok:
         status: CheckStatus = "pass"
-        msg = message or "OK"
+        msg = message or _("OK")
     elif warn:
         status = "warn"
-        msg = message or "Needs attention"
+        msg = message or _("Needs attention")
     else:
         status = "fail"
-        msg = message or "Not met"
+        msg = message or _("Not met")
     return PracticeCheck(
         check_id=check_id,
         label=label,
@@ -99,10 +101,12 @@ def assess_company_readiness(company: Company) -> CompanyReadinessReport:
     checks.append(
         _check(
             "idea_pipeline",
-            "Idea analysis pipeline completed",
+            _("Idea analysis pipeline completed"),
             pipeline_ok,
-            message="Pipeline succeeded" if pipeline_ok else f"Status: {idea.status}",
-            owner_hint="Owner",
+            message=_("Pipeline succeeded")
+            if pipeline_ok
+            else _("Status: %(status)s") % {"status": idea.status},
+            owner_hint=_("Owner"),
         )
     )
 
@@ -110,9 +114,9 @@ def assess_company_readiness(company: Company) -> CompanyReadinessReport:
     checks.append(
         _check(
             "conclusion_saved",
-            "Final conclusion saved",
+            _("Final conclusion saved"),
             has_conclusion,
-            owner_hint="Owner",
+            owner_hint=_("Owner"),
         )
     )
 
@@ -121,34 +125,36 @@ def assess_company_readiness(company: Company) -> CompanyReadinessReport:
     checks.append(
         _check(
             "go_no_go_decision",
-            "Go / no-go decision recorded",
+            _("Go / no-go decision recorded"),
             has_go,
             warn=bool(plan["executive_summary"]) and not has_go,
-            message=plan["go_no_go"] or "Missing from overview",
-            owner_hint="Directors + Owner",
+            message=plan["go_no_go"] or _("Missing from overview"),
+            owner_hint=_("Directors + Owner"),
         )
     )
 
     checks.append(
         _check(
             "development_plan",
-            "Development plan (milestones / backlog)",
+            _("Development plan (milestones / backlog)"),
             plan["has_plan"],
-            message="Milestones or MVP backlog present"
+            message=_("Milestones or MVP backlog present")
             if plan["has_plan"]
-            else "Run pipeline or add calendar milestones",
-            owner_hint="Planner / Product",
+            else _("Run pipeline or add calendar milestones"),
+            owner_hint=_("Planner / Product"),
         )
     )
 
     checks.append(
         _check(
             "kpis_defined",
-            "KPIs / success metrics defined",
+            _("KPIs / success metrics defined"),
             bool(plan["kpis"]),
             warn=pipeline_ok and not plan["kpis"],
-            message=f"{len(plan['kpis'])} KPI(s)" if plan["kpis"] else "No KPIs in estimate",
-            owner_hint="CPA / Product",
+            message=_("%(count)s KPI(s)") % {"count": len(plan["kpis"])}
+            if plan["kpis"]
+            else _("No KPIs in estimate"),
+            owner_hint=_("CPA / Product"),
         )
     )
 
@@ -156,28 +162,28 @@ def assess_company_readiness(company: Company) -> CompanyReadinessReport:
     checks.append(
         _check(
             "min_directors",
-            "At least 3 director agents",
+            _("At least 3 director agents"),
             director_count >= 3,
-            message=f"{director_count} director(s)",
-            owner_hint="Fleet generator",
+            message=_("%(count)s director(s)") % {"count": director_count},
+            owner_hint=_("Fleet generator"),
         )
     )
 
     checks.append(
         _check(
             "finance_agent",
-            "Finance agent (CPA)",
+            _("Finance agent (CPA)"),
             CompanyAgent.Role.CPA in agent_roles,
-            owner_hint="CPA agent",
+            owner_hint=_("CPA agent"),
         )
     )
 
     checks.append(
         _check(
             "marketing_coverage",
-            "Marketing agent",
+            _("Marketing agent"),
             CompanyAgent.Role.MARKETER in agent_roles,
-            owner_hint="Marketer agent",
+            owner_hint=_("Marketer agent"),
         )
     )
 
@@ -188,9 +194,9 @@ def assess_company_readiness(company: Company) -> CompanyReadinessReport:
     checks.append(
         _check(
             "planning_coverage",
-            "Planner or product agent",
+            _("Planner or product agent"),
             has_planner,
-            owner_hint="Planner / Product",
+            owner_hint=_("Planner / Product"),
         )
     )
 
@@ -201,11 +207,11 @@ def assess_company_readiness(company: Company) -> CompanyReadinessReport:
     checks.append(
         _check(
             "qa_coverage",
-            "QA agent or human",
+            _("QA agent or human"),
             has_qa,
             warn=company.status == Company.Status.ACTIVE and not has_qa,
-            message="QA role assigned" if has_qa else "Add QA agent or human member",
-            owner_hint="QA",
+            message=_("QA role assigned") if has_qa else _("Add QA agent or human member"),
+            owner_hint=_("QA"),
         )
     )
 
@@ -213,13 +219,13 @@ def assess_company_readiness(company: Company) -> CompanyReadinessReport:
     checks.append(
         _check(
             "human_founders",
-            "Human founder(s) on team",
+            _("Human founder(s) on team"),
             has_founder_human,
             warn=not has_founder_human,
-            message="Founder(s) registered"
+            message=_("Founder(s) registered")
             if has_founder_human
-            else "Optional: add founders to involve humans",
-            owner_hint="Owner",
+            else _("Optional: add founders to involve humans"),
+            owner_hint=_("Owner"),
         )
     )
 
@@ -227,10 +233,10 @@ def assess_company_readiness(company: Company) -> CompanyReadinessReport:
     checks.append(
         _check(
             "director_discussions",
-            "Director discussions started",
+            _("Director discussions started"),
             discussion_count > 0,
-            message=f"{discussion_count} discussion(s)",
-            owner_hint="Directors",
+            message=_("%(count)s discussion(s)") % {"count": discussion_count},
+            owner_hint=_("Directors"),
         )
     )
 
@@ -238,11 +244,11 @@ def assess_company_readiness(company: Company) -> CompanyReadinessReport:
     checks.append(
         _check(
             "calendar_plan",
-            "Actions on company calendar",
+            _("Actions on company calendar"),
             calendar_count > 0,
             warn=discussion_count > 0 and calendar_count == 0,
-            message=f"{calendar_count} calendar entry(ies)",
-            owner_hint="Planner / Scheduler",
+            message=_("%(count)s calendar entry(ies)") % {"count": calendar_count},
+            owner_hint=_("Planner / Scheduler"),
         )
     )
 
@@ -252,11 +258,11 @@ def assess_company_readiness(company: Company) -> CompanyReadinessReport:
     checks.append(
         _check(
             "executed_actions",
-            "Completed calendar actions (results checked)",
+            _("Completed calendar actions (results checked)"),
             done_count > 0,
             warn=calendar_count > 0 and done_count == 0,
-            message=f"{done_count} completed",
-            owner_hint="Operations / Executor",
+            message=_("%(count)s completed") % {"count": done_count},
+            owner_hint=_("Operations / Executor"),
         )
     )
 
@@ -267,10 +273,10 @@ def assess_company_readiness(company: Company) -> CompanyReadinessReport:
     checks.append(
         _check(
             "actions_selected",
-            "Actions selected from discussions",
+            _("Actions selected from discussions"),
             selected_count > 0,
             warn=discussion_count > 0 and selected_count == 0,
-            owner_hint="Owner or autonomous selector",
+            owner_hint=_("Owner or autonomous selector"),
         )
     )
 

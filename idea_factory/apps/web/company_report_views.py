@@ -10,6 +10,7 @@ from django.contrib.auth.decorators import login_required
 from django.http import FileResponse, HttpRequest, HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_http_methods, require_POST
+from django.utils.translation import gettext as _
 
 from apps.core.access import get_company_for_user, is_app_admin, user_can_manage_company
 from apps.core.assistant_markdown import render_assistant_markdown
@@ -66,7 +67,7 @@ def company_reports(request: HttpRequest, company_pk: str) -> HttpResponse:
 def company_report_new(request: HttpRequest, company_pk: str) -> HttpResponse:
     company = get_company_for_user(request.user, company_pk)
     if not user_can_manage_company(request.user, company):
-        messages.error(request, "You do not have permission to request reports.")
+        messages.error(request, _("You do not have permission to request reports."))
         return redirect("company_reports", company_pk=company_pk)
 
     if request.method == "POST":
@@ -88,7 +89,7 @@ def company_report_new(request: HttpRequest, company_pk: str) -> HttpResponse:
             messages.error(request, err)
         else:
             spawn_analytics_report_process(str(report.pk))
-            messages.success(request, "Report requested. Research is running.")
+            messages.success(request, _("Report requested. Research is running."))
             return redirect(
                 "company_report_detail",
                 company_pk=company_pk,
@@ -185,7 +186,7 @@ def company_report_download(
         filename = f"{report.title[:60] or 'report'}.md"
         content_type = "text/markdown"
     else:
-        messages.error(request, "This report is not ready to download.")
+        messages.error(request, _("This report is not ready to download."))
         return redirect(
             "company_report_detail", company_pk=company_pk, report_pk=report_pk
         )
@@ -226,13 +227,16 @@ def company_report_delete(
 ) -> HttpResponse:
     company = get_company_for_user(request.user, company_pk)
     if not user_can_manage_company(request.user, company):
-        messages.error(request, "You cannot delete this report.")
+        messages.error(request, _("You cannot delete this report."))
         return redirect(
             "company_report_detail", company_pk=company_pk, report_pk=report_pk
         )
     report = get_object_or_404(CompanyAnalyticsReport, pk=report_pk, company=company)
     soft_delete_report(report, request.user)
-    messages.success(request, f"Report «{report.title}» deleted.")
+    messages.success(
+        request,
+        _("Report «%(title)s» deleted.") % {"title": report.title},
+    )
     return redirect("company_reports", company_pk=company_pk)
 
 
@@ -243,13 +247,16 @@ def company_report_restore(
 ) -> HttpResponse:
     company = get_company_for_user(request.user, company_pk)
     if not is_app_admin(request.user):
-        messages.error(request, "Only admins can restore deleted reports.")
+        messages.error(request, _("Only admins can restore deleted reports."))
         return redirect("company_reports", company_pk=company_pk)
     report = get_object_or_404(
         CompanyAnalyticsReport.all_objects, pk=report_pk, company=company
     )
     restore_report(report)
-    messages.success(request, f"Report «{report.title}» restored.")
+    messages.success(
+        request,
+        _("Report «%(title)s» restored.") % {"title": report.title},
+    )
     return redirect(
         "company_report_detail", company_pk=company_pk, report_pk=report_pk
     )

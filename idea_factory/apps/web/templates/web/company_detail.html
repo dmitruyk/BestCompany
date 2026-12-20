@@ -1,15 +1,20 @@
 {% extends "base.html" %}
+{% load i18n %}
 {% load web_extras %}
 
-{% block title %}{{ company.name }} - Idea Factory{% endblock %}
+{% block title %}{% blocktrans with name=company.name %}{{ name }} - Idea Factory{% endblocktrans %}{% endblock %}
 
 {% block content %}
 {% if company.autonomous_mode %}
 {% company_steps_autonomous as steps_auto %}
-{% guide_hint title="Self-Run mode" body="Agents can select director actions, schedule them on the calendar, and run tasks due today. Use the tabs below to steer strategy, review KPIs, and intervene anytime." steps=steps_auto %}
+{% trans "Self-Run mode" as hint_title %}
+{% trans "Agents can select director actions, schedule them on the calendar, and run tasks due today. Use the tabs below to steer strategy, review KPIs, and intervene anytime." as hint_body %}
+{% guide_hint title=hint_title body=hint_body steps=steps_auto %}
 {% else %}
 {% company_steps_manual as steps_manual %}
-{% guide_hint title="Manual mode — lead your company" body="You are the owner. Use Overview for KPIs and readiness, Tasks to run agent work, Planning for weekly scope, and Discussions to approve director actions." steps=steps_manual %}
+{% trans "Manual mode — lead your company" as hint_title %}
+{% trans "You are the owner. Use Overview for KPIs and readiness, Tasks to run agent work, Planning for weekly scope, and Discussions to approve director actions." as hint_body %}
+{% guide_hint title=hint_title body=hint_body steps=steps_manual %}
 {% endif %}
 
 {% include "web/includes/company_header.html" %}
@@ -18,24 +23,24 @@
 {% include "web/includes/company_metrics.html" %}
 
 {% if company.status == 'REGENERATING_AGENTS' %}
-<p class="mb-4 text-sm text-blue-600" role="status">Regenerating agent fleet… This page refreshes when complete.</p>
+<p class="mb-4 text-sm text-blue-600" role="status">{% trans "Regenerating agent fleet… This page refreshes when complete." %}</p>
 {% endif %}
 
 {% if executive_summary %}
 <div class="mb-6 p-4 rounded-xl bg-slate-50 border border-slate-200">
-    <h2 class="text-sm font-semibold text-slate-800">Executive summary (pipeline)</h2>
+    <h2 class="text-sm font-semibold text-slate-800">{% trans "Executive summary (pipeline)" %}</h2>
     <p class="mt-1 text-sm text-slate-700 leading-relaxed">{{ executive_summary|truncatewords:80 }}</p>
 </div>
 {% endif %}
 
-<section class="mb-6" aria-label="Success metrics and KPIs">
+<section class="mb-6" aria-label="{% trans 'Success metrics and KPIs' %}">
     <div class="flex flex-wrap justify-between items-center gap-3 mb-3">
-        <h2 class="text-lg font-semibold text-slate-900">KPIs & success metrics</h2>
-        <a href="{% url 'company_direction' company_pk=company.pk %}" class="text-sm text-indigo-600 hover:underline">Align direction →</a>
+        <h2 class="text-lg font-semibold text-slate-900">{% trans "KPIs & success metrics" %}</h2>
+        <a href="{% url 'company_direction' company_pk=company.pk %}" class="text-sm text-indigo-600 hover:underline">{% trans "Align direction →" %}</a>
     </div>
     <div class="grid gap-4 lg:grid-cols-2">
         <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
-            <h3 class="text-sm font-semibold text-slate-800 mb-2">Pipeline KPIs</h3>
+            <h3 class="text-sm font-semibold text-slate-800 mb-2">{% trans "Pipeline KPIs" %}</h3>
             {% if dev_plan.kpis %}
             <ul class="space-y-2" role="list">
                 {% for k in dev_plan.kpis %}
@@ -47,14 +52,14 @@
             </ul>
             {% else %}
             <p class="text-sm text-amber-800 bg-amber-50 border border-amber-200 rounded-lg p-3">
-                No KPIs from the idea pipeline yet. Re-run the idea analysis or ask the CPA / Product agent to define measurable success metrics.
+                {% trans "No KPIs from the idea pipeline yet. Re-run the idea analysis or ask the CPA / Product agent to define measurable success metrics." %}
             </p>
             {% endif %}
         </div>
         <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
-            <h3 class="text-sm font-semibold text-slate-800 mb-2">Milestones & backlog</h3>
+            <h3 class="text-sm font-semibold text-slate-800 mb-2">{% trans "Milestones & backlog" %}</h3>
             {% if dev_plan.milestones %}
-            <p class="text-xs font-medium text-slate-500 uppercase mb-1">Milestones</p>
+            <p class="text-xs font-medium text-slate-500 uppercase mb-1">{% trans "Milestones" %}</p>
             <ul class="text-sm text-slate-600 list-disc list-inside mb-3 space-y-0.5">
                 {% for m in dev_plan.milestones %}
                 <li>{{ m }}</li>
@@ -62,72 +67,72 @@
             </ul>
             {% endif %}
             {% if dev_plan.mvp_backlog %}
-            <p class="text-xs font-medium text-slate-500 uppercase mb-1">MVP backlog</p>
+            <p class="text-xs font-medium text-slate-500 uppercase mb-1">{% trans "MVP backlog" %}</p>
             <ul class="text-sm text-slate-600 list-disc list-inside space-y-0.5">
                 {% for item in dev_plan.mvp_backlog|slice:":8" %}
                 <li>{{ item }}</li>
                 {% endfor %}
             </ul>
             {% elif not dev_plan.milestones %}
-            <p class="text-sm text-slate-500">No development plan artifacts yet — <a href="{% url 'company_planning' company_pk=company.pk %}" class="text-indigo-600 hover:underline">start planning</a>.</p>
+            <p class="text-sm text-slate-500">{% trans "No development plan artifacts yet —" %} <a href="{% url 'company_planning' company_pk=company.pk %}" class="text-indigo-600 hover:underline">{% trans "start planning" %}</a>.</p>
             {% endif %}
         </div>
     </div>
 </section>
 
-<section class="mb-6 bg-white rounded-xl shadow-sm border border-slate-200 p-6" aria-label="Strategic direction">
+<section class="mb-6 bg-white rounded-xl shadow-sm border border-slate-200 p-6" aria-label="{% trans 'Strategic direction' %}">
     <div class="flex flex-wrap justify-between items-start gap-4">
         <div class="min-w-0 flex-1">
-            <h2 class="text-lg font-semibold text-slate-900">Strategic direction</h2>
+            <h2 class="text-lg font-semibold text-slate-900">{% trans "Strategic direction" %}</h2>
             {% if direction %}
             <p class="text-sm text-slate-700 mt-2 leading-relaxed">{{ direction.statement }}</p>
             <p class="text-sm mt-2">
                 {% if direction.founder_verified %}
-                <span class="text-emerald-700 font-medium">Founder-verified</span>
+                <span class="text-emerald-700 font-medium">{% trans "Founder-verified" %}</span>
                 {% else %}
-                <span class="text-amber-700 font-medium">Draft — verify with founders</span>
+                <span class="text-amber-700 font-medium">{% trans "Draft — verify with founders" %}</span>
                 {% endif %}
             </p>
             {% else %}
-            <p class="text-sm text-amber-700 mt-2">No direction set. Define it before planning so tasks align with your goals.</p>
+            <p class="text-sm text-amber-700 mt-2">{% trans "No direction set. Define it before planning so tasks align with your goals." %}</p>
             {% endif %}
         </div>
-        <a href="{% url 'company_direction' company_pk=company.pk %}" class="btn-secondary shrink-0">Edit direction</a>
+        <a href="{% url 'company_direction' company_pk=company.pk %}" class="btn-secondary shrink-0">{% trans "Edit direction" %}</a>
     </div>
 </section>
 
-<section class="mb-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" aria-label="Quick actions">
+<section class="mb-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" aria-label="{% trans 'Quick actions' %}">
     <a href="{% url 'company_tasks' company_pk=company.pk %}"
         class="group p-4 rounded-xl border border-slate-200 bg-white shadow-sm hover:border-indigo-300 hover:shadow-md transition-shadow">
         <span class="text-lg" aria-hidden="true">✓</span>
-        <p class="mt-2 font-semibold text-slate-900 group-hover:text-indigo-700">Task board</p>
-        <p class="text-sm text-slate-600 mt-1">{{ counts.open_tasks }} open{% if counts.runnable_tasks %} · {{ counts.runnable_tasks }} ready to run{% endif %}</p>
+        <p class="mt-2 font-semibold text-slate-900 group-hover:text-indigo-700">{% trans "Task board" %}</p>
+        <p class="text-sm text-slate-600 mt-1">{% blocktrans count n=counts.open_tasks %}{{ n }} open{% plural %}{{ n }} open{% endblocktrans %}{% if counts.runnable_tasks %} · {% blocktrans count n=counts.runnable_tasks %}{{ n }} ready to run{% plural %}{{ n }} ready to run{% endblocktrans %}{% endif %}</p>
     </a>
     <a href="{% url 'company_planning' company_pk=company.pk %}"
         class="group p-4 rounded-xl border border-slate-200 bg-white shadow-sm hover:border-indigo-300 hover:shadow-md transition-shadow">
         <span class="text-lg" aria-hidden="true">📋</span>
-        <p class="mt-2 font-semibold text-slate-900 group-hover:text-indigo-700">Planning</p>
-        <p class="text-sm text-slate-600 mt-1">Weekly scope & agent assignments</p>
+        <p class="mt-2 font-semibold text-slate-900 group-hover:text-indigo-700">{% trans "Planning" %}</p>
+        <p class="text-sm text-slate-600 mt-1">{% trans "Weekly scope & agent assignments" %}</p>
     </a>
     <a href="{% url 'company_calendar' company_pk=company.pk %}"
         class="group p-4 rounded-xl border border-slate-200 bg-white shadow-sm hover:border-indigo-300 hover:shadow-md transition-shadow">
         <span class="text-lg" aria-hidden="true">📅</span>
-        <p class="mt-2 font-semibold text-slate-900 group-hover:text-indigo-700">Calendar</p>
+        <p class="mt-2 font-semibold text-slate-900 group-hover:text-indigo-700">{% trans "Calendar" %}</p>
         <p class="text-sm text-slate-600 mt-1">
-            {% if counts.calendar_overdue %}{{ counts.calendar_overdue }} overdue{% elif counts.calendar_today %}{{ counts.calendar_today }} due today{% else %}{{ counts.calendar_open }} scheduled{% endif %}
+            {% if counts.calendar_overdue %}{% blocktrans count n=counts.calendar_overdue %}{{ n }} overdue{% plural %}{{ n }} overdue{% endblocktrans %}{% elif counts.calendar_today %}{% blocktrans count n=counts.calendar_today %}{{ n }} due today{% plural %}{{ n }} due today{% endblocktrans %}{% else %}{% blocktrans count n=counts.calendar_open %}{{ n }} scheduled{% plural %}{{ n }} scheduled{% endblocktrans %}{% endif %}
         </p>
     </a>
     <a href="{% url 'company_history' company_pk=company.pk %}"
         class="group p-4 rounded-xl border border-slate-200 bg-white shadow-sm hover:border-indigo-300 hover:shadow-md transition-shadow">
         <span class="text-lg" aria-hidden="true">📜</span>
-        <p class="mt-2 font-semibold text-slate-900 group-hover:text-indigo-700">History</p>
-        <p class="text-sm text-slate-600 mt-1">Direction, planning, task audit log</p>
+        <p class="mt-2 font-semibold text-slate-900 group-hover:text-indigo-700">{% trans "History" %}</p>
+        <p class="text-sm text-slate-600 mt-1">{% trans "Direction, planning, task audit log" %}</p>
     </a>
 </section>
 
 <div id="readiness" class="mb-6 bg-white rounded-xl shadow-sm border border-slate-200 p-6">
-    <h2 class="text-lg font-semibold text-slate-900 mb-1">Company readiness</h2>
-    <p class="text-sm text-slate-500 mb-4">Best-practice checks with owners — use failures as your control checklist.</p>
+    <h2 class="text-lg font-semibold text-slate-900 mb-1">{% trans "Company readiness" %}</h2>
+    <p class="text-sm text-slate-500 mb-4">{% trans "Best-practice checks with owners — use failures as your control checklist." %}</p>
     <ul class="grid gap-2 sm:grid-cols-2">
         {% for check in readiness.checks %}
         <li class="flex gap-2 text-sm p-3 rounded-lg border
@@ -138,7 +143,7 @@
             <div class="min-w-0">
                 <span class="font-medium text-slate-800">{{ check.label }}</span>
                 <p class="text-slate-600">{{ check.message }}</p>
-                {% if check.owner_hint %}<p class="text-xs text-slate-500 mt-0.5">Owner: {{ check.owner_hint }}</p>{% endif %}
+                {% if check.owner_hint %}<p class="text-xs text-slate-500 mt-0.5">{% trans "Owner:" %} {{ check.owner_hint }}</p>{% endif %}
             </div>
         </li>
         {% endfor %}
@@ -147,13 +152,13 @@
 
 <div class="grid gap-6 lg:grid-cols-2">
     <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
-        <h2 class="text-lg font-semibold text-slate-900 mb-2">Agent fleet</h2>
-        <p class="text-sm text-slate-600 mb-4">Chat with specialists for advice, or ask several agents together to debate a question.</p>
+        <h2 class="text-lg font-semibold text-slate-900 mb-2">{% trans "Agent fleet" %}</h2>
+        <p class="text-sm text-slate-600 mb-4">{% trans "Chat with specialists for advice, or ask several agents together to debate a question." %}</p>
         <div class="mb-4">
             <a href="{% url 'start_agent_panel' company_pk=company.pk %}"
                 class="inline-flex items-center px-4 py-2 rounded-lg bg-violet-600 text-white text-sm font-medium hover:bg-violet-700"
-                aria-label="Ask multiple agents">
-                Ask multiple agents
+                aria-label="{% trans 'Ask multiple agents' %}">
+                {% trans "Ask multiple agents" %}
             </a>
         </div>
         <div class="space-y-2 max-h-80 overflow-y-auto">
@@ -165,17 +170,17 @@
                 </div>
                 <a href="{% url 'company_agent_chat' company_pk=company.pk agent_pk=agent.pk %}"
                     class="shrink-0 inline-flex px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700"
-                    aria-label="Chat with {{ agent.name }}">
-                    Ask
+                    aria-label="{% blocktrans with name=agent.name %}Chat with {{ name }}{% endblocktrans %}">
+                    {% trans "Ask" %}
                 </a>
             </div>
             {% empty %}
-            <p class="text-slate-500 text-sm">No agents yet. Fleet may still be generating.</p>
+            <p class="text-slate-500 text-sm">{% trans "No agents yet. Fleet may still be generating." %}</p>
             {% endfor %}
         </div>
         {% if agent_panels %}
         <div class="mt-6 pt-4 border-t border-slate-200">
-            <h3 class="text-sm font-semibold text-slate-800 mb-2">Recent agent panels</h3>
+            <h3 class="text-sm font-semibold text-slate-800 mb-2">{% trans "Recent agent panels" %}</h3>
             <div class="space-y-2 max-h-40 overflow-y-auto">
                 {% for panel in agent_panels %}
                 <a href="{% url 'agent_panel_detail' company_pk=company.pk discussion_pk=panel.pk %}"
@@ -191,15 +196,15 @@
 
     <div id="discussions" class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
         <div class="flex flex-wrap justify-between items-start gap-2 mb-2">
-            <h2 class="text-lg font-semibold text-slate-900">Director discussions</h2>
-            <a href="{% url 'start_discussion' company_pk=company.pk %}" class="btn-primary text-sm">Start discussion</a>
+            <h2 class="text-lg font-semibold text-slate-900">{% trans "Director discussions" %}</h2>
+            <a href="{% url 'start_discussion' company_pk=company.pk %}" class="btn-primary text-sm">{% trans "Start discussion" %}</a>
         </div>
         <p class="text-sm text-slate-600 mb-4">
-            {% if company.autonomous_mode %}Self-Run may auto-select actions — review proposals and the calendar regularly.{% else %}Select actions you agree with, then schedule them on the calendar.{% endif %}
+            {% if company.autonomous_mode %}{% trans "Self-Run may auto-select actions — review proposals and the calendar regularly." %}{% else %}{% trans "Select actions you agree with, then schedule them on the calendar." %}{% endif %}
         </p>
         {% if counts.awaiting_selection > 0 %}
         <p class="mb-3 text-sm font-medium text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">
-            {{ counts.awaiting_selection }} discussion{{ counts.awaiting_selection|pluralize }} waiting for your selection.
+            {% blocktrans count n=counts.awaiting_selection %}{{ n }} discussion waiting for your selection.{% plural %}{{ n }} discussions waiting for your selection.{% endblocktrans %}
         </p>
         {% endif %}
         <div class="space-y-2 max-h-72 overflow-y-auto">
@@ -219,20 +224,20 @@
                 <form method="post" action="{% url 'rerun_discussion' company_pk=company.pk discussion_pk=discussion.pk %}" class="shrink-0">
                     {% csrf_token %}
                     <button type="submit" class="text-xs text-indigo-600 hover:text-indigo-800 font-medium whitespace-nowrap">
-                        {% if discussion.status == 'ACTIVE' %}Interrupt{% else %}Re-run{% endif %}
+                        {% if discussion.status == 'ACTIVE' %}{% trans "Interrupt" %}{% else %}{% trans "Re-run" %}{% endif %}
                     </button>
                 </form>
             </div>
             {% empty %}
-            <p class="text-slate-500 text-sm">No discussions yet. Start one for director recommendations.</p>
+            <p class="text-slate-500 text-sm">{% trans "No discussions yet. Start one for director recommendations." %}</p>
             {% endfor %}
         </div>
     </div>
 </div>
 
 <div class="mt-6 bg-white rounded-xl shadow-sm border border-slate-200 p-6">
-    <h2 class="text-lg font-semibold text-slate-900 mb-2">Human team</h2>
-    <p class="text-sm text-slate-500 mb-4">Founders, assistants, QA, marketing alongside AI agents.</p>
+    <h2 class="text-lg font-semibold text-slate-900 mb-2">{% trans "Human team" %}</h2>
+    <p class="text-sm text-slate-500 mb-4">{% trans "Founders, assistants, QA, marketing alongside AI agents." %}</p>
     <ul class="space-y-2 mb-4">
         {% for member in team_members %}
         <li class="text-sm text-slate-700 p-2 rounded-lg bg-slate-50 border border-slate-100">
@@ -240,17 +245,17 @@
             <span class="text-slate-500"> — {{ member.get_role_display }}{% if member.email %} · {{ member.email }}{% endif %}</span>
         </li>
         {% empty %}
-        <li class="text-sm text-slate-500">No human team members yet.</li>
+        <li class="text-sm text-slate-500">{% trans "No human team members yet." %}</li>
         {% endfor %}
     </ul>
     <form method="post" action="{% url 'add_team_member' pk=company.pk %}" class="flex flex-wrap gap-3 items-end">
         {% csrf_token %}
         <div class="min-w-[8rem] flex-1">
-            <label for="member_name" class="block text-sm font-medium text-slate-700 mb-1">Name</label>
+            <label for="member_name" class="block text-sm font-medium text-slate-700 mb-1">{% trans "Name" %}</label>
             <input type="text" name="name" id="member_name" required maxlength="120" class="form-control">
         </div>
         <div>
-            <label for="member_role" class="block text-sm font-medium text-slate-700 mb-1">Role</label>
+            <label for="member_role" class="block text-sm font-medium text-slate-700 mb-1">{% trans "Role" %}</label>
             <select name="role" id="member_role" class="form-control">
                 {% for value, label in human_roles %}
                 <option value="{{ value }}">{{ label }}</option>
@@ -258,25 +263,25 @@
             </select>
         </div>
         <div class="min-w-[10rem] flex-1">
-            <label for="member_email" class="block text-sm font-medium text-slate-700 mb-1">Email (optional)</label>
+            <label for="member_email" class="block text-sm font-medium text-slate-700 mb-1">{% trans "Email (optional)" %}</label>
             <input type="email" name="email" id="member_email" class="form-control">
         </div>
-        <button type="submit" class="btn-primary">Add member</button>
+        <button type="submit" class="btn-primary">{% trans "Add member" %}</button>
     </form>
 </div>
 
 <div class="mt-6 bg-white rounded-xl shadow-sm border border-slate-200 p-6">
     <details class="group">
         <summary class="cursor-pointer list-none [&::-webkit-details-marker]:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 rounded-lg -m-1 p-1"
-            aria-label="Toggle full original idea text">
+            aria-label="{% trans 'Toggle full original idea text' %}">
             <div class="flex items-start justify-between gap-3">
                 <div class="min-w-0 flex-1">
-                    <h2 class="text-lg font-semibold text-slate-900">Original idea</h2>
+                    <h2 class="text-lg font-semibold text-slate-900">{% trans "Original idea" %}</h2>
                     <p class="mt-1 text-sm font-medium text-slate-700">{{ company.idea_request.title }}</p>
                     <p class="mt-2 text-sm text-slate-500 whitespace-pre-wrap line-clamp-3 group-open:hidden">{{ company.idea_request.prompt }}</p>
                 </div>
-                <span class="shrink-0 text-sm font-medium text-indigo-600 group-open:hidden" aria-hidden="true">Read more</span>
-                <span class="shrink-0 text-sm font-medium text-indigo-600 hidden group-open:inline" aria-hidden="true">Show less</span>
+                <span class="shrink-0 text-sm font-medium text-indigo-600 group-open:hidden" aria-hidden="true">{% trans "Read more" %}</span>
+                <span class="shrink-0 text-sm font-medium text-indigo-600 hidden group-open:inline" aria-hidden="true">{% trans "Show less" %}</span>
             </div>
         </summary>
         <p class="mt-4 text-slate-600 whitespace-pre-wrap border-t border-slate-100 pt-4">{{ company.idea_request.prompt }}</p>

@@ -1,19 +1,20 @@
 {% extends "base.html" %}
+{% load i18n %}
 
-{% block title %}Direction - {{ company.name }}{% endblock %}
+{% block title %}{% blocktrans with name=company.name %}Direction - {{ name }}{% endblocktrans %}{% endblock %}
 
 {% block content %}
 {% include "web/includes/company_header.html" %}
 {% include "web/includes/company_nav.html" %}
 
 <header class="mb-6">
-    <h2 class="text-lg font-semibold text-slate-900">Strategic direction</h2>
-    <p class="text-sm text-slate-600 mt-1">Agree or clarify with founders before weekly planning. KPIs on Overview should align with this statement.</p>
+    <h2 class="text-lg font-semibold text-slate-900">{% trans "Strategic direction" %}</h2>
+    <p class="text-sm text-slate-600 mt-1">{% trans "Agree or clarify with founders before weekly planning. KPIs on Overview should align with this statement." %}</p>
 </header>
 
 {% if dev_plan.kpis %}
 <div class="mb-6 p-4 rounded-xl border border-indigo-100 bg-indigo-50/30 text-sm">
-    <p class="font-medium text-slate-800">Pipeline KPIs to align with</p>
+    <p class="font-medium text-slate-800">{% trans "Pipeline KPIs to align with" %}</p>
     <ul class="mt-2 list-disc list-inside text-slate-700">
         {% for k in dev_plan.kpis %}
         <li>{{ k }}</li>
@@ -26,32 +27,32 @@
     {% csrf_token %}
     <input type="hidden" name="action" value="save">
     <div>
-        <label for="statement" class="block text-sm font-medium text-slate-700 mb-1">Where is the company heading?</label>
+        <label for="statement" class="block text-sm font-medium text-slate-700 mb-1">{% trans "Where is the company heading?" %}</label>
         <textarea name="statement" id="statement" rows="5" class="form-control" required
-            placeholder="Goals, market focus, priorities for the next quarter…">{% if direction %}{{ direction.statement }}{% endif %}</textarea>
+            placeholder="{% trans 'Goals, market focus, priorities for the next quarter…' %}">{% if direction %}{{ direction.statement }}{% endif %}</textarea>
     </div>
-    <button type="submit" class="btn-primary">Save direction</button>
+    <button type="submit" class="btn-primary">{% trans "Save direction" %}</button>
 </form>
 
 {% if direction and not direction.founder_verified %}
 <form method="post" class="bg-emerald-50 border border-emerald-200 rounded-xl p-4">
     {% csrf_token %}
     <input type="hidden" name="action" value="verify">
-    <p class="text-sm text-emerald-900 mb-3">Founders have reviewed and agree with this direction?</p>
-    <button type="submit" class="btn-primary bg-emerald-600 hover:bg-emerald-700">Mark as founder-verified</button>
+    <p class="text-sm text-emerald-900 mb-3">{% trans "Founders have reviewed and agree with this direction?" %}</p>
+    <button type="submit" class="btn-primary bg-emerald-600 hover:bg-emerald-700">{% trans "Mark as founder-verified" %}</button>
 </form>
 {% elif direction and direction.founder_verified %}
-<p class="text-sm text-emerald-700">✓ Founder-verified on {{ direction.verified_at|date:"M j, Y H:i" }}</p>
+<p class="text-sm text-emerald-700">{% blocktrans with verified_at=direction.verified_at|date:"M j, Y H:i" %}✓ Founder-verified on {{ verified_at }}{% endblocktrans %}</p>
 {% endif %}
 
 {% if directions %}
-<h2 class="text-lg font-semibold text-slate-900 mt-8 mb-3">History</h2>
+<h2 class="text-lg font-semibold text-slate-900 mt-8 mb-3">{% trans "History" %}</h2>
 <ul class="text-sm space-y-2 text-slate-600">
     {% for d in directions %}
     <li class="p-3 bg-slate-50 rounded-lg border border-slate-100">
         {{ d.statement|truncatewords:25 }}
-        {% if d.is_active %}<span class="text-indigo-600 font-medium">active</span>{% endif %}
-        {% if d.founder_verified %}<span class="text-emerald-600">verified</span>{% endif %}
+        {% if d.is_active %}<span class="text-indigo-600 font-medium">{% trans "active" %}</span>{% endif %}
+        {% if d.founder_verified %}<span class="text-emerald-600">{% trans "verified" %}</span>{% endif %}
         <span class="text-slate-400 block text-xs">{{ d.created_at|date:"M j, Y" }}</span>
     </li>
     {% endfor %}
